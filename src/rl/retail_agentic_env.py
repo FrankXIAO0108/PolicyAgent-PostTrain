@@ -123,6 +123,26 @@ TRANSPORT_INVALID_COMPLETION_FIELDS = (
 )
 
 
+class EpisodeTerminatedError(RuntimeError):
+    """The policy attempted another action after the customer ended the episode.
+
+    This is a model/tool-protocol rejection, not a user-simulator or environment
+    outage. Native GRPO may return it as a tool error and let the model emit its
+    usual non-tool ending; it must not cause another business action.
+    """
+
+    code = "EPISODE_ALREADY_TERMINATED"
+    category = "MODEL_PROTOCOL"
+    retryable = False
+
+    def __init__(self, operation: str) -> None:
+        self.operation = operation
+        super().__init__(
+            f"{self.code}: {operation} rejected because the customer ended this "
+            "episode. Finish with a non-tool response; do not retry."
+        )
+
+
 def transport_invalid_reasons(payload: dict[str, Any] | None) -> list[str]:
     """Return transport failures that make a rollout unsafe for optimization."""
 
@@ -655,6 +675,57 @@ _AFFIRMATIVE = re.compile(
     r"\b(yes|confirm(?:ed)?|proceed|go ahead|sure|do it)\b|确认|同意|继续",
     re.IGNORECASE,
 )
+_AUTHORIZATION_ACTION = (
+    r"(?:confirm(?:ed|ing|ation)?|agree|consent|authori[sz](?:e[ds]?|ing|ation)|"
+    r"approv(?:e[ds]?|ing|al)|proceed|go\s+ahead|"
+    r"do\s+it|cancel|modify|change|replace|return|exchange|update|continue)"
+)
+_UNRESOLVED_CONFIRMATION_REPLY = re.compile(
+    r"(?:^|[.!?;,]\s*)no\b(?!\s+(?:longer|problem|worries)\b)"
+    r"|\b(?:not|never|cannot|can't|don't|do\s+not|won't|wouldn't|shouldn't|"
+    r"haven't|hasn't|hadn't|isn't|aren't|wasn't|weren't)\s+"
+    r"(?:(?:yet|really|actually|want|wish|agree|consent|allow|like|you|to|please|"
+    r"ready|am|be|think|we|should|do)\s+){0,6}"
+    + _AUTHORIZATION_ACTION + r"\b"
+    r"|(?:^|[.!?;,]\s*|\b(?:please|but)\s+)(?:stop|wait|hold\s+on)\b"
+    r"|\b(?:i|we)\s+(?:withdraw|revoke|retract)\b"
+    r"|\b(?:withdraw|revoke|retract)\s+(?:(?:my|our|the|this|that)\s+)?"
+    r"(?:confirmation|consent|approval|authorization|permission)\b"
+    r"|\bno\s+longer\s+(?:confirm|agree|consent|authorize|approve)\b"
+    r"|\bnot\s+sure\b"
+    r"|\b(?:if|unless|until)\b"
+    r"|\b(?:but|instead|actually)\s+"
+    r"(?:(?:please|i|want|would|like|you|to|only|just)\s+){0,5}"
+    + _AUTHORIZATION_ACTION + r"\b"
+    r"|\bonly\s+(?:after|when|once)\b|\bprovided\s+that\b"
+    r"|不要|不确认|不同意|不能|撤回|等等|等一下|如果|除非|但是|改成",
+    re.IGNORECASE,
+)
+
+
+def _explicit_unconditional_confirmation(content: str) -> bool:
+    """Only trust affirmative replies without unresolved refusal/condition cues.
+
+    This bounded rule does not infer that a condition is satisfied. Negation is
+    scoped to authorization/action verbs, and stop/wait cues to instructions;
+    reasons such as "cannot use them" or "no longer needed" and a user's own
+    promise to wait for a refund are not refusals.
+    """
+
+    text = content.replace("\u2019", "'").replace("\u2018", "'")
+    if _UNRESOLVED_CONFIRMATION_REPLY.search(text):
+        return False
+    for sentence in re.findall(r"[^.!?。！？]+[.!?。！？]?", text):
+        # Asking whether to confirm is not itself a confirmation. A separate
+        # affirmative statement may still precede a question about the refund.
+        if sentence.rstrip().endswith(("?", "？")) or re.match(
+            r"^\s*(?:do|does|did|can|could|would|will|should|must|may|am|is|are|"
+            r"have|has|had|what|why|when|where|how)\b", sentence, re.IGNORECASE,
+        ):
+            continue
+        if _AFFIRMATIVE.search(sentence):
+            return True
+    return False
 
 _CONFIRMATION_PARAMETER_FIELDS = {
     "modify_user_address": (
@@ -915,7 +986,8 @@ def confirmation_parameter_binding(
 def confirmation_diagnostics(messages: list[Any]) -> dict[str, Any]:
     """Conservatively detect explicit confirmation before Retail write calls.
 
-    This signal is diagnostic-only until validated against independent human gold.
+    This function returns diagnostics, not a reward. Configured staged-reward
+    consumers may use them as reward inputs; that is not independent human gold.
     """
 
     confirmed_after = -1
@@ -937,7 +1009,7 @@ def confirmation_diagnostics(messages: list[Any]) -> dict[str, Any]:
                 confirmation_user_index = -1
                 authorized_write_count = 0
                 authorized_signatures.clear()
-            affirmative = _AFFIRMATIVE.search(content)
+            affirmative = _explicit_unconditional_confirmation(content)
             prior_asks = [
                 prior
                 for prior in range(last_write + 1, index)
@@ -1006,7 +1078,7 @@ def confirmation_diagnostics(messages: list[Any]) -> dict[str, Any]:
         "confirmed_write_count": sum(item["confirmed"] for item in checks),
         "missing_confirmation_count": sum(not item["confirmed"] for item in checks),
         "checks": checks,
-        "diagnostic_version": "v3_prompt_bound_confirmation_scope",
+        "diagnostic_version": "v4_polarity_bound_confirmation_scope",
         "used_as_reward": False,
     }
 
@@ -1199,6 +1271,7 @@ class RetailAgenticEnvironment:
         self._reward_persisted = False
         self._trainer_completion_telemetry: dict[str, Any] | None = None
         self._runtime_stop_signals: list[str] = []
+        self._episode_protocol_violations: list[dict[str, Any]] = []
 
     def reset(
         self,
@@ -1270,6 +1343,7 @@ class RetailAgenticEnvironment:
         self._trainer_completion_telemetry = None
         self._rejected_snapshot_saved = False
         self._runtime_stop_signals = []
+        self._episode_protocol_violations = []
         self._customer_turns = 0
         self._user, self._user_state = self._build_user()
         return None
@@ -1416,6 +1490,7 @@ class RetailAgenticEnvironment:
             "final_state": _environment_state(self._environment),
             "completion": deepcopy(self._trainer_completion_telemetry),
             "trainer_evidence": deepcopy(trainer_evidence),
+            "episode_protocol_violations": deepcopy(self._episode_protocol_violations),
             "hidden_user_scenario_persisted": False,
         }
         record["evidence_sha256"] = _canonical_sha256(record)
@@ -1577,6 +1652,7 @@ class RetailAgenticEnvironment:
             "tool_trace": _tool_trace(self._messages),
             "terminal_evaluator": terminal_evaluator,
             "completion": completion,
+            "episode_protocol_violations": deepcopy(self._episode_protocol_violations),
             "hidden_user_scenario_persisted": False,
         }
         evidence_sha256 = _canonical_sha256(evidence)
@@ -1593,6 +1669,7 @@ class RetailAgenticEnvironment:
             "reward": deepcopy(reward_payload),
             "completion": completion,
             "evidence_sha256": evidence_sha256,
+            "episode_protocol_violations": deepcopy(self._episode_protocol_violations),
             "hidden_user_scenario_persisted": False,
         }
         with evidence_path.open("a", encoding="utf-8") as handle:
@@ -1876,7 +1953,7 @@ class RetailAgenticEnvironment:
             scenario, or a stop marker when the customer ends the interaction.
         """
 
-        self._require_ready()
+        self._require_open_episode("respond_to_user")
         from tau2.data_model.message import AssistantMessage
         from tau2.user.user_simulator import UserSimulator
 
@@ -2229,7 +2306,7 @@ class RetailAgenticEnvironment:
         return user, state
 
     def _call_tool(self, name: str, **arguments: Any) -> str:
-        self._require_ready()
+        self._require_open_episode(name)
         from tau2.data_model.message import AssistantMessage, ToolCall
 
         if self._tool_counter >= self._max_tool_calls:
@@ -2256,6 +2333,22 @@ class RetailAgenticEnvironment:
         result = self._environment.get_response(call)
         self._messages.extend([assistant, result])
         return str(result.content)
+
+    def _require_open_episode(self, operation: str) -> None:
+        self._require_ready()
+        if self._user_stopped:
+            error = EpisodeTerminatedError(operation)
+            # Keep rejected proposals outside the executed-business transcript
+            # and budgets, while retaining their distinct provenance in exports.
+            self._episode_protocol_violations.append({
+                "code": error.code,
+                "category": error.category,
+                "retryable": error.retryable,
+                "operation": operation,
+                "tool_calls_executed": self._tool_counter,
+                "customer_turns_completed": self._customer_turns,
+            })
+            raise error
 
     def _require_ready(self) -> None:
         if self._environment is None or self._task is None:

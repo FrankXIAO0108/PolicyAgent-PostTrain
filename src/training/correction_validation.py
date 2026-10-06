@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.verifiers.gold_validation import load_jsonl
+from src.training.replay_binding import validate_correction_replay
 
 
 MODES = {"ASSISTANT_TEXT_EDIT", "ENVIRONMENT_REPLAY"}
@@ -207,12 +208,7 @@ def validate_correction(
                 "ASSISTANT_TEXT_EDIT must preserve assistant tool calls"
             )
     else:
-        replay = payload.get("replay_manifest", {})
-        replay_path = Path(str(replay.get("path", "")))
-        replay_hash = str(replay.get("sha256", "")).upper()
-        if not replay_hash:
-            raise ValueError("ENVIRONMENT_REPLAY requires replay manifest and hash")
-        _verify_file(replay_path, replay_hash, "replay_manifest")
+        validate_correction_replay(payload, expected_source_path=source_path)
 
     reasons: list[str] = []
     approvals: list[Approval] = []
@@ -263,6 +259,42 @@ def validate_correction(
             ),
         },
     }
+
+
+def validate_release_correction(
+    correction_path: Path, *, expected_source_path: Path,
+    expected_task_id: str, expected_candidate_id: str | None = None,
+) -> dict[str, Any]:
+    """Recheck correction evidence; the caller retains its own approval policy.
+
+    A saved ``ready`` report is not a substitute for validating its referenced
+    correction. Calling with no approvals deliberately checks evidence only;
+    it never grants human approval or releases a dataset.
+    """
+    try:
+        payload = json.loads(correction_path.read_text(encoding="utf-8-sig"))
+        if str(payload.get("task_id")) != str(expected_task_id):
+            raise ValueError("release correction task binding mismatch")
+        if (expected_candidate_id is not None
+                and str(payload.get("candidate_id")) != str(expected_candidate_id)):
+            raise ValueError("release correction candidate binding mismatch")
+        if sha256(expected_source_path) != str((payload.get("source") or {}).get("sha256", "")).upper():
+            raise ValueError("release correction source binding mismatch")
+        report = validate_correction(correction_path, None)
+        source = json.loads(expected_source_path.read_text(encoding="utf-8-sig"))
+        simulations = source.get("simulations") or []
+        if len(simulations) != 1 or not isinstance(simulations[0], dict):
+            raise ValueError("release source must identify exactly one simulation")
+        if str(simulations[0].get("task_id")) != str(expected_task_id):
+            raise ValueError("release source task binding mismatch or missing identity")
+        if (expected_candidate_id is not None
+                and str(simulations[0].get("id")) != str(expected_candidate_id)):
+            raise ValueError("release source candidate binding mismatch or missing identity")
+    except (OSError, KeyError, TypeError, AttributeError) as error:
+        raise ValueError(f"release correction evidence is missing or malformed: {error}") from error
+    if report["reasons"] != ["No independent correction approvals supplied."]:
+        raise ValueError("release correction evidence validation failed")
+    return payload
 
 
 def write_report(result: dict[str, Any], output_dir: Path) -> None:

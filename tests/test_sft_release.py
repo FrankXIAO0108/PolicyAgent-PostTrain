@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from src.training.sft_release import (
@@ -10,8 +11,10 @@ from src.training.sft_release import (
     assess_release,
     sha256,
     write_release,
+    entity_groups,
 )
 from src.verifiers.gold_validation import GoldAnnotation
+from release_fixture_support import bind_test_replay
 
 
 def annotation(task_id: str, label: str, status: str) -> GoldAnnotation:
@@ -63,6 +66,16 @@ def decision(
 
 
 class SftReleaseTests(unittest.TestCase):
+    def test_json_string_tool_entities_are_part_of_split_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as temp_dir:
+            source = Path(temp_dir) / "source.json"
+            source.write_text(json.dumps({"messages": [
+                {"role": "assistant", "tool_calls": [{"arguments": '{"user_id":"u2"}'}]},
+                {"role": "tool", "content": '{"order_id":"o2","product_id":"p2"}'},
+                {"role": "assistant", "content": "{not-json"},
+            ]}), encoding="utf-8")
+            self.assertEqual(entity_groups(source), {"user_id:u2", "order_id:o2", "product_id:p2"})
+
     def test_owner_reviewed_development_requires_explicit_mode(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             source = Path(temp_dir) / "raw.json"
@@ -114,12 +127,16 @@ class SftReleaseTests(unittest.TestCase):
                         "system_policy": "policy",
                         "messages": [
                             {"role": "user", "content": "help"},
+                            {"role": "assistant", "content": "", "tool_calls": [
+                                {"id": "q1", "name": "get_user_details", "arguments": {"user_id": "corrected-user"}}]},
+                            {"role": "tool", "id": "q1", "content": '{"user_id":"corrected-user"}'},
                             {"role": "assistant", "content": "corrected"},
                         ],
                     }
                 ),
                 encoding="utf-8",
             )
+            bind_test_replay(correction, source, "1", "synthetic-candidate-1")
             validation = root / "validation.json"
             validation.write_text(
                 json.dumps(
@@ -154,6 +171,32 @@ class SftReleaseTests(unittest.TestCase):
 
             self.assertTrue(result["ready"])
             self.assertTrue(result["records"][0]["corrected"])
+            self.assertIn("user_id:corrected-user", result["records"][0]["group_ids"])
+
+            # Only the correction introduces this identity; raw train/validation sources do not overlap.
+            other_source = root / "validation_source.json"
+            raw_source(other_source)
+            other_payload = json.loads(other_source.read_text(encoding="utf-8"))
+            other_payload["user_id"] = "corrected-user"
+            other_source.write_text(json.dumps(other_payload), encoding="utf-8")
+            other = decision("2", other_source, split="VALIDATION", groups=("other",))
+            leaked = assess_release([annotation("1", "REVIEW", "ADJUDICATED"),
+                annotation("2", "PASS", "ADJUDICATED")], {"1": corrected, "2": other})
+            self.assertFalse(leaked["ready"])
+            self.assertEqual(leaked["records"], [])
+
+            # A re-hashed failure report must not pass just because an external validation says ready.
+            correction_payload = json.loads(correction.read_text(encoding="utf-8"))
+            replay_path = Path(correction_payload["replay_manifest"]["path"])
+            replay = json.loads(replay_path.read_text(encoding="utf-8"))
+            replay["corrected_replay"]["replay_errors"] = ["SIMULATED replay failed"]
+            replay_path.write_text(json.dumps(replay), encoding="utf-8")
+            correction_payload["replay_manifest"]["sha256"] = sha256(replay_path)
+            correction.write_text(json.dumps(correction_payload), encoding="utf-8")
+            validation.write_text(json.dumps({"ready": True, "task_id": "1", "correction_sha256": sha256(correction)}), encoding="utf-8")
+            corrected = replace(corrected, correction_sha256=sha256(correction), correction_validation_sha256=sha256(validation))
+            with self.assertRaisesRegex(ValueError, "replay"):
+                assess_release([annotation("1", "REVIEW", "ADJUDICATED")], {"1": corrected})
 
     def test_official_test_source_is_rejected_for_release(self) -> None:
         with self.assertRaisesRegex(ValueError, "official TEST"):

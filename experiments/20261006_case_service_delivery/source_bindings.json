@@ -1,0 +1,54 @@
+{
+  "scope": "SANITIZED_ENGINEERING_SUMMARIES",
+  "raw_outputs_published": false,
+  "sources": [
+    {
+      "published_file": "case_service_summary.json",
+      "original_artifact": "output/case_lifecycle_demo_20261006_v5/summary.json",
+      "original_sha256": "3f96bd4c7a2575ecf2b5c0b0c1dcd8a3854c76e9b628547a73c5e412b0f60c57",
+      "transformation": "JSON formatting only"
+    },
+    {
+      "published_file": "case_service_evaluation.json",
+      "original_artifact": "output/case_lifecycle_demo_20261006_v5/evaluation.json",
+      "original_sha256": "c4a3a3fc01ac2b219c5b5c1a4d0f6bf65363424aba99793e8ed71c69fc77b0ff",
+      "transformation": "JSON formatting only"
+    },
+    {
+      "published_file": "case_faults_summary.json",
+      "original_artifact": "output/case_lifecycle_faults_20261006_v1/summary.json",
+      "original_sha256": "69ffc1381f538181fa62bf2d117db63a9ab4ede068c8dcdf26b340214fc9f5fb",
+      "transformation": "JSON formatting only"
+    },
+    {
+      "published_file": "http_service_summary.json",
+      "original_artifact": "output/case_http_live_20261006_v1/summary.json",
+      "original_sha256": "9a5cf4ead5cfb6d3e03d222ee75808e11d8041125c200f5fadf556ca11fdb50a",
+      "transformation": "JSON formatting only"
+    },
+    {
+      "published_file": "qwen_reevaluation_summary.json",
+      "original_artifact": "output/qwen_checkpoint_reeval_20261006_v1/reevaluation_summary.json",
+      "original_sha256": "3fa22e8cd05d781f4744e0048d558482c3f318bccf47564fcb5e7251489b5472",
+      "transformation": "Aggregate fields only; raw per-case private paths omitted"
+    },
+    {
+      "published_file": "case_model_probes.json",
+      "original_artifact": "output/case_model_live_20261006_v1/summary.json",
+      "original_sha256": "512429aa5cce0b2047c9903377314d5108332b95f56cc5eee38aeafb5de5abb9",
+      "transformation": "Three original run summaries assembled; no per-case transcript published"
+    },
+    {
+      "published_file": "case_model_probes.json",
+      "original_artifact": "output/case_model_live_20261006_v2/summary.json",
+      "original_sha256": "87b9b3a5cfe228e5cfe06db5bc64622087463c142e208766d4b8a9ac48c51106",
+      "transformation": "Three original run summaries assembled; no per-case transcript published"
+    },
+    {
+      "published_file": "case_model_probes.json",
+      "original_artifact": "output/case_model_live_20261006_v3/summary.json",
+      "original_sha256": "aceec3f4b873bb957a855128ee55831201ca4c0ddfe66791745efe2c0b773012",
+      "transformation": "Three original run summaries assembled; no per-case transcript published"
+    }
+  ]
+}

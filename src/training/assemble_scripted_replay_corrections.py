@@ -68,7 +68,14 @@ def build_correction_payload(
     replay: dict[str, Any],
     run_manifest_path: Path,
     run_manifest_sha256: str,
+    spec_path: Path | None = None,
+    corrected_messages_path: Path | None = None,
 ) -> dict[str, Any]:
+    local_artifact_paths = {}
+    if spec_path is not None:
+        local_artifact_paths["spec_path"] = str(spec_path.resolve())
+    if corrected_messages_path is not None:
+        local_artifact_paths["corrected_messages_path"] = str(corrected_messages_path.resolve())
     return {
         "schema_version": "retail-scripted-replay-correction-v1",
         "task_id": str(spec["task_id"]),
@@ -91,6 +98,9 @@ def build_correction_payload(
             "sha256": sha256(replay_path),
         },
         "replay_evidence": {
+            # Relocated files retain the receipt's content hashes. The frozen
+            # receipt itself is not rewritten to replace remote absolute paths.
+            "local_artifact_paths": local_artifact_paths,
             "run_manifest": {
                 "path": str(run_manifest_path),
                 "sha256": run_manifest_sha256,
@@ -172,6 +182,8 @@ def assemble(
             replay=replay,
             run_manifest_path=run_manifest_path.resolve(),
             run_manifest_sha256=sha256(run_manifest_path),
+            spec_path=spec_path.resolve(),
+            corrected_messages_path=corrected_path.resolve(),
         )
         correction_path = output_dir / f"correction_task_{task_id}.json"
         write_json(correction_path, payload)

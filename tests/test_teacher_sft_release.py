@@ -5,6 +5,7 @@ from pathlib import Path
 
 from src.training.sft_release import sha256
 from src.training.teacher_sft_release import assess_candidate_release
+from release_fixture_support import bind_test_replay
 
 
 def jsonl(path: Path, rows: list[dict[str, object]]) -> None:
@@ -73,6 +74,7 @@ class TeacherSftReleaseTests(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def write_validation(self, ready: bool = True) -> None:
+        bind_test_replay(self.correction, self.source, "0", "c1")
         self.validation.write_text(
             json.dumps(
                 {
@@ -148,6 +150,32 @@ class TeacherSftReleaseTests(unittest.TestCase):
         self.assertFalse(result["ready"])
         self.assertTrue(any("not ready" in reason for reason in result["reasons"]))
 
+    def test_corrected_entities_are_not_limited_to_source_groups(self):
+        payload = json.loads(self.correction.read_text(encoding="utf-8"))
+        payload["messages"][-1]["content"] = '{"user_id":"new-user","order_id":"new-order"}'
+        self.correction.write_text(json.dumps(payload), encoding="utf-8")
+        self.write_validation()
+        result = assess_candidate_release(self.decisions())
+        self.assertTrue(result["ready"], result["reasons"])
+        self.assertTrue({"user_id:new-user", "order_id:new-order", "user_id:u1", "order_id:#W1"}
+                        <= set(result["records"][0]["group_ids"]))
+
+    def test_ready_validation_does_not_override_failed_replay(self):
+        payload = json.loads(self.correction.read_text(encoding="utf-8"))
+        replay_path = Path(payload["replay_manifest"]["path"])
+        replay = json.loads(replay_path.read_text(encoding="utf-8"))
+        replay["corrected_replay"]["replay_errors"] = ["SIMULATED failed tool replay"]
+        replay_path.write_text(json.dumps(replay), encoding="utf-8")
+        payload["replay_manifest"]["sha256"] = sha256(replay_path)
+        self.correction.write_text(json.dumps(payload), encoding="utf-8")
+        self.validation.write_text(json.dumps({"ready": True, "task_id": "0",
+            "correction_sha256": sha256(self.correction)}), encoding="utf-8")
+        result = assess_candidate_release(self.decisions())
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["records"], [])
+        self.assertEqual(result["counts"]["released"], 0)
+        self.assertTrue(any("replay" in reason for reason in result["reasons"]))
+
     def test_text_tool_mixing_fails_closed(self):
         self.correction.write_text(
             json.dumps(
@@ -201,6 +229,7 @@ class TeacherSftReleaseTests(unittest.TestCase):
             encoding="utf-8",
         )
         second_validation = self.root / "validation_c3.json"
+        bind_test_replay(second_correction, second_source, "2", "c3")
         second_validation.write_text(
             json.dumps(
                 {
@@ -233,6 +262,24 @@ class TeacherSftReleaseTests(unittest.TestCase):
         result = assess_candidate_release(self.decisions(extra))
         self.assertFalse(result["ready"])
         self.assertTrue(any("leakage" in reason for reason in result["reasons"]))
+
+        # Original sources are now disjoint; the new overlap exists only in corrected text.
+        payload = json.loads(second_source.read_text(encoding="utf-8"))
+        payload["user_id"] = "u2"
+        second_source.write_text(json.dumps(payload), encoding="utf-8")
+        bind_test_replay(second_correction, second_source, "2", "c3")
+        second_validation.write_text(json.dumps({"ready": True, "task_id": "2",
+            "correction_sha256": sha256(second_correction)}), encoding="utf-8")
+        extra[0].update(source_sha256=sha256(second_source), correction_sha256=sha256(second_correction),
+                        correction_validation_sha256=sha256(second_validation), group_ids=["user_id:u2", "order_id:#W2"])
+        payload = json.loads(self.correction.read_text(encoding="utf-8"))
+        payload["messages"][-1]["content"] = '{"user_id":"u2"}'
+        self.correction.write_text(json.dumps(payload), encoding="utf-8")
+        self.write_validation()
+        result = assess_candidate_release(self.decisions(extra))
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["records"], [])
+        self.assertTrue(any("Group leakage" in reason for reason in result["reasons"]))
 
 
 if __name__ == "__main__":

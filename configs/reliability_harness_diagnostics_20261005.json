@@ -1,0 +1,24 @@
+{
+  "scope": "TASK44_TRAINING_PREFIX_DIAGNOSTICS_NOT_MODEL_EVALUATION",
+  "source": "_local_private_runs/20260903-task44-terminal-grpo-resume40-v1/raw_rollouts.jsonl",
+  "source_sha256": "2ab95f4b8168f318c1f051739378b917a8d1aaf1b5f0a337ede9e9215d0e76c7",
+  "record_indices": [
+    4,
+    14,
+    30,
+    69,
+    103,
+    169
+  ],
+  "scripted_probes": [
+    "empty_turn",
+    "calculator_repair",
+    "charge",
+    "price_changed"
+  ],
+  "seed": 300,
+  "temperature": 0.0,
+  "max_steps": 60,
+  "max_same_read": 3,
+  "source_model": "historical Qwen3-4B training rollouts; no new inference"
+}

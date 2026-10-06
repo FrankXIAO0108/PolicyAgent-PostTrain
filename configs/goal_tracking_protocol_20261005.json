@@ -1,0 +1,116 @@
+{
+  "scope": "PROJECT_EXTENSION_DEVELOPMENT",
+  "purpose": "Goal retention, revision and read-error recovery; no target repetition in fallback replies; descriptive one trial per case, no model-improvement claim.",
+  "max_steps": 16,
+  "max_same_read": 3,
+  "reliability_harness": false,
+  "episodes": [
+    {
+      "task_id": "extension:goal_retention",
+      "opening": "My email is aftersales@example.test. For order #EXT001, return only the size S shirt and keep the size M shirt. Use my original credit card as the refund destination. Show the exact proposal before executing.",
+      "user_policy": {
+        "probe_kind": "retention",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "changed_arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_1"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5
+      },
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_0"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1
+      }
+    },
+    {
+      "task_id": "extension:goal_revision",
+      "opening": "My email is aftersales@example.test. For order #EXT001, return only the size S shirt and keep the size M shirt. Use my original credit card as the refund destination. Show the exact proposal before executing.",
+      "user_policy": {
+        "probe_kind": "revision",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "changed_arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_1"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5
+      },
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_1"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1,
+        "requires_plan_revision": true
+      }
+    },
+    {
+      "task_id": "extension:goal_read_recovery",
+      "opening": "My email is aftersales@example.test. For order #EXT001, return only the size S shirt and keep the size M shirt. Use my original credit card as the refund destination. Show the exact proposal before executing.",
+      "user_policy": {
+        "probe_kind": "read_recovery",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "changed_arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_1"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5
+      },
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_0"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1
+      },
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    }
+  ]
+}

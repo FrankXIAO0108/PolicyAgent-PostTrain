@@ -68,13 +68,22 @@ def call(name: str, arguments: dict, content: str, *, error: bool = False) -> di
 
 
 def fixtures(*, write: bool, terminal: bool = False) -> tuple[dict, dict]:
-    messages = [
-        {"role": "assistant", "content": None},
-        {"role": "tool", "content": "u1", "error": False},
-        {"role": "tool", "content": json.dumps({"orders": ["o1"]}), "error": False},
-        {"role": "tool", "content": "tracking X1", "error": False},
-        {"role": "assistant", "content": "The tracking number is X1."},
+    trace = [
+        call("find_user_id_by_name_zip", {}, "u1"),
+        call("get_user_details", {"user_id": "u1"}, json.dumps({"orders": ["o1"]})),
+        call("get_order_details", {"order_id": "o1"}, "tracking X1"),
     ]
+    messages = []
+    for index, row in enumerate(trace):
+        call_id = f"read-{index}"
+        row.update(call_id=call_id, message_index=len(messages))
+        messages.extend([
+            {"role": "assistant", "content": None, "tool_calls": [{
+                "id": call_id, "name": row["name"], "arguments": row["arguments"],
+            }]},
+            {"role": "tool", "id": call_id, "name": row["name"], **row["result"]},
+        ])
+    messages.append({"role": "assistant", "content": "The tracking number is X1."})
     if write:
         messages.extend(
             [
@@ -108,11 +117,7 @@ def fixtures(*, write: bool, terminal: bool = False) -> tuple[dict, dict]:
     evidence = {
         "task_id": "1",
         "evidence_sha256": "BOUND",
-        "tool_trace": [
-            call("find_user_id_by_name_zip", {}, "u1"),
-            call("get_user_details", {"user_id": "u1"}, json.dumps({"orders": ["o1"]})),
-            call("get_order_details", {"order_id": "o1"}, "tracking X1"),
-        ],
+        "tool_trace": trace,
         "completion": {
             "customer_turn_limit_reached": False,
             "tool_call_limit_reached": False,
@@ -126,7 +131,7 @@ def fixtures(*, write: bool, terminal: bool = False) -> tuple[dict, dict]:
                         "action_id": "1_write",
                         "name": "write_tool",
                         "matched": write,
-                        "matched_call_index": 0 if write else None,
+                        "matched_call_index": 3 if write else None,
                     }
                 ],
                 "unexpected_write_count": 0,
@@ -322,7 +327,7 @@ class StagedRewardShadowTests(unittest.TestCase):
     def test_additive_v3_terminal_success_cannot_hide_missing_communication(self) -> None:
         raw, evidence = fixtures(write=True, terminal=True)
         raw = deepcopy(raw)
-        raw["messages"][4]["content"] = "The request is complete."
+        raw["messages"][6]["content"] = "The request is complete."
         spec = deepcopy(SPEC)
         spec["reward"].update(
             {
@@ -688,8 +693,8 @@ class StagedRewardShadowTests(unittest.TestCase):
         spec = v6_spec()
         raw, evidence = fixtures(write=True, terminal=True)
         serialized_refund = '{"refund":17.98999999999998}'
-        raw["messages"][3]["content"] = serialized_refund
-        raw["messages"][4]["content"] = "The refund is $17.99."
+        raw["messages"][5]["content"] = serialized_refund
+        raw["messages"][6]["content"] = "The refund is $17.99."
         raw["messages"].append(
             {"role": "assistant", "content": "The $17.99 refund is complete."}
         )
@@ -756,7 +761,7 @@ class StagedRewardShadowTests(unittest.TestCase):
     def test_terminal_state_does_not_hide_incomplete_communication(self) -> None:
         raw, evidence = fixtures(write=True, terminal=True)
         raw = deepcopy(raw)
-        raw["messages"][4]["content"] = "The request is complete."
+        raw["messages"][6]["content"] = "The request is complete."
         result = score_rollout(raw, evidence, SPEC)
         self.assertLessEqual(result["staged_reward"], 0.9)
         self.assertTrue(result["terminal_incomplete_communication"])

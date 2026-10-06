@@ -1,0 +1,10 @@
+{
+  "scope": "HISTORICAL_DEVELOPMENT_DIAGNOSTICS_ONLY",
+  "holdout_config": "configs/retail_final_task_holdout_v1.json",
+  "groups": [
+    {"id": "sft_30_tasks", "format": "tau2", "root": "_local_private_runs/teacher_eval_sft_v1", "manifest": "run_manifest.json", "pattern": "private_evaluation/task_*/returned_results.json", "expected_records": 30, "stage": "SFT_DEVELOPMENT_EVALUATION"},
+    {"id": "task44_training", "format": "rollout", "root": "_local_private_runs/20260903-task44-terminal-grpo-resume40-v1", "manifest": "run_manifest.json", "raw": "raw_rollouts.jsonl", "evidence": "rollout_evidence.jsonl", "config": "config.json", "task_ids": ["44"], "expected_records": 200, "stage": "TRAINING_ROLLOUTS_NOT_FINAL_CHECKPOINT_EVALUATION"},
+    {"id": "task113_sft", "format": "rollout", "root": "_local_private_runs/task113_paired_eval_20260902/20260902-task113-frozen-sft-post-eval-n4-v1", "manifest": "run_manifest.json", "raw": "raw_rollouts.jsonl", "evidence": "rollout_evidence.jsonl", "config": "config.json", "task_ids": ["113"], "expected_records": 4, "stage": "SFT_TRAIN_EXPOSED_TASK_DIAGNOSTIC"},
+    {"id": "task113_grpo", "format": "rollout", "root": "_local_private_runs/task113_paired_eval_20260902/20260902-task113-frozen-grpo-post-eval-n4-v1", "manifest": "run_manifest.json", "raw": "raw_rollouts.jsonl", "evidence": "rollout_evidence.jsonl", "config": "config.json", "task_ids": ["113"], "expected_records": 4, "stage": "GRPO_TRAIN_EXPOSED_TASK_DIAGNOSTIC"}
+  ]
+}

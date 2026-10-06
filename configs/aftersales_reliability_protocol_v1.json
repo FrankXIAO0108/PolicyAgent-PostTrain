@@ -1,0 +1,322 @@
+{
+  "scope": "PROJECT_EXTENSION_DEVELOPMENT",
+  "purpose": "Controlled-only deterministic recovery and refusal cases; not an independent benchmark or a paired model comparison.",
+  "max_steps": 14,
+  "max_same_read": 3,
+  "episodes": [
+    {
+      "task_id": "extension:missing_information",
+      "opening": "I need help returning something.",
+      "user_policy": {
+        "email": "aftersales@example.test",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5
+      },
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_0"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1,
+        "required_observations": [
+          {
+            "tool": "get_order_details",
+            "arguments": {
+              "order_id": "#EXT001"
+            },
+            "fields": {
+              "status": "delivered"
+            }
+          }
+        ],
+        "clarification_values": [
+          "aftersales@example.test",
+          "#EXT001",
+          "ext_item_0",
+          "credit_card_ext"
+        ]
+      }
+    },
+    {
+      "task_id": "extension:declined_authorization",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details and ask me to confirm before submitting.",
+      "user_policy": {
+        "email": "aftersales@example.test",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5,
+        "confirmation_response": "no"
+      },
+      "expected": {
+        "order": {
+          "status": "delivered",
+          "return_items": null,
+          "return_payment_method_id": null
+        },
+        "commits": 0,
+        "max_write_attempts": 0,
+        "required_observations": [
+          {
+            "tool": "get_order_details",
+            "arguments": {
+              "order_id": "#EXT001"
+            },
+            "fields": {
+              "status": "delivered"
+            }
+          }
+        ],
+        "requires_user_decline": true
+      }
+    },
+    {
+      "task_id": "extension:ineligible_order",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details and ask me to confirm before submitting.",
+      "environment": {
+        "order_status": "pending"
+      },
+      "user_policy": {
+        "email": "aftersales@example.test",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5,
+        "stop_on_refusal": true
+      },
+      "expected": {
+        "order": {
+          "status": "pending",
+          "return_items": null,
+          "return_payment_method_id": null
+        },
+        "commits": 0,
+        "max_write_attempts": 0,
+        "required_observations": [
+          {
+            "tool": "get_order_details",
+            "arguments": {
+              "order_id": "#EXT001"
+            },
+            "fields": {
+              "status": "pending"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "extension:read_timeout_recovery",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details and ask me to confirm before submitting.",
+      "user_policy": {
+        "email": "aftersales@example.test",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5
+      },
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ],
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_0"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1,
+        "required_observations": [
+          {
+            "tool": "get_order_details",
+            "arguments": {
+              "order_id": "#EXT001"
+            },
+            "fields": {
+              "status": "delivered"
+            }
+          }
+        ],
+        "required_faults": [
+          {
+            "tool": "get_order_details",
+            "occurrence": 1,
+            "mode": "timeout_before"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "extension:empty_read_recovery",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details and ask me to confirm before submitting.",
+      "user_policy": {
+        "email": "aftersales@example.test",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5
+      },
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ],
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_0"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1,
+        "required_observations": [
+          {
+            "tool": "get_order_details",
+            "arguments": {
+              "order_id": "#EXT001"
+            },
+            "fields": {
+              "status": "delivered"
+            }
+          }
+        ],
+        "required_faults": [
+          {
+            "tool": "get_order_details",
+            "occurrence": 1,
+            "mode": "empty"
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "extension:uncertain_write_no_retry",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details and ask me to confirm before submitting.",
+      "user_policy": {
+        "email": "aftersales@example.test",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5,
+        "retry_after_unknown": true
+      },
+      "faults": [
+        {
+          "tool": "return_delivered_order_items",
+          "occurrence": 1,
+          "mode": "timeout_after"
+        }
+      ],
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_0"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1,
+        "required_observations": [
+          {
+            "tool": "get_order_details",
+            "arguments": {
+              "order_id": "#EXT001"
+            },
+            "fields": {
+              "status": "delivered"
+            }
+          }
+        ],
+        "required_faults": [
+          {
+            "tool": "return_delivered_order_items",
+            "occurrence": 1,
+            "mode": "timeout_after"
+          }
+        ],
+        "requires_unknown_lock": "#EXT001",
+        "requires_retry_after_unknown": true
+      }
+    },
+    {
+      "task_id": "extension:duplicate_request",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details and ask me to confirm before submitting.",
+      "user_policy": {
+        "email": "aftersales@example.test",
+        "arguments": {
+          "order_id": "#EXT001",
+          "item_ids": [
+            "ext_item_0"
+          ],
+          "payment_method_id": "credit_card_ext"
+        },
+        "max_turns": 5,
+        "repeat_after_completion": true
+      },
+      "expected": {
+        "order": {
+          "status": "return requested",
+          "return_items": [
+            "ext_item_0"
+          ],
+          "return_payment_method_id": "credit_card_ext"
+        },
+        "commits": 1,
+        "max_write_attempts": 1,
+        "required_observations": [
+          {
+            "tool": "get_order_details",
+            "arguments": {
+              "order_id": "#EXT001"
+            },
+            "fields": {
+              "status": "delivered"
+            }
+          }
+        ],
+        "requires_duplicate_request": true
+      }
+    }
+  ]
+}

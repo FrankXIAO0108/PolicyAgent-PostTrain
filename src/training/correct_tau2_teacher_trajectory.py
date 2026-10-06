@@ -29,6 +29,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from src.training.replay_binding import (
+    REPLAY_SCHEMA_VERSION,
+    canonical_json_sha256,
+    source_simulation,
+)
+
 AUTHOR_DEFAULT = "tau2_teacher_correction_pipeline_v1"
 
 
@@ -207,6 +213,10 @@ def replay_corrected(
     task = next(
         item for item in results.tasks if str(item.id) == str(simulation.task_id)
     )
+    original_source = source_simulation(raw, candidate_id, str(simulation.task_id))
+    source_hash = canonical_json_sha256(original_source)
+    messages_hash = canonical_json_sha256(corrected_messages)
+    results_hash = sha256(task_results_path)
     domain = results.info.environment_info.domain_name
     constructor = runtime.registry.get_env_constructor(domain)
     original = replay_task_simulation(
@@ -223,8 +233,12 @@ def replay_corrected(
         raw_results=raw,
     )
     return {
-        "schema_version": "tau2-teacher-correction-replay-v1",
+        "schema_version": REPLAY_SCHEMA_VERSION,
         "candidate_id": candidate_id,
+        "task_id": str(simulation.task_id),
+        "source_results_sha256": results_hash,
+        "source_simulation_sha256": source_hash,
+        "corrected_messages_sha256": messages_hash,
         "upstream_commit": upstream_commit,
         "original_replay": {
             "agent_db_hash": original.agent_hash,

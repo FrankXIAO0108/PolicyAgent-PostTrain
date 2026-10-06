@@ -11,8 +11,19 @@ import json
 from pathlib import Path
 from typing import Any
 
+from src.training.correction_validation import validate_release_correction
+
 from src.training.scan_teacher_pii import scan_trajectory
-from src.training.sft_release import _normalize_messages, sha256
+from src.training.replay_binding import (
+    REPLAY_SCHEMA_VERSION,
+    canonical_json_sha256,
+    source_simulation,
+)
+from src.training.sft_release import (
+    _normalize_messages,
+    entity_groups_from_payload,
+    sha256,
+)
 
 
 HARD_ENTITY_KEYS = {"user_id", "order_id"}
@@ -23,26 +34,8 @@ def _load(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def _walk_entities(value: Any, keys: set[str], result: set[str]) -> None:
-    if isinstance(value, dict):
-        for key, nested in value.items():
-            if key in keys and isinstance(nested, (str, int)):
-                result.add(f"{key}:{nested}")
-            _walk_entities(nested, keys, result)
-    elif isinstance(value, list):
-        for nested in value:
-            _walk_entities(nested, keys, result)
-    elif isinstance(value, str) and value.lstrip().startswith(("{", "[")):
-        try:
-            _walk_entities(json.loads(value), keys, result)
-        except (TypeError, ValueError):
-            pass
-
-
 def entity_groups(payload: Any, keys: set[str]) -> set[str]:
-    result: set[str] = set()
-    _walk_entities(payload, keys, result)
-    return result
+    return entity_groups_from_payload(payload, keys)
 
 
 def _fingerprint(messages: list[dict[str, Any]]) -> str:
@@ -79,6 +72,14 @@ def assess_batch(approval_path: Path, existing_dataset_path: Path, final_holdout
         raise ValueError("approved hard split policy mismatch")
     if set(policy.get("reported_not_hard") or []) != {"product_id"}:
         raise ValueError("approved product reporting policy mismatch")
+
+    approved_inputs = approval.get("bindings") or {}
+    for label, input_path in (
+        ("existing_dataset", existing_dataset_path),
+        ("final_holdout_config", final_holdout_config_path),
+    ):
+        if sha256(input_path) != str(approved_inputs.get(f"{label}_sha256") or "").upper():
+            raise ValueError(f"approved {label} hash mismatch or missing binding")
 
     existing = [json.loads(line) for line in existing_dataset_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
     existing_ids = {str(row["candidate_id"]) for row in existing}
@@ -130,21 +131,52 @@ def assess_batch(approval_path: Path, existing_dataset_path: Path, final_holdout
         if sha256(replay_path) != str(replay_binding["sha256"]).upper():
             raise ValueError(f"replay hash mismatch: {candidate_id}")
         replay = _load(replay_path)
+        if replay.get("schema_version") != REPLAY_SCHEMA_VERSION:
+            raise ValueError("replay schema version lacks required bindings; rerun replay")
+        if (str(replay.get("candidate_id")) != candidate_id
+                or str(replay.get("task_id")) != task_id):
+            raise ValueError(f"replay candidate/task binding mismatch: {candidate_id}")
+        if canonical_json_sha256(correction["messages"]) != str(
+            replay.get("corrected_messages_sha256") or ""
+        ).upper():
+            raise ValueError(f"replay messages hash mismatch: {candidate_id}")
+        source_payload = _load(source_path)
+        source_row = source_simulation(source_payload, candidate_id, task_id)
+        if canonical_json_sha256(source_row) != str(
+            replay.get("source_simulation_sha256") or ""
+        ).upper():
+            raise ValueError(f"replay source simulation hash mismatch: {candidate_id}")
+        provenance = correction.get("source_provenance") or {}
+        results_path = provenance.get("task_results_path")
+        results_hash = str(provenance.get("task_results_sha256") or "").upper()
+        if (not results_path or not results_hash
+                or results_hash != str(replay.get("source_results_sha256") or "").upper()
+                or sha256(Path(str(results_path))) != results_hash):
+            raise ValueError(f"replay source results hash mismatch: {candidate_id}")
+        results_row = source_simulation(_load(Path(str(results_path))), candidate_id, task_id)
+        if canonical_json_sha256(results_row) != canonical_json_sha256(source_row):
+            raise ValueError(f"replay source results simulation hash mismatch: {candidate_id}")
         replay_ok = replay.get("state_preserved") is True and all(
             replay[key].get("db_match") is True and not replay[key].get("replay_errors")
             for key in ("original_replay", "corrected_replay")
         )
         if not replay_ok:
             raise ValueError(f"replay/state gate failed: {candidate_id}")
+        validate_release_correction(
+            path, expected_source_path=source_path, expected_task_id=task_id,
+            expected_candidate_id=candidate_id,
+        )
         if scan_trajectory(correction, path)["hits"]:
             raise ValueError(f"assistant prose PII gate failed: {candidate_id}")
         messages = _normalize_messages(correction["messages"], candidate_id)
         fingerprint = _fingerprint(correction["messages"])
         if fingerprint in seen_fingerprints or fingerprint in existing_fingerprints:
             raise ValueError(f"exact duplicate trajectory: {candidate_id}")
-        source_payload = _load(source_path)
-        hard_groups = entity_groups(source_payload, HARD_ENTITY_KEYS)
-        products = entity_groups(source_payload, REPORTED_ENTITY_KEYS)
+        # A correction inherits old isolation constraints and may add new ones.
+        hard_groups = (entity_groups(source_payload, HARD_ENTITY_KEYS)
+                       | entity_groups(correction["messages"], HARD_ENTITY_KEYS))
+        products = (entity_groups(source_payload, REPORTED_ENTITY_KEYS)
+                    | entity_groups(correction["messages"], REPORTED_ENTITY_KEYS))
         hard_overlap = sorted(hard_groups & validation_hard)
         if hard_overlap:
             raise ValueError(f"hard entity leakage for {candidate_id}: {hard_overlap}")

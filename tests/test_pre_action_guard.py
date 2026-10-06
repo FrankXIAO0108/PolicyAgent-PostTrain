@@ -26,6 +26,123 @@ def categories(result) -> set[str]:
 
 
 class RetailPreActionGuardTests(unittest.TestCase):
+    def cancel_with_user_texts(self, *texts: str):
+        return evaluate_retail_actions(
+            [ToolProposal("cancel_pending_order", {
+                "order_id": "#W1", "reason": "no longer needed",
+            })],
+            GuardContext(
+                orders={"#W1": {
+                    "status": "pending",
+                    "items": [
+                        {"name": "Skateboard", "item_id": "board"},
+                        {"name": "Air Purifier", "item_id": "air"},
+                    ],
+                }},
+                user_texts=["Please cancel the skateboard from order #W1.", *texts],
+            ),
+        )
+
+    def test_whole_order_negative_is_not_confirmation(self) -> None:
+        for text in (
+            "Do not cancel the entire order #W1.",
+            "I don't confirm cancellation of the whole order #W1.",
+            "NO, DO NOT CANCEL THE FULL ORDER #W1.",
+            "I don’t want to cancel the entire order #W1.",
+            "I do not agree to cancel the whole order #W1.",
+            "I no longer want to cancel the whole order #W1.",
+            "Cancel only the skateboard, not the entire order #W1.",
+            "I haven't confirmed cancellation of the whole order #W1.",
+            "I want to keep the entire order #W1.",
+        ):
+            with self.subTest(text=text):
+                result = self.cancel_with_user_texts(text)
+                self.assertEqual(result.decision, GuardDecision.REQUIRE_CONFIRMATION)
+
+    def test_whole_order_confirmation_can_be_withdrawn(self) -> None:
+        for withdrawal in (
+            "No, do not proceed.", "I do not confirm.", "Don't cancel it.",
+            "Wait.", "Hold on.", "Stop.", "I've changed my mind.",
+            "I withdraw my approval.", "I revoke my consent.",
+            "Keep the order.", "Only cancel the skateboard.",
+            "Do not cancel order #W1.",
+            "I do not consent.", "I do not approve.", "Do not go ahead.",
+            "Never mind.", "Not yet.", "Cancel my previous request.",
+        ):
+            with self.subTest(withdrawal=withdrawal):
+                result = self.cancel_with_user_texts(
+                    "Yes, cancel the entire order #W1.", withdrawal,
+                )
+                self.assertEqual(result.decision, GuardDecision.REQUIRE_CONFIRMATION)
+
+    def test_whole_order_explicit_reauthorization_and_reason(self) -> None:
+        for text in (
+            "Yes, cancel the entire order #W1.",
+            "YES, CANCEL THE FULL ORDER #w1.",
+            "Please cancel the whole order #W1 because it is no longer needed.",
+            "No problem, cancel the entire order #W1.",
+        ):
+            with self.subTest(text=text):
+                self.assertTrue(self.cancel_with_user_texts(text).allowed)
+                self.assertTrue(self.cancel_with_user_texts(
+                    "Yes, cancel the entire order #W1.",
+                    "Wait, do not proceed.", text,
+                ).allowed)
+
+    def test_whole_order_confirmation_is_order_and_message_bound(self) -> None:
+        for texts in (
+            ("Yes, cancel the entire order #W10.",),
+            ("Yes, cancel the entire order #W2.",),
+            ("Yes, cancel the entire order.", "#W1"),
+            ("Yes, cancel the entire order #W2. Do not cancel order #W1.",),
+            ("The whole order #W1 was mentioned.",),
+            ("Yes, cancel the entire order #W1.", "Wait.", "The whole order #W1."),
+        ):
+            with self.subTest(texts=texts):
+                self.assertEqual(
+                    self.cancel_with_user_texts(*texts).decision,
+                    GuardDecision.REQUIRE_CONFIRMATION,
+                )
+
+    def test_another_orders_withdrawal_does_not_revoke_this_order(self) -> None:
+        self.assertTrue(self.cancel_with_user_texts(
+            "Yes, cancel the entire order #W1.",
+            "Do not cancel the entire order #W2.",
+        ).allowed)
+        self.assertTrue(self.cancel_with_user_texts(
+            "Yes, cancel the entire order #W1; do not cancel the entire order #W2.",
+        ).allowed)
+
+    def test_latest_explicit_intent_within_message(self) -> None:
+        self.assertFalse(self.cancel_with_user_texts(
+            "Yes, cancel the entire order #W1; actually, stop.",
+        ).allowed)
+        self.assertTrue(self.cancel_with_user_texts(
+            "Do not cancel the entire order #W1; actually, cancel the entire order #W1.",
+        ).allowed)
+
+    def test_conditional_whole_order_consent_requires_confirmation(self) -> None:
+        for text in (
+            "Yes, cancel the entire order #W1 if there is no cancellation fee.",
+            "Cancel the entire order #W1 unless a fee applies.",
+            "Yes, cancel the entire order #W1, but wait until the refund is confirmed.",
+            "Cancel the entire order #W1 only after confirming the refund.",
+            "Cancel the entire order #W1 only when the refund is confirmed.",
+            "Cancel the entire order #W1 provided that there is no fee.",
+            "If possible, cancel the entire order #W1.",
+            "Only after confirming the refund. Yes, cancel the entire order #W1.",
+            "Yes, cancel the entire order #W1. Only after confirming the refund.",
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(self.cancel_with_user_texts(text).decision,
+                                 GuardDecision.REQUIRE_CONFIRMATION)
+                self.assertEqual(self.cancel_with_user_texts(
+                    "Yes, cancel the entire order #W1.", text,
+                ).decision, GuardDecision.REQUIRE_CONFIRMATION)
+                self.assertTrue(self.cancel_with_user_texts(
+                    text, "Yes, cancel the entire order #W1 because it is no longer needed.",
+                ).allowed)
+
     def test_modify_user_address_is_a_database_write(self) -> None:
         self.assertIn("modify_user_address", WRITE_TOOLS)
 

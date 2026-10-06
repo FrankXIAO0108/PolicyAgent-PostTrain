@@ -152,15 +152,74 @@ def _mentioned_cancel_items(
 
 
 def _whole_order_confirmed(context: GuardContext, order_id: str) -> bool:
-    text = _normal("\n".join(context.user_texts))
-    order = re.escape(order_id.lower())
-    return bool(
-        re.search(
-            rf"(whole|entire|full)\s+order.{{0,100}}{order}"
-            rf"|{order}.{{0,100}}(whole|entire|full)\s+order",
-            text,
-        )
+    """Track explicit whole-order consent and later withdrawal for this order.
+
+    This remains the item-to-whole-order scope check, not a general consent
+    verifier. Separate messages cannot supply halves of a confirmation, and a
+    reference to another order must not authorize or revoke this order.
+    """
+    target = order_id.lower()
+    order = rf"(?<![\w#]){re.escape(target)}(?![\w-])"
+    whole_order = re.compile(
+        rf"\b(?:whole|entire|full)\s+order\b.{{0,100}}{order}"
+        rf"|{order}.{{0,100}}\b(?:whole|entire|full)\s+order\b"
     )
+    affirmative = re.compile(r"\b(?:yes|confirm(?:ed)?|cancel|go ahead|proceed|do it|agree)\b")
+    conditional = re.compile(
+        r"\b(?:if|unless|until)\b|\bonly\s+(?:after|when|once)\b|\bprovided\s+that\b"
+    )
+    withdrawal = re.compile(
+        r"(?:^|,\s*)no\b(?!\s+(?:longer\s+needed|problem)\b)"
+        r"|\b(?:do not|don't|didn't|haven't|won't|never|cannot|can't|not)\s+"
+        r"(?:(?:want|wish|agree|consent|intend)\s+(?:to\s+)?)?"
+        r"(?:cancel(?:ling|ing|led)?|proceed(?:ing)?|confirm(?:ed|ing)?|"
+        r"agree(?:d|ing)?|authoriz(?:e|ed|ing)|consent|approve|go ahead|do it)\b"
+        r"|\bno longer\s+(?:want|wish|intend|agree|consent)\s+"
+        r"(?:to\s+)?(?:cancel|proceed)\b"
+        r"|\bnot\s+(?:the\s+)?(?:whole|entire|full)\s+order\b"
+        r"|\b(?:withdraw|revoke|retract|rescind)(?:n|d|ed)?\s+"
+        r"(?:(?:my|the|previous|earlier)\s+)*"
+        r"(?:approval|consent|confirmation|authorization|permission)\b"
+        r"|\b(?:changed|change)\s+my\s+mind\b"
+        r"|\bcancel\s+(?:(?:my|the|previous|earlier)\s+)+(?:request|approval|confirmation)\b"
+        r"|(?:^|,\s*|\bplease\s+)(?:wait|stop|hold on|hold off|pause|never mind|not yet)\b"
+        r"|\bkeep\s+(?:(?:the|my|this|that)\s+)?"
+        r"(?:(?:whole|entire|full)\s+)?(?:order|it|#[\w-]+)\b"
+    )
+    confirmed = False
+    for message in context.user_texts:
+        text = str(message).lower().replace("\u2019", "'")
+        unresolved_condition = False
+        # Retail order IDs are #-prefixed. Also support explicitly known IDs
+        # without that prefix, while never matching #W1 inside #W10.
+        message_orders = set(re.findall(r"#[\w-]+", text))
+        for known in {*context.orders, order_id}:
+            if re.search(rf"(?<![\w#]){re.escape(known.lower())}(?![\w-])", text):
+                message_orders.add(known.lower())
+        topic_orders = message_orders if len(message_orders) == 1 else set()
+        for segment in re.split(r"[.!?;\n]+|\b(?:but|however)\b", text):
+            clause = _normal(segment)
+            clause_orders = {value for value in message_orders if re.search(
+                rf"(?<![\w#]){re.escape(value)}(?![\w-])", clause
+            )}
+            if clause_orders:
+                topic_orders = clause_orders
+            if topic_orders and target not in topic_orders:
+                continue
+            bound_whole_order = bool(whole_order.search(clause))
+            item_only = re.search(r"\b(?:only|just)\s+cancel\b|\bcancel\s+(?:only|just)\b", clause)
+            if conditional.search(clause):
+                # Conditions are not evaluated by this scope guard. Keep a
+                # condition attached across clauses of the same user message;
+                # a later explicit unconditional message can reauthorize.
+                unresolved_condition = True
+                confirmed = False
+            elif withdrawal.search(clause) or (item_only and not bound_whole_order):
+                confirmed = False
+            elif (bound_whole_order and clause_orders == {target}
+                  and affirmative.search(clause) and not unresolved_condition):
+                confirmed = True
+    return confirmed
 
 
 def _known_variant_checks(

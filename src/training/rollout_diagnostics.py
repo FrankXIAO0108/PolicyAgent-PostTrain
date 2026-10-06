@@ -1850,13 +1850,23 @@ def make_sampling_trainer(
                     try:
                         return function(**arguments)
                     except Exception as exc:
+                        from src.rl.retail_agentic_env import EpisodeTerminatedError
                         from src.rl.user_simulator_fail_fast import (
                             UserSimulatorSystemFailure,
                         )
 
                         env = self.environments[index]
                         code = "TOOL_EXCEPTION"
-                        if isinstance(exc, UserSimulatorSystemFailure):
+                        protocol_details = {}
+                        if isinstance(exc, EpisodeTerminatedError):
+                            # A rejected post-STOP proposal is neither a user API
+                            # failure nor a budget overrun, even at the limit.
+                            code = exc.code
+                            protocol_details = {
+                                "category": exc.category,
+                                "retryable": exc.retryable,
+                            }
+                        elif isinstance(exc, UserSimulatorSystemFailure):
                             code = "USER_API_ERROR"
                         elif type(exc).__name__ == "OutOfMemoryError":
                             code = "OOM"
@@ -1878,6 +1888,7 @@ def make_sampling_trainer(
                                 "row": index,
                                 "code": code,
                                 "exception_type": type(exc).__name__,
+                                **protocol_details,
                             }
                         )
                         if code in {"USER_API_ERROR", "OOM"}:

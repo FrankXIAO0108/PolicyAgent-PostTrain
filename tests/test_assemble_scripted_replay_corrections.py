@@ -68,6 +68,8 @@ class AssembleScriptedReplayCorrectionsTests(unittest.TestCase):
                 replay={"result": {"reward": 0}, "state": {"hash": "x"}},
                 run_manifest_path=run_path,
                 run_manifest_sha256=sha256(run_path),
+                spec_path=root / "spec.json",
+                corrected_messages_path=root / "messages.json",
             )
 
             self.assertEqual(payload["generation_mode"], "ENVIRONMENT_REPLAY")
@@ -77,6 +79,10 @@ class AssembleScriptedReplayCorrectionsTests(unittest.TestCase):
                 sha256(run_path),
             )
             self.assertEqual(payload["system_policy"], "policy\n")
+            self.assertEqual(payload["replay_evidence"]["local_artifact_paths"], {
+                "spec_path": str((root / "spec.json").resolve()),
+                "corrected_messages_path": str((root / "messages.json").resolve()),
+            })
 
 
 if __name__ == "__main__":

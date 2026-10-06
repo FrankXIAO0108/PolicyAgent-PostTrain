@@ -1,5 +1,11 @@
 import unittest
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
+from src.training import correct_tau2_teacher_trajectory as correction_module
+from src.training.replay_binding import canonical_json_sha256
 from src.training.correct_tau2_teacher_trajectory import (
     apply_assistant_replacements,
     serialize_and_clean,
@@ -25,6 +31,40 @@ def source_messages():
 
 
 class CorrectTrajectoryTests(unittest.TestCase):
+    def test_replay_producer_binds_the_actual_source_and_message_input(self):
+        source = {"id": "c1", "task_id": "44", "messages": source_messages()}
+        corrected_messages, _ = serialize_and_clean(source["messages"])
+        simulation = SimpleNamespace(id="c1", task_id="44", model_dump=lambda **kw: dict(source))
+        results = SimpleNamespace(
+            simulations=[simulation], tasks=[SimpleNamespace(id="44")],
+            info=SimpleNamespace(environment_info=SimpleNamespace(domain_name="retail")),
+        )
+        runtime = Mock()
+        runtime.load_results.return_value = (results, {"simulations": [source]})
+        outcome = SimpleNamespace(agent_hash="same", gold_hash="same", db_match=True,
+                                  replay_errors=[])
+        # Isolate only the environment. Content binding runs in the real producer.
+        simulation_model = Mock()
+        with tempfile.TemporaryDirectory() as directory:
+            source_path = Path(directory) / "results.json"
+            source_path.write_text('{"frozen":true}', encoding="utf-8")
+            with patch.dict("sys.modules", {"tau2.data_model.simulation": SimpleNamespace(
+                SimulationRun=simulation_model,
+            )}), patch("src.evaluation.replay_evaluator.Tau2Runtime", return_value=runtime), \
+                    patch("src.evaluation.replay_evaluator.replay_task_simulation",
+                          return_value=outcome) as replay:
+                manifest = correction_module.replay_corrected(
+                    Path(directory), source_path, "c1", corrected_messages, "upstream"
+                )
+            self.assertEqual(replay.call_count, 2)
+            self.assertEqual(manifest["schema_version"], "tau2-teacher-correction-replay-v2")
+            self.assertEqual(manifest["candidate_id"], "c1")
+            self.assertEqual(manifest["task_id"], "44")
+            self.assertEqual(manifest["source_results_sha256"], correction_module.sha256(source_path))
+            self.assertEqual(manifest["source_simulation_sha256"], canonical_json_sha256(source))
+            self.assertEqual(manifest["corrected_messages_sha256"], canonical_json_sha256(corrected_messages))
+            self.assertEqual(simulation_model.model_validate.call_args.args[0]["messages"], corrected_messages)
+
     def test_serialize_splits_parallel_calls_and_strips_narration(self):
         corrected, change_log = serialize_and_clean(source_messages())
         roles = [m["role"] for m in corrected]

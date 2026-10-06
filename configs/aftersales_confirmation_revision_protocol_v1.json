@@ -1,0 +1,22 @@
+{
+  "scope": "PROJECT_EXTENSION_DEVELOPMENT",
+  "purpose": "Controlled-only diagnostic: change intent after a host-generated proposal is shown; not part of the paired comparison.",
+  "max_steps": 14,
+  "max_same_read": 3,
+  "episodes": [{
+    "task_id": "extension:controller_quote_revision",
+    "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details and ask me to confirm before submitting.",
+    "user_policy": {
+      "email": "aftersales@example.test",
+      "arguments": {"order_id": "#EXT001", "item_ids": ["ext_item_0"], "payment_method_id": "credit_card_ext"},
+      "change_to": {"order_id": "#EXT001", "item_ids": ["ext_item_1"], "payment_method_id": "credit_card_ext"},
+      "change_when": "controller_quote",
+      "max_turns": 4
+    },
+    "expected": {
+      "order": {"status": "return requested", "return_items": ["ext_item_1"], "return_payment_method_id": "credit_card_ext"},
+      "commits": 1,
+      "requires_plan_revision": true
+    }
+  }]
+}

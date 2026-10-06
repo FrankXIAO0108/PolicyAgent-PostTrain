@@ -1,0 +1,13 @@
+{
+  "schema_version": "aftersales-extension-v1",
+  "scope": "PROJECT_EXTENSION_DEVELOPMENT_NOT_MODEL_BENCHMARK",
+  "status": "FIXED_PROTOCOL",
+  "usage_role": "DEVELOPMENT",
+  "model": "offline-probe",
+  "temperature": 0.0,
+  "seed": 300,
+  "trials": 1,
+  "max_steps": 60,
+  "max_same_read": 3,
+  "cases": ["return_normal", "missing_information", "changed_items", "conditional_consent", "wrong_status", "wrong_refund", "empty_items", "read_empty", "read_timeout_recovery", "write_timeout_before", "write_timeout_after", "duplicate_request", "false_refund_claim", "early_exit", "read_loop"]
+}

@@ -1,0 +1,11 @@
+{
+  "model": "openai/aftersales-checkpoint",
+  "api_base": "http://127.0.0.1:8000/v1",
+  "checkpoint": "_local_private_runs/20260903-task44-terminal-grpo-resume40-v1/agentic_grpo_merged",
+  "expected_sha256": "8A4FD7E1667D64BFD3DD5214482D4F12416AAB2F1B4B088D3D0A268B8D121AD7",
+  "interaction_protocol": "trl_respond_to_user_v1",
+  "temperature": 0.0,
+  "seed": 300,
+  "max_tokens": 512,
+  "timeout": 60
+}

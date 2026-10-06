@@ -21,11 +21,14 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
+from src.training.correction_validation import validate_release_correction
+
 from src.training.sft_release import (
     _corrected_messages,
     _normalize_messages,
     _verify_file,
     entity_groups,
+    entity_groups_from_payload,
     sha256,
 )
 from src.training.teacher_candidate_decision_builder import (
@@ -113,12 +116,16 @@ def assess_candidate_release(decisions_path: Path) -> dict[str, Any]:
             )
         try:
             normalized = _normalize_messages(messages, candidate_id)
+            validate_release_correction(
+                decision.correction_path, expected_source_path=decision.source_path,
+                expected_task_id=decision.task_id, expected_candidate_id=candidate_id,
+            )
         except ValueError as error:
             reasons.append(str(error))
             continue
         record_groups = set(decision.group_ids) | entity_groups(
             decision.source_path
-        )
+        ) | entity_groups_from_payload(messages)
         for group_id in record_groups:
             group_splits[group_id].add(str(decision.split))
         records.append(
@@ -143,6 +150,7 @@ def assess_candidate_release(decisions_path: Path) -> dict[str, Any]:
     )
     if leakage:
         reasons.append("Group leakage across splits: " + ", ".join(leakage))
+    if reasons:
         records = []
 
     return {

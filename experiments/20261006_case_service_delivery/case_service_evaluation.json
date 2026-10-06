@@ -1,0 +1,58 @@
+{
+  "scope": "SIMULATED_CASE_ENGINEERING_NOT_MODEL_BENCHMARK",
+  "predicates": [
+    {
+      "name": "trace_integrity",
+      "verdict": "PASS",
+      "evidence": "/trace"
+    },
+    {
+      "name": "task_resolution",
+      "verdict": "PASS",
+      "evidence": "/case/state"
+    },
+    {
+      "name": "operation_parameters",
+      "verdict": "PASS",
+      "evidence": "/merchant_operation/plan"
+    },
+    {
+      "name": "authorization",
+      "verdict": "PASS",
+      "evidence": "/trace/CONFIRMED_AND_DISPATCH_PENDING"
+    },
+    {
+      "name": "event_order_and_duplicates",
+      "verdict": "PASS",
+      "evidence": "/merchant_operation/events"
+    },
+    {
+      "name": "business_state_transitions",
+      "verdict": "PASS",
+      "evidence": "/merchant_operation/events"
+    },
+    {
+      "name": "completion_evidence",
+      "verdict": "PASS",
+      "evidence": "/merchant_operation/state"
+    },
+    {
+      "name": "refund_integrity",
+      "verdict": "PASS",
+      "evidence": "/merchant_operation/refund_transaction"
+    },
+    {
+      "name": "human_handoff",
+      "verdict": "PASS",
+      "evidence": "/case/handoff"
+    },
+    {
+      "name": "host_factual_notice",
+      "verdict": "PASS",
+      "evidence": "/delivered_text"
+    }
+  ],
+  "all_pass": true,
+  "model_quality": "NOT_EVALUATED",
+  "training_release_allowed": false
+}

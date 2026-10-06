@@ -2,7 +2,8 @@
 
 Trains Qwen3-4B-Instruct (LoRA + 4-bit NF4) on the released teacher SFT
 dataset (``teacher_sft_release`` output). Every assistant turn in the frozen
-trajectories is a supervised target; user/tool/system turns are masked.
+trajectories is a supervised target by default; explicit assistant loss_mask=0
+keeps a turn as context only. User/tool/system turns are masked.
 
 The dataset is the ``SECOND_REVIEWED`` teacher pool (see
 docs/04_数据治理与后训练/2026-08-18_教师轨迹合并SFT数据划分与门禁.md), not an
@@ -25,6 +26,8 @@ import subprocess
 import time
 from pathlib import Path
 from typing import Any
+
+from contracts.supervision import message_loss_masks
 
 from src.training.run_retail_agentic_grpo import (
     REPO_ROOT,
@@ -62,7 +65,7 @@ def git_value(*args: str) -> str:
     ).stdout.strip()
 
 
-def to_chat_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def to_chat_messages(messages: list[dict[str, Any]], *, tool_arguments_format="json_string") -> list[dict[str, Any]]:
     """Normalize released teacher messages to OpenAI-style chat messages.
 
     The released format uses positional tool results (no ``tool_call_id`` on
@@ -70,14 +73,20 @@ def to_chat_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
     attached for chat-template compatibility. Tool-call ``arguments`` are
     serialized to the JSON string form expected by the model template.
     """
+    if tool_arguments_format not in {"json_string", "object"}:
+        raise ValueError("Unsupported tool arguments format")
     chat: list[dict[str, Any]] = []
     pending_call_id: str | None = None
     for message in messages:
         role = str(message.get("role", ""))
         calls = message.get("tool_calls") or []
+        if pending_call_id is not None and role != "tool":
+            raise ValueError("A tool call must be followed by its result before the next turn")
         if role == "assistant" and calls:
             if len(calls) != 1:
                 raise ValueError("teacher assistant turn must carry exactly one tool call")
+            if (message.get("content") or "").strip():
+                raise ValueError("Mixed assistant text and tools must be corrected before normalization")
             call = calls[0]
             arguments = call.get("arguments")
             if not isinstance(arguments, dict):
@@ -93,9 +102,9 @@ def to_chat_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
                             "type": "function",
                             "function": {
                                 "name": str(call["name"]),
-                                "arguments": json.dumps(
+                                "arguments": (arguments if tool_arguments_format == "object" else json.dumps(
                                     arguments, ensure_ascii=False, separators=(",", ":")
-                                ),
+                                )),
                             },
                         }
                     ],
@@ -106,6 +115,9 @@ def to_chat_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
         elif role == "user":
             chat.append({"role": "user", "content": message.get("content") or ""})
         elif role == "tool":
+            observed_ids = [message[key] for key in ("id", "tool_call_id") if message.get(key) is not None]
+            if pending_call_id is None or any(identifier != pending_call_id for identifier in observed_ids):
+                raise ValueError("Unbound or mismatched tool result")
             chat.append(
                 {
                     "role": "tool",
@@ -124,12 +136,16 @@ def to_chat_messages(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
 
 def build_chat(row: dict[str, Any]) -> list[dict[str, Any]]:
-    system_policy = str(row.get("system_policy", "")).strip()
-    if not system_policy:
+    system_policy = row.get("system_policy", "")
+    if not isinstance(system_policy, str) or not system_policy.strip():
         raise ValueError("row is missing system_policy")
-    return [{"role": "system", "content": system_policy}] + to_chat_messages(
-        row["messages"]
-    )
+    messages = row["messages"]
+    masks = message_loss_masks(messages)
+    chat = to_chat_messages(messages, tool_arguments_format=row.get("tool_arguments_format", "json_string"))
+    if any("loss_mask" in message for message in messages):
+        for message, mask in zip(chat, masks):
+            message["loss_mask"] = mask
+    return [{"role": "system", "content": system_policy}] + chat
 
 
 def _without_assistant_output(message: dict[str, Any]) -> dict[str, Any]:
@@ -163,7 +179,8 @@ def _deletion_span(full: str, stripped: str) -> tuple[int, int]:
 
 
 def _assistant_mask_by_render_diff(
-    tokenizer: Any, chat: list[dict[str, Any]], tools: list[Any]
+    tokenizer: Any, chat: list[dict[str, Any]], tools: list[Any],
+    *, supervised_messages: set[int] | None = None,
 ) -> tuple[list[int], list[bool]]:
     """Derive the assistant label mask without template internals.
 
@@ -184,6 +201,7 @@ def _assistant_mask_by_render_diff(
         raise RuntimeError("chat template did not return a rendered string")
 
     spans: list[tuple[int, int]] = []
+    selected_spans: list[tuple[int, int, int, int]] = []
     for index, message in enumerate(chat):
         if message.get("role") != "assistant":
             continue
@@ -198,6 +216,15 @@ def _assistant_mask_by_render_diff(
                 f"could not isolate assistant message {index} in the rendered template"
             )
         spans.append((start, end))
+        if supervised_messages is None or index in supervised_messages:
+            generation_prefix = tokenizer.apply_chat_template(
+                chat[:index], tools=tools, tokenize=False, add_generation_prompt=True
+            )
+            turn_render = tokenizer.apply_chat_template(chat[:index + 1], **kwargs)
+            if (not isinstance(generation_prefix, str) or not isinstance(turn_render, str) or
+                    not full.startswith(generation_prefix) or not full.startswith(turn_render)):
+                raise RuntimeError("Assistant target does not preserve its runtime generation prefix")
+            selected_spans.append((start, end, len(generation_prefix), len(turn_render)))
     if not spans:
         raise ValueError("no assistant turns found in trajectory")
 
@@ -224,17 +251,18 @@ def _assistant_mask_by_render_diff(
     offset_mapping = encoded["offset_mapping"]
 
     mask = [False] * len(input_ids)
-    for start, end in spans:
+    for start, end, generation_start, turn_end in selected_spans:
         # The character diff can be off by one identical boundary character
         # (for example the ``<`` shared between a ``<tool_call>`` block and
         # ``<|im_end|>``), so widen the span by a small margin before snapping
-        # to token ranges. The margin stays inside the assistant block because
-        # headers and enders are far wider, so it never reaches user/tool or
-        # system content.
-        start = max(0, start - 4)
-        end = min(len(full), end + 4)
+        # to token ranges. Clamp to the generation interval: the role header
+        # and prompt's trailing newline were supplied as input, not generated.
+        start = max(generation_start, start - 4)
+        end = min(turn_end, end + 4)
         first = last = None
         for index, (char_start, char_end) in enumerate(offset_mapping):
+            if char_start < generation_start or char_end > turn_end:
+                continue
             if char_end <= start:
                 continue
             if char_start >= end:
@@ -256,6 +284,35 @@ def tokenize_row(
     tools: list[Any],
     max_length: int,
 ) -> dict[str, list[int]]:
+    masks = message_loss_masks(chat)
+    selective = any(message.get("role") == "assistant" and not mask for message, mask in zip(chat, masks))
+    if selective:
+        # A native assistant mask includes host/context turns. Resolve the exact
+        # requested turns from the complete render instead of training on them.
+        input_ids, assistant_mask = _assistant_mask_by_render_diff(
+            tokenizer, chat, tools,
+            supervised_messages={i for i, mask in enumerate(masks) if mask},
+        )
+    else:
+        input_ids, assistant_mask = _all_assistant_tokens(tokenizer, chat, tools)
+    if len(input_ids) != len(assistant_mask):
+        raise ValueError("Token IDs and supervision mask have different lengths")
+    if not any(assistant_mask):
+        raise ValueError("tokenized sequence has no assistant tokens")
+    if len(input_ids) > max_length:
+        raise ValueError(
+            f"trajectory exceeds max_length ({len(input_ids)} > {max_length}); "
+            "raise max_length or split the row"
+        )
+    labels = [token if keep else -100 for token, keep in zip(input_ids, assistant_mask)]
+    return {
+        "input_ids": input_ids,
+        "attention_mask": [1] * len(input_ids),
+        "labels": labels,
+    }
+
+
+def _all_assistant_tokens(tokenizer, chat, tools):
     try:
         encoded = tokenizer.apply_chat_template(
             chat,
@@ -274,19 +331,7 @@ def tokenize_row(
         input_ids, assistant_mask = _assistant_mask_by_render_diff(
             tokenizer, chat, tools
         )
-    if not any(assistant_mask):
-        raise ValueError("tokenized sequence has no assistant tokens")
-    if len(input_ids) > max_length:
-        raise ValueError(
-            f"trajectory exceeds max_length ({len(input_ids)} > {max_length}); "
-            "raise max_length or split the row"
-        )
-    labels = [token if keep else -100 for token, keep in zip(input_ids, assistant_mask)]
-    return {
-        "input_ids": input_ids,
-        "attention_mask": [1] * len(input_ids),
-        "labels": labels,
-    }
+    return input_ids, assistant_mask
 
 
 def _assistant_nll(
@@ -469,24 +514,8 @@ def validate_inputs(config_path: Path, allow_dirty: bool) -> dict[str, Any]:
 
 def load_sft_tokenizer(model_path: str | Path, tokenizer_factory: Any) -> Any:
     """Read legacy saved tokenizers without rewriting frozen model files."""
-    path = Path(model_path)
-    config = load_json(path / "tokenizer_config.json")
-    overrides = {}
-    if isinstance(config.get("extra_special_tokens"), list):
-        # Transformers 4.57 expects a named mapping, but older saves used a
-        # list. The actual token inventory and IDs must already be serialized.
-        inventory = load_json(path / "tokenizer.json")["added_tokens"]
-        registered = {item["content"] for item in inventory}
-        if not all(isinstance(token, str) and token in registered
-                   for token in config["extra_special_tokens"]):
-            raise ValueError("Legacy extra special tokens missing from tokenizer.json")
-        overrides["extra_special_tokens"] = {}
-    tokenizer = tokenizer_factory.from_pretrained(model_path, **overrides)
-    if overrides:
-        for item in inventory:
-            if tokenizer.convert_tokens_to_ids(item["content"]) != item["id"]:
-                raise ValueError("Tokenizer compatibility load changed saved token IDs")
-    return tokenizer
+    from contracts.tokenizer import load_tokenizer
+    return load_tokenizer(model_path, tokenizer_factory)
 
 
 def chat_tool_schemas(tools: list[Any]) -> list[dict[str, Any]]:

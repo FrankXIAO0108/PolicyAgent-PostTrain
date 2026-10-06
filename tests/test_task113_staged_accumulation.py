@@ -148,7 +148,16 @@ def test_partial_cancel_cannot_bypass_authorization(confirmed, expected):
          "result": {"error": False, "content": json.dumps({"orders": identity["required_order_ids"]})}},
     ] + [{**call, "result": {"error": False, "content": "{}"}}
          for call in task["target_evidence_calls"]]
-    raw = {"task_id": "113", "evidence_sha256": "UNIT_FIXTURE", "messages": [
+    read_messages = []
+    for index, call in enumerate(trace):
+        call_id = f"read-{index}"
+        call.update(call_id=call_id, message_index=len(read_messages))
+        read_messages.extend([
+            {"role": "assistant", "tool_calls": [{"id": call_id, "name": call["name"],
+              "arguments": call["arguments"]}]},
+            {"role": "tool", "id": call_id, "name": call["name"], **call["result"]},
+        ])
+    raw = {"task_id": "113", "evidence_sha256": "UNIT_FIXTURE", "messages": read_messages + [
         {"role": "assistant", "tool_calls": [{"id": "cancel1", "name": "cancel_pending_order",
           "arguments": {"order_id": "#W5056519", "reason": "ordered by mistake"}}]},
         {"role": "tool", "id": "cancel1", "name": "cancel_pending_order", "error": False,
@@ -158,7 +167,7 @@ def test_partial_cancel_cannot_bypass_authorization(confirmed, expected):
                 "terminal_evaluator": {"reward": 0, "user_stopped": False, "action_progress": {
                     "unexpected_write_count": 0, "matches": [
                         {"action_id": "114_0", "name": "cancel_pending_order", "matched": True,
-                         "matched_call_index": 0},
+                         "matched_call_index": len(trace)},
                         {"action_id": "114_1", "name": "cancel_pending_order", "matched": False},
                     ]}}}
     confirmation = {"write_count": 1, "confirmed_write_count": int(confirmed), "checks": [

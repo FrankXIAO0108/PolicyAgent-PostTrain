@@ -1,0 +1,43 @@
+{
+  "scope": "PRE_PUSH_TESTS_PARTITIONED_BY_INSTALLED_DEPENDENCIES",
+  "results": {
+    "core": {
+      "passed": 1937,
+      "skipped": 10,
+      "subtests_passed": 120,
+      "raw_log_sha256": "fedae4c138c76a4af241167872d85188fa99ab5faa29fba1d058e5f0fb56beac",
+      "environment": "pinned tau2 venv"
+    },
+    "accumulation": {
+      "passed": 15,
+      "skipped": 0,
+      "raw_log_sha256": "55f7b92f99bfc045eb4c73f5a170458e92c2135cf6731cce62388ae900634eae",
+      "environment": "local CPU ML/plot Python"
+    },
+    "rollout": {
+      "passed": 82,
+      "skipped": 4,
+      "raw_log_sha256": "ffa6ca8c18bd7a48d69f0309847658e52228aca4da245be54bd436b879172cc0",
+      "environment": "local CPU ML/plot Python"
+    },
+    "plot": {
+      "passed": 4,
+      "skipped": 0,
+      "raw_log_sha256": "5db4684f6ae7fa96f5bb6dd581207102e66f1dcf93aecdfb45160aec13e3f1d9",
+      "environment": "local CPU ML/plot Python"
+    }
+  },
+  "limitations": [
+    "Initial all-in-one run failed because the tau2 environment lacked matplotlib, torch and transformers; the affected files were rerun separately.",
+    "Optional PyTorch/Transformers/TRL checks remain skipped in the tau2-only partition. Four audited TRL-loop checks lack their dedicated module.",
+    "No GPU training, real model evaluation or new paid APIs were invoked for this publication."
+  ],
+  "isolated_staged_checkout": {
+    "passed": 48,
+    "subtests_passed": 3,
+    "demo_final_state": "COMPLETED",
+    "demo_http_steps": 18,
+    "depends_on_unpublished_files": false,
+    "raw_test_log_sha256": "caed4a4989438f96a63a047df64778467099dea7f568e404cc55f054446aacae"
+  }
+}

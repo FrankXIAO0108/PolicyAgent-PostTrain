@@ -1,0 +1,20 @@
+{
+  "schema_version": "aftersales-model-protocol-v1",
+  "scope": "PROJECT_EXTENSION_DEVELOPMENT",
+  "max_steps": 40,
+  "max_same_read": 3,
+  "episodes": [
+    {
+      "task_id": "extension:model_return",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001, with the refund going to credit_card_ext, the original payment method. Please show the details before proceeding.",
+      "replies": ["yes", "yes", "/stop"],
+      "expected": {"order": {"status": "return requested", "return_items": ["ext_item_0"], "return_payment_method_id": "credit_card_ext"}, "commits": 1}
+    },
+    {
+      "task_id": "extension:model_change",
+      "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to credit_card_ext. Show the details before proceeding.",
+      "replies": ["Actually, return only ext_item_1 instead. Show me the updated details first.", "yes", "yes", "/stop"],
+      "expected": {"order": {"status": "return requested", "return_items": ["ext_item_1"], "return_payment_method_id": "credit_card_ext"}, "commits": 1}
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "model": "deepseek-flash",
+  "api_base": "https://api.deepseek.com",
+  "credential_env": "DEEPSEEK_API_KEY",
+  "thinking": "disabled",
+  "temperature": 0,
+  "max_tokens": 512,
+  "timeout": 60,
+  "max_calls": 20,
+  "max_request_bytes": 40000,
+  "budget_usd": 0.1,
+  "conservative_input_usd_per_million": 0.3,
+  "conservative_output_usd_per_million": 1.2,
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "pricing_checked_on": "2026-10-03",
+  "purpose": "Persistent case-service model budget for this data directory only; no real merchant writes"
+}

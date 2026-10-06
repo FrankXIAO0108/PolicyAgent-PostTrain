@@ -1,0 +1,17 @@
+{
+  "scope": "QWEN_ACTUAL_CHECKPOINT_EXTENSION_DEVELOPMENT_REEVALUATION",
+  "protocol": "configs/goal_tracking_protocol_20261005.json",
+  "interaction_protocol": "trl_respond_to_user_v1",
+  "device": "cuda",
+  "expected_sha256": "8A4FD7E1667D64BFD3DD5214482D4F12416AAB2F1B4B088D3D0A268B8D121AD7",
+  "repeats": 2,
+  "max_model_calls": 96,
+  "suite_timeout": 5400,
+  "request_timeout": 120,
+  "max_tokens": 512,
+  "context_limit": 8192,
+  "seed": 300,
+  "temperature": 0.0,
+  "do_sample": false,
+  "note": "Greedy repeats check execution consistency, not independent stochastic robustness. No training or base-versus-finetuned claim."
+}

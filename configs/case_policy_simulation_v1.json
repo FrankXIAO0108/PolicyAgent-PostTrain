@@ -1,0 +1,22 @@
+{
+  "version": "simulation-20261006-v1",
+  "scope": "AUTHOR_DEFINED_SIMULATION_NOT_REAL_MERCHANT_POLICY",
+  "source": "configs/case_policy_simulation_v1.json",
+  "platform": {
+    "wrong_item": {"actions": ["exchange", "return_refund"], "days": 30, "evidence": true},
+    "damaged": {"actions": ["exchange", "return_refund", "refund_only"], "days": 30, "evidence": true},
+    "missing_item": {"actions": ["reship", "refund_only"], "days": 30, "evidence": true},
+    "logistics": {"actions": ["reship", "refund_only"], "days": 60, "evidence": false},
+    "shipping_dispute": {"actions": ["shipping_refund"], "days": 30, "evidence": true},
+    "unwanted": {"actions": ["return_refund", "exchange"], "days": 7, "evidence": false}
+  },
+  "shop": {},
+  "terms": [
+    "These are project-authored simulation rules, not real platform or merchant policies.",
+    "Evidence-required cases need an explicit staff verification; file upload alone establishes no image fact.",
+    "Logistics remedies require a backend order fact of lost shipment; an ordinary delay needs human investigation.",
+    "Exchange targets must be available variants of the same product. Refunds use the original payment method.",
+    "Shipping disputes require staff-verified evidence and are capped by the paid shipping fee.",
+    "Conflicting shop and platform eligibility rules require human handling; no silent precedence rule."
+  ]
+}

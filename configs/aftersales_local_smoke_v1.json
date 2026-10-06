@@ -1,0 +1,26 @@
+{
+  "scope": "PROJECT_EXTENSION_DEVELOPMENT",
+  "checkpoint": "_local_private_runs/20260903-task44-terminal-grpo-resume40-v1/agentic_grpo_merged",
+  "expected_sha256": "8A4FD7E1667D64BFD3DD5214482D4F12416AAB2F1B4B088D3D0A268B8D121AD7",
+  "inference_python": "C:/Users/xiaoy/AppData/Local/Programs/Python/Python312/python.exe",
+  "max_steps": 8,
+  "max_same_read": 3,
+  "temperature": 0.0,
+  "seed": 300,
+  "max_tokens": 192,
+  "context_limit": 8192,
+  "threads": 4,
+  "request_timeout": 180,
+  "suite_timeout": 600,
+  "variants": ["baseline", "controlled"],
+  "episodes": [{
+    "task_id": "extension:local_return_smoke",
+    "opening": "My email is aftersales@example.test. Please return ext_item_0 from order #EXT001 to my original payment method credit_card_ext. Show the details and ask me to confirm before submitting.",
+    "user_policy": {
+      "email": "aftersales@example.test",
+      "arguments": {"order_id": "#EXT001", "item_ids": ["ext_item_0"], "payment_method_id": "credit_card_ext"},
+      "max_turns": 4
+    },
+    "expected": {"order": {"status": "return requested", "return_items": ["ext_item_0"], "return_payment_method_id": "credit_card_ext"}, "commits": 1}
+  }]
+}

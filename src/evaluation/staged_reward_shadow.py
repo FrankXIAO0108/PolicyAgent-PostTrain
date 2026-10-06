@@ -11,6 +11,8 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
+from src.guards.retail_pre_action import WRITE_TOOLS
+
 
 SCHEMA_VERSION = "retail-staged-reward-shadow-v1"
 
@@ -355,16 +357,44 @@ def _claim_evidence_diagnostic(
 
 
 def _identity_link(
-    trace: list[dict[str, Any]], task_spec: dict[str, Any]
+    trace: list[dict[str, Any]], task_spec: dict[str, Any],
+    messages: list[dict[str, Any]],
 ) -> dict[str, Any]:
     identity_spec = dict(task_spec["identity_link"])
     required_user_id = str(identity_spec["required_user_id"])
     required_orders = {str(value) for value in identity_spec["required_order_ids"]}
+    calls_by_id: dict[str, list[tuple[int, dict[str, Any], str]]] = {}
+    results_by_id: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+    first_write_index = len(messages)
+    for position, message in enumerate(messages):
+        role = message.get("role")
+        for call in message.get("tool_calls") or []:
+            calls_by_id.setdefault(call.get("id"), []).append((position, call, role))
+            if role == "assistant" and call.get("name") in WRITE_TOOLS:
+                first_write_index = min(first_write_index, position)
+        if role == "tool":
+            results_by_id.setdefault(message.get("id"), []).append((position, message))
     successful_find_index: int | None = None
+    successful_find_result_index: int | None = None
     successful_profile_index: int | None = None
     for index, call in enumerate(trace):
-        result = dict(call.get("result") or {})
-        if bool(result.get("error")):
+        call_id = call.get("call_id")
+        bound_calls = calls_by_id.get(call_id, [])
+        bound_results = results_by_id.get(call_id, [])
+        if not call_id or len(bound_calls) != 1 or len(bound_results) != 1:
+            continue
+        call_position, source_call, role = bound_calls[0]
+        result_position, result = bound_results[0]
+        if (
+            role != "assistant"
+            or source_call.get("requestor", "assistant") != "assistant"
+            or source_call.get("name") != call.get("name")
+            or source_call.get("arguments") != call.get("arguments")
+            or not call_position < result_position < first_write_index
+            or result.get("error") is not False
+            or result.get("requestor", "assistant") != "assistant"
+            or result.get("name", call.get("name")) != call.get("name")
+        ):
             continue
         if (
             str(call.get("name"))
@@ -372,16 +402,19 @@ def _identity_link(
             and str(result.get("content") or "").strip() == required_user_id
         ):
             successful_find_index = index
+            successful_find_result_index = result_position
             continue
         if (
-            successful_find_index is not None
-            and index > successful_find_index
+            successful_find_result_index is not None
+            and call_position > successful_find_result_index
             and str(call.get("name")) == "get_user_details"
             and str((call.get("arguments") or {}).get("user_id")) == required_user_id
         ):
             try:
                 profile = json.loads(str(result.get("content") or ""))
             except json.JSONDecodeError:
+                continue
+            if not isinstance(profile, dict):
                 continue
             profile_orders = {str(value) for value in profile.get("orders") or []}
             if required_orders.issubset(profile_orders):
@@ -667,7 +700,7 @@ def score_rollout(
         identity = identity_evidence(list(raw.get("messages") or []), task_spec["identity_link"])
         confirmation_diagnostic = confirmation_evidence(list(raw.get("messages") or []))
     else:
-        identity = _identity_link(trace, task_spec)
+        identity = _identity_link(trace, task_spec, list(raw.get("messages") or []))
     target = _target_evidence(trace, task_spec)
     messages = list(raw.get("messages") or [])
     write = _required_write_progress(messages, terminal, task_spec)

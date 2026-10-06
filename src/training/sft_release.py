@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from src.verifiers.gold_validation import GoldAnnotation, load_annotations, load_jsonl
+from src.training.correction_validation import validate_release_correction
 
 
 DISPOSITIONS = {"RAW_POSITIVE", "CORRECTED_POSITIVE", "HOLDOUT"}
@@ -187,8 +188,16 @@ def _raw_messages(path: Path, task_id: str) -> tuple[list[dict[str, Any]], str]:
 
 def entity_groups(path: Path) -> set[str]:
     payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    return entity_groups_from_payload(payload)
+
+
+def entity_groups_from_payload(
+    payload: Any, keys: set[str] | None = None,
+) -> set[str]:
+    """Include structured identities inside serialized tool arguments/results."""
     groups: set[str] = set()
-    keys = {"user_id", "order_id", "product_id"}
+    if keys is None:
+        keys = {"user_id", "order_id", "product_id"}
 
     def visit(value: Any) -> None:
         if isinstance(value, dict):
@@ -199,6 +208,12 @@ def entity_groups(path: Path) -> set[str]:
         elif isinstance(value, list):
             for nested in value:
                 visit(nested)
+        elif isinstance(value, str) and value.lstrip().startswith(("{", "[")):
+            try:
+                parsed = json.loads(value)
+            except ValueError:
+                return
+            visit(parsed)
 
     visit(payload)
     return groups
@@ -215,13 +230,18 @@ def _corrected_messages(path: Path, task_id: str) -> tuple[list[dict[str, Any]],
 def _normalize_messages(
     messages: list[dict[str, Any]], task_id: str
 ) -> list[dict[str, Any]]:
+    from contracts.supervision import message_loss_masks
+    masks = message_loss_masks(messages)
     normalized: list[dict[str, Any]] = []
+    pending_call_id = None
     for index, message in enumerate(messages):
         role = str(message.get("role", ""))
         if role not in {"assistant", "user", "tool", "system"}:
             raise ValueError(f"Task {task_id}: unsupported message role {role!r}")
         calls = message.get("tool_calls") or []
         content = str(message.get("content") or "")
+        if pending_call_id is not None and role != "tool":
+            raise ValueError(f"Task {task_id}: overlapping or unanswered tool call")
         if role == "assistant" and calls:
             if len(calls) > 1:
                 raise ValueError(
@@ -231,14 +251,26 @@ def _normalize_messages(
                 raise ValueError(
                     f"Task {task_id}: assistant message {index} mixes text and tool call"
                 )
+            pending_call_id = calls[0].get("id")
+            if not isinstance(pending_call_id, str) or not pending_call_id:
+                raise ValueError(f"Task {task_id}: tool call ID is required")
+        if role == "tool":
+            observed_ids = [message[key] for key in ("id", "tool_call_id") if message.get(key) is not None]
+            if pending_call_id is None or any(identifier != pending_call_id for identifier in observed_ids):
+                raise ValueError(f"Task {task_id}: unbound or mismatched tool result")
+            pending_call_id = None
         normalized.append(
             {
                 "role": role,
                 "content": content,
                 "tool_calls": calls,
-                "loss_mask": 1 if role == "assistant" else 0,
+                "loss_mask": masks[index],
             }
         )
+        if role == "tool":
+            for key in ("id", "tool_call_id"):
+                if key in message:
+                    normalized[-1][key] = message[key]
     if not any(row["loss_mask"] for row in normalized):
         raise ValueError(f"Task {task_id}: no assistant targets found")
     return normalized
@@ -332,12 +364,17 @@ def assess_release(
                     )
                 selected_path = decision.correction_path
                 selected_hash = decision.correction_sha256
+                validate_release_correction(
+                    selected_path, expected_source_path=decision.source_path,
+                    expected_task_id=task_id,
+                )
                 messages, policy = _corrected_messages(selected_path, task_id)
                 if not policy:
                     _, policy = _raw_messages(decision.source_path, task_id)
             else:
                 messages, policy = _raw_messages(selected_path, task_id)
             normalized = _normalize_messages(messages, task_id)
+            record_groups |= entity_groups_from_payload(messages)
             for group_id in record_groups:
                 group_splits[group_id].add(str(decision.split))
             records.append(

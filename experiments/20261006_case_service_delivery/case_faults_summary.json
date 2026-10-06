@@ -1,0 +1,62 @@
+{
+  "scope": "SIMULATED_CONTROL_PROBES_NOT_TASK_SUCCESS_RATE",
+  "results": [
+    {
+      "case": "timeout_after",
+      "control_expectation_met": true,
+      "case_state": "WAITING_RETURN",
+      "evaluation_pass": true,
+      "negative_evaluator_probe": false,
+      "replay": "PASS"
+    },
+    {
+      "case": "timeout_before",
+      "control_expectation_met": true,
+      "case_state": "HUMAN_REVIEW",
+      "evaluation_pass": true,
+      "negative_evaluator_probe": false,
+      "replay": "REVIEW"
+    },
+    {
+      "case": "duplicate_event",
+      "control_expectation_met": true,
+      "case_state": "INSPECTION_PENDING",
+      "evaluation_pass": true,
+      "negative_evaluator_probe": false,
+      "replay": "PASS"
+    },
+    {
+      "case": "intent_revision",
+      "control_expectation_met": true,
+      "case_state": "WAITING_RETURN",
+      "evaluation_pass": true,
+      "negative_evaluator_probe": false,
+      "replay": "PASS"
+    },
+    {
+      "case": "policy_conflict",
+      "control_expectation_met": true,
+      "case_state": "HUMAN_REVIEW",
+      "evaluation_pass": true,
+      "negative_evaluator_probe": false,
+      "replay": "REVIEW"
+    },
+    {
+      "case": "human_takeover",
+      "control_expectation_met": true,
+      "case_state": "INSPECTION_PENDING",
+      "evaluation_pass": true,
+      "negative_evaluator_probe": false,
+      "replay": "PASS"
+    },
+    {
+      "case": "false_completion",
+      "control_expectation_met": true,
+      "case_state": "WAITING_RETURN",
+      "evaluation_pass": false,
+      "negative_evaluator_probe": true,
+      "replay": "PASS"
+    }
+  ],
+  "external_model_calls": 0
+}
