@@ -2,10 +2,8 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import platform
 import subprocess
-import time
 import traceback
 from pathlib import Path
 from typing import Any
@@ -417,7 +415,6 @@ def run(preflight: dict[str, Any], output_dir: Path) -> dict[str, Any]:
         processing_class=tokenizer,
         peft_config=lora,
     )
-    started = time.time()
     result = trainer.train()
     adapter_dir = output_dir / "tool_sft_adapter"
     trainer.save_model(adapter_dir)

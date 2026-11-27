@@ -4,7 +4,6 @@ import argparse
 import json
 import re
 from pathlib import Path
-from typing import Iterable
 
 from src.guards.retail_pre_action import (
     GuardContext,
@@ -24,7 +23,7 @@ from .schemas import (
     VerificationResult,
     Verdict,
 )
-from .trajectory_loader import load_task_artifacts
+from .trajectory_loader import _iter_task_dirs, load_task_artifacts
 
 
 _V1_RULE_IDS = {
@@ -210,19 +209,6 @@ def verify_artifacts(bundle: ArtifactBundle) -> VerificationResult:
         task_id=bundle.task_id,
         benchmark_verdict=benchmark_verdict,
     )
-
-
-def _iter_task_dirs(paths: Iterable[str]) -> Iterable[Path]:
-    for raw_path in paths:
-        path = Path(raw_path).expanduser().resolve()
-        if (path / "task.json").exists():
-            yield path
-            continue
-        yield from sorted(
-            candidate.parent
-            for candidate in path.rglob("task.json")
-            if candidate.is_file()
-        )
 
 
 def main() -> None:

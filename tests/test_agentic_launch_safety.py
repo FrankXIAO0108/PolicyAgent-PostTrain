@@ -219,9 +219,12 @@ def test_argument_construction_before_api(tmp_path, monkeypatch, failure):
         order.append("api")
         return {"status": "MOCK_ONLY"}
 
-    def trainer(**kwargs):
-        order.append("trainer")
-        raise RuntimeError("STOP_BEFORE_MODEL_LOADING")
+    class Trainer:
+        # Match the real class interface: the runner now subclasses it to
+        # preserve fatal user-system errors across TRL's tool loop.
+        def __init__(self, **kwargs):
+            order.append("trainer")
+            raise RuntimeError("STOP_BEFORE_MODEL_LOADING")
 
     monkeypatch.setattr(runner, "check_runtime", lambda: {"bf16_supported": True})
     monkeypatch.setattr(runner, "check_tool_template", lambda path: {})
@@ -243,7 +246,7 @@ def test_argument_construction_before_api(tmp_path, monkeypatch, failure):
         ),
     )
     monkeypatch.setitem(
-        sys.modules, "trl", NS(GRPOConfig=construct("grpo"), GRPOTrainer=trainer)
+        sys.modules, "trl", NS(GRPOConfig=construct("grpo"), GRPOTrainer=Trainer)
     )
     with pytest.raises((ValueError, RuntimeError)):
         runner.run(preflight(), tmp_path / "new")

@@ -1,6 +1,7 @@
 # 共享接口与证据
 
 - `episode.py`：统一 episode、证据引用和候选线索结构。
+- `trace.py`：只读派生Trace与JSON/JSONL源指针校验；组合旧EvidenceRef，不改变旧episode schema或审批资格。
 - `json_io.py`：保持历史语义的规范 JSON 与 SHA-256。
 - `model.py`：模型服务配置、checkpoint 文件身份检查。
 - `supervision.py`：发布规范化与SFT共用的逐消息监督标记校验。

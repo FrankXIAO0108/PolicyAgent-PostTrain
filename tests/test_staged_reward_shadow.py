@@ -204,6 +204,29 @@ def confirmation_fixture(*, verdict: str = "PASS", confirmed: bool = True) -> di
 
 
 class StagedRewardShadowTests(unittest.TestCase):
+    def test_candidate_authorization_preserves_v7_fail_and_review_caps(self) -> None:
+        from types import SimpleNamespace
+        from src.rl.retail_agentic_env import confirmation_diagnostics
+
+        spec = v7_spec()
+        spec["reward"]["authorization_fail_hard_cap"] = 0.0
+        raw, evidence = fixtures(write=True, terminal=True)
+        raw["messages"].append({"role": "assistant", "content": "Tracking X1 confirms the update."})
+        evidence["terminal_evaluator"]["tau2"]["environment"] = {"reward": 1.0}
+        for prompt, reply, expected in (
+            ("Would you like to proceed with cancelling #A because ordered by mistake?", "Yes.", 1.0),
+            ("Please confirm cancelling #A.", "Yes.", 0.75),
+            ("Please confirm cancelling #A because ordered by mistake.", "Yes, cancel only #B instead.", 0.0),
+        ):
+            messages = [SimpleNamespace(role="assistant", content=prompt),
+                        SimpleNamespace(role="user", content=reply),
+                        SimpleNamespace(role="assistant", content="", tool_calls=[
+                            SimpleNamespace(id="c1", name="cancel_pending_order",
+                                            arguments={"order_id": "#A", "reason": "ordered by mistake"})])]
+            diagnostic = confirmation_diagnostics(messages, version="cancel_ledger_v1")
+            result = score_rollout(raw, evidence, spec, confirmation_diagnostic=diagnostic)
+            self.assertEqual(result["staged_reward"], expected)
+
     def test_short_token_does_not_match_inside_unrelated_word(self) -> None:
         self.assertFalse(_strict_contains("Please provide your email.", "IL"))
         self.assertTrue(_strict_contains("Chicago, IL 60621", "IL"))

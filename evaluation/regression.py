@@ -53,6 +53,7 @@ def model_batch(protocol, model_config, binding, output, variant="controlled", p
                           model=model_config["model"], max_steps=protocol["max_steps"],
                           max_same_read=protocol["max_same_read"], journal=output / f"{index}.events.jsonl",
                           reliability_harness=protocol.get("reliability_harness", False),
+                          shadow_turns=protocol.get("shadow_turns", False),
                           llm_args={k: model_config[k] for k in ("api_base", "temperature", "seed", "max_tokens", "timeout") if k in model_config})
         reason = "SCRIPTED_USER_STOP"
         try:

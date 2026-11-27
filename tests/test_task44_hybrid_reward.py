@@ -446,6 +446,8 @@ def test_actual_environment_reward_chain_and_cached_native_consumption(
             )
         )
     env = object.__new__(runtime.RetailAgenticEnvironment)
+    env._user_system_failure = None
+    env._trainer_completion_telemetry = None
     env._require_ready = lambda: None
     env._messages = messages
     env._reward_config = config["reward"]

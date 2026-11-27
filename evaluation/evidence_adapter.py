@@ -157,9 +157,76 @@ def _check_tool_binding(messages, evidence):
         raise ValueError("Rollout/environment tool evidence mismatch")
 
 
+def resolve_episode_metadata(record, manifest, *, source_sha256, record_index=0):
+    """Resolve explicit episode identity for new projections without changing legacy cases.
+
+    Known metadata must agree across the raw record and manifest. Missing fields
+    stay UNKNOWN; a format name or controller variant cannot invent model/guard
+    facts. Derived occurrence IDs bind both the original file and record index.
+    The function is pure: it neither reads files nor mutates either input.
+    """
+    if not isinstance(record, dict) or not isinstance(manifest, dict):
+        raise ValueError("Episode metadata requires record and manifest objects")
+    if (not isinstance(source_sha256, str) or len(source_sha256) != 64
+            or any(c not in "0123456789abcdefABCDEF" for c in source_sha256)):
+        raise ValueError("source_sha256 must be a SHA-256 file identity")
+    if type(record_index) is not int or record_index < 0:
+        raise ValueError("record_index must be a non-negative integer")
+
+    def known(value, field):
+        if value is None:
+            return None
+        if isinstance(value, bool) or not isinstance(value, (str, int)):
+            raise ValueError(f"Invalid {field} metadata value")
+        value = str(value).strip()
+        return None if not value or value == "UNKNOWN" else value
+
+    def agree(field, *values):
+        declared = [v for value in values if (v := known(value, field)) is not None]
+        if len(set(declared)) > 1:
+            raise ValueError(f"Episode metadata {field} conflict")
+        return declared[0] if declared else None
+
+    agent = manifest.get("agent") or {}
+    if not isinstance(agent, dict):
+        raise ValueError("Manifest agent metadata must be an object")
+    run = agree("run_id", record.get("run_id"), manifest.get("run_id"))
+    # Session.record retains a controller session_id as well as its outer
+    # episode_id. They are different namespaces, not conflicting aliases.
+    native_episode = known(record.get("episode_id"), "episode_id") or known(record.get("id"), "id")
+    episode = agree("episode_id", native_episode, manifest.get("episode_id"))
+    task = agree("task_id", record.get("task_id"), manifest.get("task_id"))
+    if "task_ids" in manifest:
+        ids = manifest["task_ids"]
+        if not isinstance(ids, list) or any(known(i, "task_ids") is None for i in ids):
+            raise ValueError("Invalid manifest task scope")
+        if task is not None and task not in {known(i, "task_ids") for i in ids}:
+            raise ValueError("Episode task is outside the manifest task scope")
+    model = agree("model", record.get("model"), agent.get("model"), manifest.get("model"))
+    guard = agree("guard_mode", record.get("guard_mode"), manifest.get("guard_mode"))
+    if guard is not None and guard not in {"OFF", "AUDIT", "ENFORCE"}:
+        raise ValueError("Invalid guard_mode metadata value")
+    variant = agree("variant", record.get("variant"), manifest.get("variant"))
+    if record.get("schema_version") == "aftersales-episode-v1":
+        expected = {"baseline": "OFF", "controlled": "ENFORCE"}.get(variant)
+        if expected is not None and guard is not None and guard != expected:
+            raise ValueError("Episode guard_mode conflicts with its aftersales variant")
+    digest = source_sha256.lower()
+    session = known(record.get("session_id"), "session_id")
+    derived_episode = ("derived-session-" + canonical_json_sha256([session, digest, record_index]).lower()
+                       if session else f"derived-{digest}-{record_index}")
+    return {"run_id": run or f"source-{digest}",
+            "episode_id": episode or derived_episode,
+            "task_id": task or "UNKNOWN", "model": model or "UNKNOWN", "guard_mode": guard or "UNKNOWN",
+            "identity_origin": "NATIVE" if run and episode else "DERIVED", "metadata_version": "native-v2"}
+
+
 def adapt_source(source_path: Path, *, format_name: str, manifest_path: Path | None = None,
                  lineage_path: Path | None = None, evidence_path: Path | None = None,
-                 task_id: str | None = None, include_controls: bool = False) -> list[EpisodeEvidence]:
+                 task_id: str | None = None, include_controls: bool = False,
+                 metadata_version: str = "legacy-v1") -> list[EpisodeEvidence]:
+    if metadata_version not in {"legacy-v1", "native-v2"}:
+        raise ValueError("Unsupported metadata_version")
     lineage, lineage_refs, usage, source_split = _lineage(lineage_path)
     manifest, manifest_refs = _json(manifest_path, "MANIFEST")
     _assert_working_pool_scope(manifest, "manifest")
@@ -216,9 +283,11 @@ def adapt_source(source_path: Path, *, format_name: str, manifest_path: Path | N
             raise ValueError("Task is outside the supplied lineage task scope")
         if manifest.get("task_ids") and task not in set(map(str, manifest["task_ids"])):
             raise ValueError("Task is outside the supplied run manifest scope")
+        metadata = (resolve_episode_metadata(record, manifest, source_sha256=raw_ref.sha256, record_index=index)
+                    if metadata_version == "native-v2" else None)
         record_hash = canonical_json_sha256(record)
         native_id = record.get("id") or record.get("episode_id") or record.get("session_id")
-        episode = str(native_id or f"legacy-{raw_ref.sha256.lower()}-{index}")
+        episode = metadata["episode_id"] if metadata else str(native_id or f"legacy-{raw_ref.sha256.lower()}-{index}")
         if episode in seen:
             raise ValueError("Duplicate episode identity in source")
         seen.add(episode)
@@ -273,15 +342,21 @@ def adapt_source(source_path: Path, *, format_name: str, manifest_path: Path | N
             versions.update(model="OFFLINE_SCRIPT" if manifest.get("scope", "").startswith("offline_scripted") else "UNKNOWN",
                             harness=manifest.get("sources_sha256", {}).get("stateful_retail_agent.py", "UNKNOWN"),
                             environment=manifest.get("upstream_commit", "UNKNOWN"))
+        if metadata:
+            if metadata["model"] != "UNKNOWN" and agent_info.get("llm") and metadata["model"] != agent_info["llm"]:
+                raise ValueError("Episode metadata model conflicts with raw source model")
+            versions.update(model=metadata["model"] if metadata["model"] != "UNKNOWN" else agent_info.get("llm") or "UNKNOWN",
+                            metadata_version=metadata_version)
         output.append(EpisodeEvidence(
-            source_format=format_name, run_id=str(manifest.get("run_id") or f"source-{raw_ref.sha256.lower()}"),
-            episode_id=episode, task_id=task, identity_origin="NATIVE" if native_id and manifest.get("run_id") else "DERIVED",
+            source_format=format_name, run_id=metadata["run_id"] if metadata else str(manifest.get("run_id") or f"source-{raw_ref.sha256.lower()}"),
+            episode_id=episode, task_id=task,
+            identity_origin=metadata["identity_origin"] if metadata else "NATIVE" if native_id and manifest.get("run_id") else "DERIVED",
             dataset_id=str(lineage.get("dataset_id") or lineage.get("name") or "UNKNOWN"),
             usage_role=usage, source_split=source_split,
             lineage_sha256=lineage_refs[0].sha256 if lineage_refs else None,
             record_sha256=record_hash, raw_record=record, messages=messages,
             source_refs=[raw_ref.model_copy(update={"record_index": index}), *manifest_refs, *lineage_refs, *sidecar_refs], versions=versions,
-            guard_mode="ENFORCE" if format_name == "stateful" else record.get("guard_mode", manifest.get("guard_mode", "UNKNOWN")),
+            guard_mode=metadata["guard_mode"] if metadata else "ENFORCE" if format_name == "stateful" else record.get("guard_mode", manifest.get("guard_mode", "UNKNOWN")),
             business_state={k: record[k] for k in ("users", "orders", "products", "plans", "locked_orders") if k in record},
             environment_view=environment, controller_events=events, completion=completion,
             training_binding={k: record.get(k) for k in ("group_id", "sample_id", "update_id")},

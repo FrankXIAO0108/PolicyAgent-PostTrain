@@ -4,10 +4,11 @@ import json
 import os
 from pathlib import Path
 import queue
-import re
 import subprocess
 import threading
 from uuid import uuid4
+
+from contracts.tool_output import tool_payload
 
 from tau2.data_model.message import AssistantMessage, ToolCall
 
@@ -29,24 +30,20 @@ def parse_completion(response):
     if not isinstance(text, str) or not text.strip():
         raise EmptyModelResponse("Empty model response")
     # Keep hidden model reasoning out of the public response; raw generation remains in the receipt.
-    text = re.sub(r"<think>.*?</think>", "", text, flags=re.S).strip()
+    text = text.strip()
+    while text.startswith("<think>") and "</think>" in text:
+        text = text.split("</think>", 1)[1].strip()
     if not text:
         raise EmptyModelResponse("Empty public model response")
-    if "<think>" in text or "</think>" in text:
+    if text.startswith(("<think>", "</think>")):
         raise ModelProtocolError("Unclosed reasoning block")
-    blocks = re.findall(r"<tool_call>\s*(.*?)\s*</tool_call>", text, flags=re.S)
-    residue = re.sub(r"<tool_call>.*?</tool_call>", "", text, flags=re.S).strip()
-    if not blocks:
+    if not text.startswith("<tool_call>"):
         if "<tool_call" in text or "</tool_call>" in text:
             raise ModelProtocolError("Incomplete tool markup")
         return AssistantMessage.text(text, usage=response.get("usage"),
                                      generation_time_seconds=response.get("elapsed_seconds"))
-    if residue or len(blocks) != 1:
-        raise ModelProtocolError("Mixed text/tools or multiple tools")
     try:
-        value = json.loads(blocks[0])
-        if set(value) != {"name", "arguments"} or not isinstance(value["name"], str) or not isinstance(value["arguments"], dict):
-            raise ValueError("Wrong tool schema")
+        value = tool_payload(text)
     except (ValueError, TypeError) as exc:
         raise ModelProtocolError("Malformed tool JSON") from exc
     return AssistantMessage(role="assistant", tool_calls=[ToolCall(id="local-" + uuid4().hex,
@@ -74,7 +71,10 @@ def chat_messages(messages):
 
 class LocalCheckpointProposer:
     def __init__(self, *, python, checkpoint, output_dir, timeout=180, load_timeout=180,
-                 max_tokens=256, context_limit=8192, threads=4, device="cpu"):
+                 max_tokens=256, context_limit=8192, threads=4, device="cpu",
+                 output_format="unconstrained"):
+        from agent.format_constraints import check_output_format
+        self.output_format = check_output_format(output_format)
         if device not in {"cpu", "cuda"}:
             raise ValueError("Explicit cpu or cuda device required")
         self.device = device
@@ -131,13 +131,17 @@ class LocalCheckpointProposer:
         request = {"messages": chat_messages(kwargs["messages"]),
                    "tools": [t.openai_schema for t in kwargs["tools"]],
                    "max_tokens": self.max_tokens, "context_limit": self.context_limit,
-                   "seed": kwargs.get("seed", 300)}
+                   "seed": kwargs.get("seed", 300), "output_format": self.output_format}
         self.last_receipt = {"backend": "offline_transformers_" + self.device, "model_input": request}
         try:
             self.process.stdin.write(json.dumps(request, ensure_ascii=False) + "\n")
             self.process.stdin.flush()
             response = self._read(self.timeout)
             self.last_receipt["response"] = response
+            if self.output_format != "unconstrained":
+                receipt = response.get("format_constraint") or {}
+                if receipt.get("mode") != self.output_format or receipt.get("validated") is not True:
+                    raise ModelProtocolError("Constrained output did not pass final validation")
             return parse_completion(response)
         except Exception as exc:
             self.last_receipt["error_type"] = type(exc).__name__

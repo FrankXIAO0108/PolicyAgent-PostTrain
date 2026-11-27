@@ -1,0 +1,27 @@
+{
+  "tasks": 24,
+  "splits": {
+    "dev": 20,
+    "test_candidate": 4
+  },
+  "families": {
+    "retention": 3,
+    "revision": 5,
+    "authorization": 4,
+    "condition": 4,
+    "recovery": 7,
+    "communication": 1
+  },
+  "leakage": {
+    "template_group": [],
+    "source": [],
+    "entity_group": [],
+    "shared_families": [
+      "authorization",
+      "recovery",
+      "retention",
+      "revision"
+    ]
+  },
+  "suite_sha256": "9c0dab931d27625f6ecd2764a3a2863615589f665ee8fb5d1f05fde6dea2b429"
+}

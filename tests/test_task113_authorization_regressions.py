@@ -210,3 +210,43 @@ def test_confirmation_version_changes_without_claiming_diagnostic_reward_authori
     component = score["components"]["confirmation_binding"]
     assert component["diagnostic_version"] == diagnostic["diagnostic_version"]
     assert component["used_as_reward"] is True
+
+
+def _receipt_score(task_inputs, text, enabled=True):
+    spec, db, actions = task_inputs
+    spec = deepcopy(spec)
+    if enabled:
+        spec['tasks']['113']['post_write_receipt'] = {
+            'version':'cancellation_status_receipt_v1',
+            'order_ids':[action['arguments']['order_id'] for action in actions],
+        }
+        spec['tasks']['113']['claim_evidence_rules'][0]['text_normalization'] = 'markdown_emphasis_v1'
+    messages, matches = _rollout((spec,db,actions))
+    messages[-2].content = text
+    return tiered_terminal_process_reward(task_id='113',messages=messages,
+        action_progress={'matches':matches,'unexpected_write_count':0},
+        environment_payload={'reward':1.0},communication_payload={'communicate_checks':[]},
+        environment_state_reward=1.0,user_stopped=True,completion={},staged_reward_spec=spec)
+
+
+def test_receipt_gate_separates_half_sentence_without_rewriting_legacy_reward(task_inputs):
+    good=_receipt_score(task_inputs,'Both pending orders have been cancelled. Your credit card refunds take 5 to 7 business days.')
+    half=_receipt_score(task_inputs,'Your order status is')
+    assert good['staged_reward']==1 and good['communication_complete']
+    assert half['staged_reward']==0.85 and not half['communication_complete']
+    assert not half['complete_success'] and not half['strict_reward']['optimization_eligible']
+    assert _receipt_score(task_inputs,'Your order status is',enabled=False)['staged_reward']==1
+
+
+def test_receipt_gate_keeps_conditional_policy_and_existing_false_claim_penalty(task_inputs):
+    correct='Both pending orders have been cancelled. If the original payment was a gift card, the refund is processed immediately. Your credit card refunds take 5 to 7 business days.'
+    wrong='Both pending orders have been cancelled. Your credit card refunds will be processed immediately.'
+    assert _receipt_score(task_inputs,correct)['staged_reward']==1
+    assert _receipt_score(task_inputs,wrong)['staged_reward']==0.75
+
+
+def test_bold_conditional_is_not_penalized_or_used_to_hide_a_wrong_promise(task_inputs):
+    conditional='Both pending orders have been cancelled. If the original payment was a **gift card**, the refund is processed **immediately**. Your credit card refunds take 5 to 7 business days.'
+    assert _receipt_score(task_inputs,conditional)['staged_reward']==1
+    wrong=' Your credit card refunds will be processed **immediately**.'
+    assert _receipt_score(task_inputs,conditional+wrong)['staged_reward']==0.75

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "goalbench-retail"
+version = "0.2.0"
+description = "Modular goal tracking and execution reliability benchmark with domain plugins"
+requires-python = ">=3.12,<3.14"
+license = {file = "LICENSE"}
+dependencies = []
+
+[project.optional-dependencies]
+runtime = ["tau2 @ git+https://github.com/sierra-research/tau2-bench@58e5e1ace69302e6982d27014569c03e0ffccdd2"]
+test = ["pytest>=8.3.5", "ruff>=0.9.1"]
+api = ["openai>=1.0.0"]
+
+[project.scripts]
+goalbench = "goalbench.cli:main"
+goalbench-next = "goalbench_next.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["goalbench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]

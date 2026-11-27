@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from src.training.dirhash import directory_sha256
+from src.rl.profiling import current_profiler, make_profiled_trainer, profiled_run, span
 
 from src.rl.user_simulator_fail_fast import (
     SYSTEM_FAILURE_LOG_ENV,
@@ -95,6 +96,7 @@ def validate_resume_checkpoint(
         "rollout",
         "reward",
         "generation_safety",
+        "quality_monitor",
     )
     changed_sections = [
         name
@@ -358,6 +360,7 @@ def validate_config_and_split(config_path: Path) -> dict[str, Any]:
         is_tiered_reward_config,
         SUPPORTED_ROLLOUT_STAGES,
         TERMINAL_ONLY_REWARD_CONFIG,
+        DATABASE_ONLY_REWARD_CONFIG,
     )
 
 
@@ -372,7 +375,7 @@ def validate_config_and_split(config_path: Path) -> dict[str, Any]:
         ):
             raise ValueError("Hybrid reward requires n=4, num_iterations=1 and guarded transport")
     if (
-        reward not in (DEFAULT_REWARD_CONFIG, TERMINAL_ONLY_REWARD_CONFIG)
+        reward not in (DEFAULT_REWARD_CONFIG, TERMINAL_ONLY_REWARD_CONFIG, DATABASE_ONLY_REWARD_CONFIG)
         and not tiered_reward
     ):
         raise ValueError(
@@ -385,7 +388,7 @@ def validate_config_and_split(config_path: Path) -> dict[str, Any]:
     if rollout_stage not in SUPPORTED_ROLLOUT_STAGES:
         raise ValueError(f"Unsupported rollout.stage: {rollout_stage}")
     if (
-        reward == TERMINAL_ONLY_REWARD_CONFIG or tiered_reward
+        reward in (TERMINAL_ONLY_REWARD_CONFIG, DATABASE_ONLY_REWARD_CONFIG) or tiered_reward
     ) and rollout_stage != FULL_TASK_STAGE:
         raise ValueError("terminal or tiered reward requires rollout.stage=FULL_TASK")
     if execution_mode == "ROLLOUT_DIAGNOSTIC":
@@ -433,6 +436,8 @@ def validate_config_and_split(config_path: Path) -> dict[str, Any]:
         ):
             raise ValueError("SFT-seen task is present in RL validation")
     selected = selected_task_ids(config, split)
+    if data["train_subset"] == "paired_eval_7477" and execution_mode != "ROLLOUT_DIAGNOSTIC":
+        raise ValueError("Task74/77 paired evaluation cannot optimize")
     validate_optimization_contract(config, selected_task_count=len(selected))
     if tiered_reward:
         spec_task_ids = set(reward["staged_reward_spec"]["tasks"])
@@ -656,9 +661,9 @@ def validate_inputs(config_path: Path, allow_dirty: bool) -> dict[str, Any]:
     )
 
     terminal_task_eligibility = None
-    from src.rl.retail_agentic_env import TERMINAL_ONLY_REWARD_CONFIG
+    from src.rl.retail_agentic_env import DATABASE_ONLY_REWARD_CONFIG, TERMINAL_ONLY_REWARD_CONFIG
 
-    if config["reward"] == TERMINAL_ONLY_REWARD_CONFIG:
+    if config["reward"] in (TERMINAL_ONLY_REWARD_CONFIG, DATABASE_ONLY_REWARD_CONFIG):
         from tau2.registry import registry
 
         terminal_task_eligibility = validate_terminal_task_eligibility(
@@ -726,7 +731,7 @@ def check_runtime() -> dict[str, Any]:
     }
 
 
-def check_tool_template(model_path: str) -> dict[str, Any]:
+def check_tool_template(model_path: str, *, compatibility: bool = False) -> dict[str, Any]:
     """Fail before training if the starting tokenizer cannot render tools."""
 
     from transformers import AutoTokenizer
@@ -743,7 +748,12 @@ def check_tool_template(model_path: str) -> dict[str, Any]:
 
         return value
 
-    tokenizer = AutoTokenizer.from_pretrained(model_path)
+    if compatibility:
+        from contracts.tokenizer import load_tokenizer
+
+        tokenizer = load_tokenizer(model_path, AutoTokenizer, local_files_only=True)
+    else:
+        tokenizer = AutoTokenizer.from_pretrained(model_path)
     rendered = tokenizer.apply_chat_template(
         [{"role": "user", "content": "Call the probe tool."}],
         tools=[probe_tool],
@@ -876,6 +886,11 @@ def build_dataset(preflight: dict[str, Any]):
         "stage", "FULL_TASK"
     )
     system = build_retail_system_prompt(rollout_stage)
+    task_split = (
+        "test"
+        if preflight["config"].get("data", {}).get("train_subset") == "paired_eval_7477"
+        else "train"
+    )
     rows = []
     for opening in preflight["openings"]:
         rows.append(
@@ -889,7 +904,7 @@ def build_dataset(preflight: dict[str, Any]):
                 ],
                 "task_id": str(opening["task_id"]),
                 "initial_user_message": opening["initial_user_message"],
-                "task_split": "train",
+                "task_split": task_split,
                 "user_seed": int(opening["user_seed"]),
             }
         )
@@ -925,6 +940,8 @@ def validate_model_loading(config: dict[str, Any]) -> str | None:
     if setting not in (
         {"mode": "qwen3_bf16_lora_v1"},
         {"mode": "qwen3_bf16_inference_v1"},
+        {"mode": "qwen3_bf16_lora_v1", "artifact_compatibility": "saved_qwen3_v1"},
+        {"mode": "qwen3_bf16_inference_v1", "artifact_compatibility": "saved_qwen3_v1"},
     ):
         raise ValueError("Unsupported model_loading configuration")
     quantization = config.get("quantization", {})
@@ -944,6 +961,13 @@ def validate_model_loading(config: dict[str, Any]) -> str | None:
     ):
         raise ValueError("Qwen3 BF16 inference loading is diagnostic-only")
     return mode
+
+
+def uses_bound_artifacts(config: dict[str, Any]) -> bool:
+    """Explicit saved-artifact compatibility, independent of reward selection."""
+    return bool(config["reward"].get("staged_reward_spec", {}).get("reward_policy")) or (
+        config.get("model_loading", {}).get("artifact_compatibility") == "saved_qwen3_v1"
+    )
 
 
 def completion_budget_training_kwargs(config: dict[str, Any]) -> dict[str, Any]:
@@ -969,7 +993,41 @@ def validate_optimization_contract(
     """Validate the explicitly opted-in engineering-closure arithmetic."""
     if config.get("execution_mode", "OPTIMIZE") != "OPTIMIZE":
         return None
+    if config.get("claims", {}).get("parameter_update_allowed") is False:
+        raise ValueError("Parameter updates are explicitly disabled by this config")
+    selection = config.get("temperature_selection")
+    if selection is not None:
+        if (not isinstance(selection, dict) or selection.get("status") != "CONFIRMED"
+                or selection.get("selected_temperature") != config["grpo"]["temperature"]):
+            raise ValueError("Training temperature selection is pending or mismatched")
+    quality_release = config.get("quality_release")
+    if quality_release is not None:
+        if not isinstance(quality_release, dict) or quality_release.get("status") != "PASSED":
+            raise ValueError("Pretraining reward/quality review is still pending")
+        report_path = (REPO_ROOT / str(quality_release.get("report_path", ""))).resolve()
+        if (not report_path.is_relative_to(REPO_ROOT) or not report_path.is_file()
+                or sha256(report_path) != str(quality_release.get("report_sha256", "")).upper()):
+            raise ValueError("Pretraining quality release evidence is missing or changed")
+        report = load_json(report_path)
+        reward_hash = hashlib.sha256(json.dumps(config["reward"], sort_keys=True,
+            separators=(",", ":"), ensure_ascii=False).encode()).hexdigest().upper()
+        if (report.get("status") != "PASSED" or report.get("model_sha256") != config["model"]["expected_sha256"]
+                or report.get("temperature") != config["grpo"]["temperature"]
+                or report.get("reward_sha256") != reward_hash
+                or not report.get("baseline_protocol_sha256")
+                or any(report.get("checks", {}).get(key) is not True for key in (
+                    "historical_reward_counterexamples", "new_rollout_quality_ranking",
+                    "baseline_evaluation_complete", "baseline_quality_review_complete",
+                    "sampling_training_alignment_checked", "metric_semantics_bound"))):
+            raise ValueError("Pretraining quality release does not cover this model/reward/temperature")
     acceptance = config.get("engineering_acceptance")
+    reward_spec = config.get("reward", {}).get("staged_reward_spec", {})
+    if reward_spec.get("reward_policy") or any(task.get("post_write_receipt") for task in reward_spec.get("tasks", {}).values()):
+        if (config.get("generation_safety") != {"mode": "eos_finished_rows_v1"}
+                or not isinstance(acceptance, dict)
+                or acceptance.get("contract_version") != "grpo-engineering-closure-v1"
+                or acceptance.get("transport_complete_groups_required") is not True):
+            raise ValueError("Strict reward optimization requires the guarded pre-advantage group gate")
     if not isinstance(acceptance, dict):
         return None
     if acceptance.get("contract_version") != "grpo-engineering-closure-v1":
@@ -1223,9 +1281,70 @@ def adapter_weights_artifact(adapter_dir: Path) -> dict[str, Any]:
     return {"path": str(path), "sha256": sha256(path), "bytes": path.stat().st_size}
 
 
+def prepare_harness_trace(config: dict[str, Any], output_dir: Path, *, sample_only: bool, guarded_generation: bool):
+    """Opt-in evidence only, validated before loading weights or paid probes."""
+    enabled = config.get("harness_trace", False)
+    if type(enabled) is not bool:
+        raise ValueError("harness_trace must be an explicit boolean")
+    if not enabled:
+        return None
+    if sample_only or not guarded_generation:
+        raise ValueError("harness_trace supports guarded training only, not pure sampling")
+    from uuid import uuid4
+    return {"run_id": uuid4().hex, "path": str((output_dir / "harness_trace.jsonl").resolve())}
+
+
+def summarize_harness_trace(binding, *, expected_raw_rows, expected_rejected_rows):
+    """Check whole-run coverage even if the trainer replaced environment objects."""
+    from contracts.json_io import canonical_json_sha256
+    counts = {"raw": 0, "rejected": 0}
+    seen, episodes = set(), set()
+    problems = []
+    try:
+        with Path(binding["path"]).open(encoding="utf-8") as stream:
+            for line in stream:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                if (row.get("schema_version") != "retail-training-harness-trace-v1"
+                        or row.get("guard_mode") != "AUDIT" or row.get("trace_is_training_authority") is not False
+                        or not isinstance(row.get("episode_id"), str) or not row["episode_id"]
+                        or row.get("run_id") != binding["run_id"]
+                        or row.get("trace_sha256") != canonical_json_sha256({k: v for k, v in row.items() if k != "trace_sha256"})):
+                    raise ValueError("Trace run/hash mismatch")
+                key = "raw" if row.get("outcome") == "REWARD_RECORDED" else "rejected" if row.get("outcome") == "TRANSPORT_REJECTED" else None
+                if key is None or key not in row.get("legacy_refs", {}):
+                    raise ValueError("Trace outcome reference missing")
+                ref = row["legacy_refs"][key]
+                occurrence = (str(Path(ref["path"]).resolve()), ref["byte_offset"])
+                if occurrence in seen or row.get("episode_id") in episodes:
+                    raise ValueError("Duplicate trace occurrence")
+                if type(ref["byte_offset"]) is not int or ref["byte_offset"] < 0 or type(ref["byte_length"]) is not int or ref["byte_length"] <= 0:
+                    raise ValueError("Invalid trace byte range")
+                with Path(ref["path"]).open("rb") as native:
+                    native.seek(ref["byte_offset"])
+                    content = native.read(ref["byte_length"])
+                if (len(content) != ref["byte_length"] or hashlib.sha256(content).hexdigest().upper() != ref["sha256"]
+                        or canonical_json_sha256(json.loads(content)) != ref["record_sha256"]):
+                    raise ValueError("Trace native row hash mismatch")
+                seen.add(occurrence)
+                episodes.add(row.get("episode_id"))
+                counts[key] += 1
+                if row.get("generation", {}).get("status") != "CAPTURED":
+                    problems.append("GENERATION_NOT_CAPTURED")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        problems.append("TRACE_READ_OR_BINDING_ERROR:" + type(exc).__name__)
+    if counts != {"raw": expected_raw_rows, "rejected": expected_rejected_rows}:
+        problems.append("TRACE_NATIVE_RECORD_COUNT_MISMATCH")
+    return {"status": "COUNTS_AND_REFS_VERIFIED" if not problems else "INCOMPLETE",
+            "record_counts": counts, "expected_raw_rows": expected_raw_rows, "expected_rejected_rows": expected_rejected_rows,
+            "problems": sorted(set(problems)), "exact_group_update_mapping": "UNKNOWN"}
+
+
+@profiled_run
 def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = False,
         completion_budget: int | None = None, groups_per_task: int = 1,
-        resume_from_checkpoint: Path | None = None) -> dict[str, Any]:
+        resume_from_checkpoint: Path | None = None, profile_enabled: bool = False) -> dict[str, Any]:
     if output_dir.exists() and any(output_dir.iterdir()):
         raise FileExistsError(f"Refusing to overwrite non-empty output: {output_dir}")
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1241,6 +1360,7 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
     from src.training.rollout_diagnostics import validate_generation_safety
 
     guarded_generation = validate_generation_safety(config)
+    harness_trace = prepare_harness_trace(config, output_dir, sample_only=sample_only, guarded_generation=guarded_generation)
     bf16_activations = validate_activation_precision(config)
     model_loading_mode = validate_model_loading(config)
     optimization_contract = validate_optimization_contract(
@@ -1321,6 +1441,10 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
     generation_log = output_dir / "generation_events.jsonl"
     precision_log = output_dir / "precision_events.jsonl"
     runtime = check_runtime()
+    if harness_trace is not None:
+        runtime["harness_trace"] = {**harness_trace, "guard_mode": "AUDIT", "mode": "OBSERVATIONAL_ONLY",
+                                    "source_sha256": sha256(Path(__file__).with_name("harness_trace.py"))}
+        save_json(output_dir / "harness_trace_binding.json", runtime["harness_trace"])
     if model_loading_mode:
         if not runtime["bf16_supported"]:
             raise RuntimeError("Qwen3 BF16 loading requires actual BF16 support")
@@ -1345,7 +1469,11 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
             "generation_autocast": "bf16_per_generate_call",
             "source_sha256": sha256(Path(rollout_diagnostics.__file__)),
         }
-    runtime["tool_template"] = check_tool_template(preflight["model_path"])
+    bound_artifacts = uses_bound_artifacts(config)
+    runtime["tool_template"] = (
+        check_tool_template(preflight["model_path"], compatibility=True)
+        if bound_artifacts else check_tool_template(preflight["model_path"])
+    )
     if config["reward"].get("staged_reward_spec", {}).get("semantic_assistance"):
         from src.evaluation.task44_hybrid_reward import PROMPT as semantic_prompt
 
@@ -1419,6 +1547,21 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
         # Transformers v5 otherwise defaults a string-loaded model to FP32 in
         # GRPOTrainer, which is both a different experiment and unsafe on 24 GB.
         model_init_kwargs = {"dtype": torch.bfloat16}
+    strict_tokenizer = None
+    if bound_artifacts:
+        from transformers import AutoConfig
+        from contracts.model_loading import load_model_config
+        from contracts.tokenizer import load_tokenizer
+
+        bound_config, loading_receipt = load_model_config(preflight["model_path"], AutoConfig)
+        if bool(quantization.get("enabled", False)) or not model_loading_mode:
+            raise ValueError("Strict reward pilot requires explicit unquantized BF16 loading")
+        # Load an explicitly bound model below rather than putting a live
+        # PretrainedConfig object into GRPOConfig's JSON-serialized kwargs.
+        model_init_kwargs = None
+        strict_tokenizer = load_tokenizer(preflight["model_path"], AutoTokenizer, local_files_only=True)
+        runtime["model_config_binding"] = loading_receipt
+        save_json(output_dir / "environment.json", runtime)
     training_args_kwargs = dict(
         output_dir=str(output_dir / "trainer"),
         max_steps=int(grpo["max_steps"]),
@@ -1539,7 +1682,9 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
             "resume": resume,
         },
     )
-    trainer_class = GRPOTrainer
+    from src.training.rollout_diagnostics import make_system_failure_guard
+
+    trainer_class = make_system_failure_guard(GRPOTrainer)
 
     def emit_generation(event):
         with generation_log.open("a", encoding="utf-8") as stream:
@@ -1579,14 +1724,39 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
         trainer_class = make_accumulation_guard(
             trainer_class, accumulation_plan, emit_accumulation, count_logged_rollouts
         )
-    trainer = trainer_class(
-        model=preflight["model_path"],
-        args=training_args,
-        train_dataset=dataset,
-        reward_funcs=[],
-        environment_factory=RetailAgenticEnvironment,
-        peft_config=peft_config,
-    )
+    environment_factory = RetailAgenticEnvironment
+    if harness_trace is not None:
+        from functools import partial
+        environment_factory = partial(RetailAgenticEnvironment, harness_trace=harness_trace)
+    if current_profiler() is not None:
+        trainer_class = make_profiled_trainer(trainer_class)
+    with span("trainer_initialize"):
+        trainer_model = preflight["model_path"]
+        if bound_artifacts:
+            trainer_model = AutoModelForCausalLM.from_pretrained(
+                preflight["model_path"], config=bound_config, dtype=torch.bfloat16,
+                local_files_only=True, low_cpu_mem_usage=True,
+            )
+        trainer = trainer_class(
+            model=trainer_model,
+            args=training_args,
+            train_dataset=dataset,
+            reward_funcs=[],
+            environment_factory=environment_factory,
+            peft_config=peft_config,
+            **({"processing_class": strict_tokenizer} if strict_tokenizer is not None else {}),
+        )
+        del trainer_model
+    if config.get("quality_monitor") is not None and not sample_only:
+        from src.training.quality_monitor import make_quality_monitor
+        trainer.add_callback(make_quality_monitor(config["quality_monitor"], output_dir))
+        runtime["quality_monitor"] = {
+            "config": config["quality_monitor"],
+            "source_sha256": sha256(Path(__file__).with_name("quality_monitor.py")),
+            "checks_sha256": sha256(REPO_ROOT / "src/analysis/rl_quality_checks.py"),
+            "semantic_judge": False,
+        }
+        save_json(output_dir / "environment.json", runtime)
     if resume is not None:
         trainer._load_from_checkpoint(resume["checkpoint"])
     if sample_only:
@@ -1747,6 +1917,8 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
             "criteria": criteria,
         }
         save_json(output_dir / "optimization_evidence.json", optimization_evidence)
+    if harness_trace is not None:
+        runtime["harness_trace"]["environment_statuses"] = [deepcopy(env._harness_trace_status) for env in trainer.environments]
     del trainer
     torch.cuda.empty_cache()
 
@@ -1754,13 +1926,14 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
     if optimization_enabled:
         dtype = torch.bfloat16 if bf16 else torch.float16
         base_model = AutoModelForCausalLM.from_pretrained(
-            preflight["model_path"], dtype=dtype, low_cpu_mem_usage=True
+            preflight["model_path"], dtype=dtype, low_cpu_mem_usage=True,
+            **({"config": bound_config, "local_files_only": True} if bound_artifacts else {}),
         )
         merged = PeftModel.from_pretrained(
             base_model, str(adapter_dir)
         ).merge_and_unload()
         merged.save_pretrained(merged_dir, safe_serialization=True)
-        tokenizer = AutoTokenizer.from_pretrained(preflight["model_path"])
+        tokenizer = strict_tokenizer if bound_artifacts else AutoTokenizer.from_pretrained(preflight["model_path"])
         tokenizer.save_pretrained(merged_dir)
 
     if not rollout_log.is_file() or not rollout_log.read_text(encoding="utf-8").strip():
@@ -1776,6 +1949,15 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
     if evidence_rows != rollout_rows:
         raise RuntimeError(
             f"Rollout evidence count mismatch: {evidence_rows} != {rollout_rows}"
+        )
+    if harness_trace is not None:
+        rejected_path = output_dir / "rejected_rollouts.jsonl"
+        rejected_rows = 0
+        if rejected_path.is_file():
+            with rejected_path.open(encoding="utf-8") as stream:
+                rejected_rows = sum(bool(line.strip()) for line in stream)
+        runtime["harness_trace"]["coverage"] = summarize_harness_trace(
+            harness_trace, expected_raw_rows=rollout_rows, expected_rejected_rows=rejected_rows,
         )
     if not optimization_enabled:
         expected_rollouts = int(config["diagnostic"]["expected_rollouts"])
@@ -1818,12 +2000,23 @@ def run(preflight: dict[str, Any], output_dir: Path, *, sample_only: bool = Fals
             if not path.is_file():
                 raise RuntimeError(f"Guarded GRPO missing required artifact: {name}")
             artifacts[name] = {"path": str(path), "sha256": sha256(path)}
+    if harness_trace is not None:
+        for name in ("harness_trace.jsonl", "harness_trace_binding.json"):
+            path = output_dir / name
+            if path.is_file():
+                artifacts[name] = {"path": str(path), "sha256": sha256(path)}
+        runtime["harness_trace"]["sidecar_present"] = (output_dir / "harness_trace.jsonl").is_file()
     if accumulation_plan is not None:
         for name in ("accumulation_plan.json", "accumulation_events.jsonl"):
             path = output_dir / name
             if not path.is_file():
                 raise RuntimeError(f"Missing accumulation evidence: {name}")
             artifacts[name] = {"path": str(path), "sha256": sha256(path)}
+    if config.get("quality_monitor") is not None:
+        monitor_path = output_dir / "quality_monitor.jsonl"
+        if not monitor_path.is_file() or monitor_path.stat().st_size == 0:
+            raise RuntimeError("Configured quality monitor produced no evidence")
+        artifacts["quality_monitor"] = {"path": str(monitor_path), "sha256": sha256(monitor_path)}
     if bf16_activations:
         artifacts["precision_events"] = {
             "path": str(precision_log), "sha256": sha256(precision_log)
@@ -1928,6 +2121,8 @@ def main() -> None:
                         help="Explicit cumulative budget for --sample-only; never inferred")
     parser.add_argument("--groups-per-task", type=int, default=1)
     parser.add_argument("--resume-from-checkpoint", type=Path)
+    parser.add_argument("--profile", action="store_true",
+                        help="Record CPU wall-clock spans; no GPU synchronization or extra model calls")
     args = parser.parse_args()
     if sum((args.sample_only, args.preflight_only, args.environment_only_preflight,
             args.user_simulator_api_preflight_only)) > 1:
@@ -1972,7 +2167,9 @@ def main() -> None:
     )
     if args.preflight_only:
         runtime = check_runtime()
-        runtime["tool_template"] = check_tool_template(preflight["model_path"])
+        validate_model_loading(preflight["config"])
+        runtime["tool_template"] = check_tool_template(
+            preflight["model_path"], compatibility=uses_bound_artifacts(preflight["config"]))
         print(
             json.dumps(
                 {
@@ -2000,7 +2197,8 @@ def main() -> None:
         result = run(preflight, output_dir, sample_only=args.sample_only,
                      completion_budget=args.completion_budget,
                      groups_per_task=args.groups_per_task,
-                     resume_from_checkpoint=args.resume_from_checkpoint)
+                     resume_from_checkpoint=args.resume_from_checkpoint,
+                     profile_enabled=args.profile)
     except Exception as exc:
         output_dir.mkdir(parents=True, exist_ok=True)
         is_user_simulator_failure = isinstance(exc, UserSimulatorSystemFailure)
@@ -2008,6 +2206,8 @@ def main() -> None:
         partial_artifacts = {}
         for name in (
             "raw_rollouts.jsonl",
+            "harness_trace.jsonl",
+            "harness_trace_binding.json",
             "rollout_evidence.jsonl",
             "generation_events.jsonl",
             "rejected_rollouts.jsonl",
@@ -2016,6 +2216,8 @@ def main() -> None:
             "effective_grpo_config.json",
             "command.json",
             "user_simulator_preflight.json",
+            "profile_events.jsonl",
+            "profile_summary.json",
         ):
             path = output_dir / name
             if not path.is_file():

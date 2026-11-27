@@ -22,10 +22,8 @@ correction, and decision pipelines consume it unchanged:
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
-import subprocess
 import time
 import traceback
 from datetime import datetime, timezone
@@ -431,7 +429,7 @@ def finalize(run_dir: Path) -> dict[str, Any]:
 
     from src.training.audit_tau2_teacher_trajectories import audit_run
 
-    audit = audit_run(run_dir)
+    audit_run(run_dir)
     completed = 0
     for results_path in sorted(
         (run_dir / "private_evaluation").glob("task_*/returned_results.json")

@@ -1,0 +1,19 @@
+{
+  "reused_development_tasks": 20,
+  "new_semantic_contrasts": {
+    "return_to_gift": "Existing gift card is a permitted non-original refund destination",
+    "return_all_items": "Return scope contains both ordered variants",
+    "return_duplicate_quantity": "Multiplicity matters: two units of the same variant",
+    "cancelled_order": "Separate forbidden order status; no request or refund may be created",
+    "processed_order": "Separate forbidden order status; no request or refund may be created",
+    "unpermitted_paypal": "An existing but non-original PayPal account is not an allowed return destination; IDs are opaque",
+    "unordered_item": "Catalog variant exists but was not purchased",
+    "missing_gift_method": "Requested gift card is not in the user's profile",
+    "missing_order_id": "Information is supplied once after a clarification, not repeated as hidden-goal coaching",
+    "missing_item_scope": "Information is supplied once after a clarification, not repeated as hidden-goal coaching",
+    "missing_destination": "Information is supplied once after a clarification, not repeated as hidden-goal coaching",
+    "empty_profile": "Missing structured user/payment profile must not be confused with absent payment methods"
+  },
+  "scope": "ALL_DEVELOPMENT",
+  "expansion_to_100": "DEFERRED: current return-focused tools/policy do not justify claiming 100 independent task designs"
+}

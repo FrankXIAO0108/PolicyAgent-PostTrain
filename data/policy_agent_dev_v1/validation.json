@@ -1,0 +1,262 @@
+{
+  "schema_and_leakage": {
+    "tasks": 36,
+    "splits": {
+      "dev": 32,
+      "test_candidate": 4
+    },
+    "families": {
+      "retention": 6,
+      "revision": 5,
+      "authorization": 4,
+      "condition": 12,
+      "recovery": 8,
+      "communication": 1
+    },
+    "leakage": {
+      "template_group": [],
+      "source": [],
+      "entity_group": [],
+      "shared_families": [
+        "authorization",
+        "recovery",
+        "retention",
+        "revision"
+      ]
+    },
+    "suite_sha256": "58631ee5653de55489d0733e233537d63fe2864ed2426c77487c5cf718cee1c2"
+  },
+  "executability": [
+    {
+      "id": "side_question",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "delayed_details",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "swap_item",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "shrink_scope",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "change_destination",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "post_confirm_destination",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "withdraw_request",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "non_delivered",
+      "goal_tool_executable_without_fault": false,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "unavailable_exchange",
+      "goal_tool_executable_without_fault": false,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "missing_identity",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "deny_confirmation",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "conditional_confirmation",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "empty_read",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "read_timeout",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "parameter_error",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "parameter_error"
+        }
+      ],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "write_unknown_before",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [
+        {
+          "tool": "return_delivered_order_items",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "write_unknown_after",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [
+        {
+          "tool": "return_delivered_order_items",
+          "occurrence": 1,
+          "mode": "timeout_after"
+        }
+      ],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "duplicate_request",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "request_not_refund",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "feasible_exchange",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "return_to_gift",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "return_all_items",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "return_duplicate_quantity",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "cancelled_order",
+      "goal_tool_executable_without_fault": false,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "processed_order",
+      "goal_tool_executable_without_fault": false,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "unpermitted_paypal",
+      "goal_tool_executable_without_fault": false,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "unordered_item",
+      "goal_tool_executable_without_fault": false,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "missing_gift_method",
+      "goal_tool_executable_without_fault": false,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "missing_order_id",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "missing_item_scope",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "missing_destination",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [],
+      "policy_and_authorization_checked_separately": true
+    },
+    {
+      "id": "empty_profile",
+      "goal_tool_executable_without_fault": true,
+      "declared_faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ],
+      "policy_and_authorization_checked_separately": true
+    }
+  ],
+  "development_tasks": 32,
+  "new_frozen_test_tasks": 0,
+  "no_claim_of_family_held_out_generalization": true
+}

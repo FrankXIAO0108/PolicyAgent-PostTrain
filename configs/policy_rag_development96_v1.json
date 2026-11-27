@@ -1,0 +1,21 @@
+{
+  "tasks": "data/policy_agent_dev96_v1/tasks.json",
+  "retriever": "bm25",
+  "model": {
+    "model": "deepseek-flash",
+    "api_base": "https://api.deepseek.com",
+    "credential_env": "DEEPSEEK_API_KEY",
+    "thinking": "disabled",
+    "temperature": 0,
+    "max_tokens": 512,
+    "timeout": 60,
+    "max_calls": 216,
+    "max_request_bytes": 40000,
+    "budget_usd": 1.0,
+    "conservative_input_usd_per_million": 0.3,
+    "conservative_output_usd_per_million": 1.2,
+    "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+    "pricing_checked_on": "2026-10-03",
+    "purpose": "Approval-required A/B/C policy retrieval and MCP development comparison; 18 episodes maximum"
+  }
+}

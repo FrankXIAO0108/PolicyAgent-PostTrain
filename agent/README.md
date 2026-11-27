@@ -3,6 +3,14 @@
 这里放运行时业务代码：`aftersales.py`、`stateful.py`、`write_contract.py`、`runtime.py` 和交互 CLI。
 只依赖上游 tau2、通用依赖和 `contracts`，不导入评测或训练模块。
 
+`context.py`提供等价的公开上下文拼接与native/protocol/provider输入证据；不压缩或改变请求。见[Harness Phase 2](../docs/03_执行防护/2026-10-08_Harness_Phase2_公开上下文.md)。
+
+`execution_checks.py`将既有参数、签发绑定、执行前订单预查和返回检查整理为纯函数；单项通过不替代授权或任务评测。见[Harness Phase 3](../docs/03_执行防护/2026-10-08_Harness_Phase3_执行边界.md)。
+
+可选 `shadow_turns=True`（交互CLI：`--shadow-turns`）只记录待确认、未知写入及退出原因，不控制续跑或判任务成功。训练旁路与限制见[Harness Phase 4](../docs/03_执行防护/2026-10-08_Harness_Phase4_旁路收尾与训练证据.md)。
+
+政策检索与独立 MCP 工具入口见 [政策 Agent](policy/README.md)，保留本地直连与全量政策基线。
+
 持续处理跨会话售后案件的新入口见 [工单服务](cases/README.md)：持久案件、证据、版本政策、确认、仿真商家异步履约与对账。旧终端入口保留原有 tau2 行为。
 
 ```powershell

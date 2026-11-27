@@ -28,6 +28,8 @@ PolicyAgent-PostTrain 基于 [τ²-bench Retail](https://github.com/sierra-resea
 
 ## 核心能力
 
+[政策 RAG 与 MCP 工具](agent/policy/README.md)复用现有授权控制与轨迹接口，提供 BM25/本地 Dense 检索、独立 stdio MCP 服务及 A/B/C 开发比较。新增运行证据与边界见[升级记录](docs/03_执行防护/2026-10-07_政策检索与MCP升级.md)。
+
 [持续售后工单服务](agent/cases/README.md)新增错发换货的持久生命周期、证据与政策版本、角色隔离、异步事件、退款对账及人工交接；新业务接口目前为明确标注的模拟商家后端，未接真实平台。
 
 已安装固定 tau2 环境后，可直接运行无需 API Key 的完整演示：

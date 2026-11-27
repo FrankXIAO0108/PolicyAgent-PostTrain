@@ -4,9 +4,12 @@ import json
 import os
 import re
 import time
+from copy import deepcopy
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable
+
+from src.rl.profiling import span
 
 
 SYSTEM_FAILURE_LOG_ENV = "POLICYAGENT_SYSTEM_FAILURE_LOG"
@@ -107,7 +110,13 @@ def generate_with_fail_fast(
     failures: list[dict[str, Any]] = []
     for attempt in range(1, max_attempts + 1):
         try:
-            user_message, next_state = generate_fn(message, state)
+            # tau2 appends the assistant message BEFORE its API request. Each
+            # attempt owns a fresh state; only the returned successful state is
+            # committed by the caller. Failed/empty attempts cannot mutate it.
+            with span("user_state_copy", attempt=attempt):
+                attempt_message, attempt_state = deepcopy(message), deepcopy(state)
+            with span("user_attempt", attempt=attempt):
+                user_message, next_state = generate_fn(attempt_message, attempt_state)
             content = str(getattr(user_message, "content", "") or "").strip()
             if not content:
                 raise ValueError("User simulator returned an empty response")
@@ -127,7 +136,8 @@ def generate_with_fail_fast(
             if should_retry:
                 delay_index = min(attempt - 1, len(retry_delays_seconds) - 1)
                 if retry_delays_seconds:
-                    sleep_fn(retry_delays_seconds[delay_index])
+                    with span("user_retry_backoff", attempt=attempt):
+                        sleep_fn(retry_delays_seconds[delay_index])
                 continue
             payload = {
                 "schema_version": "user-simulator-system-failure-v1",
@@ -139,13 +149,17 @@ def generate_with_fail_fast(
                 "attempts": failures,
                 "abort_run": classification.abort_run,
             }
-            _append_failure(_failure_log_path(), payload)
-            raise UserSimulatorSystemFailure(
+            failure = UserSimulatorSystemFailure(
                 classification.category,
                 str(exc),
                 attempts=attempt,
                 abort_run=classification.abort_run,
-            ) from None
+            )
+            try:
+                _append_failure(_failure_log_path(), payload)
+            except OSError as log_error:
+                failure.add_note(f"System failure logging unavailable: {type(log_error).__name__}")
+            raise failure from None
     raise AssertionError("unreachable")
 
 

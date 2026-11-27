@@ -65,7 +65,8 @@ def run(config_path, output, checkpoint, inference_python):
         with LocalCheckpointProposer(python=inference_python, checkpoint=checkpoint,
                 output_dir=output / "worker", device="cuda", threads=4,
                 max_tokens=config["max_tokens"], context_limit=config["context_limit"],
-                timeout=config["request_timeout"], load_timeout=180) as backend:
+                timeout=config["request_timeout"], load_timeout=180,
+                output_format=config.get("output_format", "unconstrained")) as backend:
             save(output / "worker_metadata.json", backend.metadata)
             status["weights_loaded"] = True
             adapter = adapt_checkpoint_backend(backend, config)

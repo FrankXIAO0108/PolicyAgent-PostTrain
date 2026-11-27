@@ -10,6 +10,7 @@ from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Callable
+from uuid import uuid4
 
 from src.guards.retail_pre_action import (
     WRITE_TOOLS,
@@ -17,7 +18,8 @@ from src.guards.retail_pre_action import (
     context_from_messages,
     evaluate_retail_actions,
 )
-from src.rl.user_simulator_fail_fast import generate_with_fail_fast
+from src.rl.user_simulator_fail_fast import UserSimulatorSystemFailure, generate_with_fail_fast
+from src.rl.profiling import environment_span, span
 
 
 REWARD_CONFIG_ENV = "POLICYAGENT_REWARD_CONFIG_JSON"
@@ -77,6 +79,11 @@ TERMINAL_ONLY_REWARD_CONFIG: dict[str, Any] = {
     "confirmation_signal_used_as_reward": False,
 }
 
+DATABASE_ONLY_REWARD_CONFIG = {
+    **TERMINAL_ONLY_REWARD_CONFIG,
+    "process_reward_mode": "verified_database_outcome",
+}
+
 GUARDED_STOP_FLAGS = {
     "TOOL_RESULT_BUDGET_EXCEEDED",
     "CONTEXT_LIMIT",
@@ -93,7 +100,6 @@ GUARDED_STOP_FLAGS = {
 GUARDED_PRIMARY_STOP_REASONS = GUARDED_STOP_FLAGS - {
     "CUSTOMER_TURN_LIMIT",
     "TOOL_CALL_LIMIT",
-    "PARSE_OR_PROTOCOL_ERROR",
 }
 GUARDED_COMPLETION_TELEMETRY_KEYS = {
     "stop_reason",
@@ -258,13 +264,14 @@ def load_reward_config() -> dict[str, Any]:
     if reward["process_reward_mode"] not in {
         "one_to_one_required_action_progress",
         "terminal_environment_state",
+        "verified_database_outcome",
         TIERED_TERMINAL_PROCESS_MODE,
     }:
         raise RuntimeError("Unsupported Agentic RL process_reward_mode")
     expected_gate = (
         "none"
         if reward["process_reward_mode"]
-        in {"terminal_environment_state", TIERED_TERMINAL_PROCESS_MODE}
+        in {"terminal_environment_state", "verified_database_outcome", TIERED_TERMINAL_PROCESS_MODE}
         else "multiply"
     )
     if reward["environment_state_action_progress_gate"] != expected_gate:
@@ -317,6 +324,26 @@ def load_reward_config() -> dict[str, Any]:
 def _validate_staged_reward_spec(spec: Any) -> None:
     if not isinstance(spec, dict):
         raise RuntimeError("tiered_terminal_process_v2 requires staged_reward_spec")
+    from src.evaluation.execution_reward import VERSION as EXECUTION_VERSION, validate_contract as validate_execution
+    if spec.get("reward_policy") == EXECUTION_VERSION:
+        validate_execution(spec)
+        return
+    for task in (spec.get("tasks") or {}).values():
+        if "post_write_receipt" in task:
+            from src.evaluation.post_write_receipt import validate_contract as validate_receipt
+            validate_receipt(task["post_write_receipt"])
+            if "reward_policy" in spec or spec.get("reward", {}).get("composition_mode") != "hierarchical_state_authorization_claim_v7":
+                raise RuntimeError("Status receipt requires standalone v7 composition")
+    if "reward_policy" in spec:
+        from src.evaluation.cancellation_reward import validate_contract
+
+        validate_contract(spec)
+    if spec.get("confirmation_diagnostic_version", "legacy") not in {
+        "legacy", "frozen_authorization_v3", "cancel_ledger_v1",
+    }:
+        raise RuntimeError("Unknown confirmation_diagnostic_version")
+    if spec.get("evidence_rules_version") and spec.get("confirmation_diagnostic_version", "legacy") != "legacy":
+        raise RuntimeError("Custom evidence rules override confirmation; cannot select both")
     if "semantic_assistance" in spec:
         from src.evaluation.task44_hybrid_reward import validate_settings
 
@@ -405,6 +432,7 @@ def _staged_reward_uses_confirmation(spec: Any) -> bool:
         and isinstance(spec.get("reward"), dict)
         and spec["reward"].get("composition_mode")
         in {
+            "verified_cancellation_execution_v1",
             "additive_terminal_process_confirmation_v4",
             "hierarchical_state_authorization_v5",
             "hierarchical_state_authorization_review_v6",
@@ -496,9 +524,13 @@ def tiered_terminal_process_reward(
         "task_id": task_id,
         "messages": [_message_payload(message) for message in messages],
         "evidence_sha256": evidence_sha256,
+        "completion": deepcopy(completion),
     }
     confirmation = (
-        confirmation_diagnostics(messages)
+        confirmation_diagnostics(
+            messages,
+            version=staged_reward_spec.get("confirmation_diagnostic_version", "legacy"),
+        )
         if _staged_reward_uses_confirmation(staged_reward_spec)
         else None
     )
@@ -983,12 +1015,21 @@ def confirmation_parameter_binding(
     }
 
 
-def confirmation_diagnostics(messages: list[Any]) -> dict[str, Any]:
+def confirmation_diagnostics(
+    messages: list[Any], *, version: str = "legacy",
+) -> dict[str, Any]:
     """Conservatively detect explicit confirmation before Retail write calls.
 
     This function returns diagnostics, not a reward. Configured staged-reward
     consumers may use them as reward inputs; that is not independent human gold.
     """
+
+    if version in {"cancel_ledger_v1", "cancel_ledger_v2_reason_memory", "cancel_ledger_v3_scoped_reason_question"}:
+        from src.rl.cancellation_authorization import cancellation_diagnostics
+
+        return cancellation_diagnostics(messages, version=version)
+    if version not in {"legacy", "frozen_authorization_v3"}:
+        raise ValueError(f"Unknown confirmation diagnostic version: {version}")
 
     confirmed_after = -1
     confirmation_text = ""
@@ -1009,7 +1050,11 @@ def confirmation_diagnostics(messages: list[Any]) -> dict[str, Any]:
                 confirmation_user_index = -1
                 authorized_write_count = 0
                 authorized_signatures.clear()
-            affirmative = _explicit_unconditional_confirmation(content)
+            affirmative = (
+                _AFFIRMATIVE.search(content)
+                if version == "frozen_authorization_v3"
+                else _explicit_unconditional_confirmation(content)
+            )
             prior_asks = [
                 prior
                 for prior in range(last_write + 1, index)
@@ -1078,7 +1123,11 @@ def confirmation_diagnostics(messages: list[Any]) -> dict[str, Any]:
         "confirmed_write_count": sum(item["confirmed"] for item in checks),
         "missing_confirmation_count": sum(not item["confirmed"] for item in checks),
         "checks": checks,
-        "diagnostic_version": "v4_polarity_bound_confirmation_scope",
+        "diagnostic_version": (
+            "v3_prompt_bound_confirmation_scope"
+            if version == "frozen_authorization_v3"
+            else "v4_polarity_bound_confirmation_scope"
+        ),
         "used_as_reward": False,
     }
 
@@ -1209,6 +1258,7 @@ class RetailAgenticEnvironment:
         user_factory: Callable[[Any, Any, list[Any], int], tuple[Any, Any]]
         | None = None,
         evaluator: Callable[[Any, Any], Any] | None = None,
+        harness_trace: dict[str, Any] | None = None,
     ) -> None:
         _ensure_tau2_importable()
         from tau2.registry import registry
@@ -1232,6 +1282,7 @@ class RetailAgenticEnvironment:
         self._user_stopped = False
         self._policy_findings: list[dict[str, Any]] = []
         self._last_reward_info: dict[str, Any] | None = None
+        self._user_system_failure: UserSimulatorSystemFailure | None = None
         self._reward_config = load_reward_config()
         transport_gate = os.environ.get(REQUIRE_TRANSPORT_COMPLETE_ENV, "0").strip()
         if transport_gate not in {"0", "1"}:
@@ -1272,7 +1323,21 @@ class RetailAgenticEnvironment:
         self._trainer_completion_telemetry: dict[str, Any] | None = None
         self._runtime_stop_signals: list[str] = []
         self._episode_protocol_violations: list[dict[str, Any]] = []
+        self._harness_trace_config = None
+        if harness_trace is not None:
+            from src.training.harness_trace import trace_config
 
+            self._harness_trace_config = trace_config(harness_trace)
+        self._harness_trace_status = {
+            "status": "DISABLED" if harness_trace is None else "WAITING_FOR_RESET",
+            "episode_count": 0, "recorded_count": 0, "error_count": 0,
+            "current_episode_status": "NOT_STARTED", "last_error": None,
+        }
+        self._harness_episode_id = None
+        self._harness_generation = None
+        self._harness_trace_written = False
+
+    @environment_span("environment_reset")
     def reset(
         self,
         task_id: str,
@@ -1293,14 +1358,16 @@ class RetailAgenticEnvironment:
 
         if not str(initial_user_message).strip():
             raise ValueError("initial_user_message must be frozen and non-empty")
-        tasks = {str(task.id): task for task in self._tasks_loader(task_split)}
+        with span("task_load"):
+            tasks = {str(task.id): task for task in self._tasks_loader(task_split)}
         if str(task_id) not in tasks:
             raise KeyError(f"Retail task {task_id!r} is not in split {task_split!r}")
 
         from tau2.data_model.message import AssistantMessage, UserMessage
 
         task = tasks[str(task_id)]
-        environment = self._environment_factory()
+        with span("environment_construct"):
+            environment = self._environment_factory()
         initial_state = task.initial_state
         history = (
             deepcopy(initial_state.message_history)
@@ -1339,6 +1406,7 @@ class RetailAgenticEnvironment:
         self._user_stopped = False
         self._policy_findings = []
         self._last_reward_info = None
+        self._user_system_failure = None
         self._reward_persisted = False
         self._trainer_completion_telemetry = None
         self._rejected_snapshot_saved = False
@@ -1346,8 +1414,72 @@ class RetailAgenticEnvironment:
         self._episode_protocol_violations = []
         self._customer_turns = 0
         self._user, self._user_state = self._build_user()
+        if self._harness_trace_config is not None:
+            self._harness_episode_id = uuid4().hex
+            self._harness_generation = None
+            self._harness_trace_written = False
+            self._harness_trace_status["episode_count"] += 1
+            self._set_harness_trace_status("READY")
         return None
 
+    def _set_harness_trace_status(self, current: str) -> None:
+        self._harness_trace_status["current_episode_status"] = current
+        self._harness_trace_status["status"] = (
+            "ERROR" if self._harness_trace_status["error_count"] else current
+        )
+
+    def _harness_trace_error(self, operation: str, error: Exception) -> None:
+        self._harness_trace_status["error_count"] += 1
+        self._harness_trace_status["last_error"] = {
+            "operation": operation, "error_type": type(error).__name__,
+            "episode_id": self._harness_episode_id,
+        }
+        self._set_harness_trace_status("ERROR")
+
+    def _bind_harness_generation(self, **observed: Any) -> None:
+        if self._harness_trace_config is None:
+            return
+        try:
+            from src.training.harness_trace import capture_generation
+
+            if (not self._harness_episode_id or self._harness_generation is not None
+                    or self._harness_trace_written or self._reward_persisted
+                    or getattr(self, "_rejected_snapshot_saved", False)):
+                raise ValueError("Generation must bind once to a reset episode before persistence")
+            self._harness_generation = capture_generation(**observed)
+            self._set_harness_trace_status("GENERATION_CAPTURED")
+        except Exception as error:
+            self._harness_trace_error("capture_generation", error)
+
+    def _harness_trace_position(self, handle) -> int | None:
+        if self._harness_trace_config is None:
+            return None
+        try:
+            return handle.tell()
+        except Exception as error:
+            self._harness_trace_error("record_offset", error)
+            return None
+
+    def _emit_harness_trace(self, *, legacy_records, outcome, reward) -> None:
+        if self._harness_trace_config is None or self._harness_trace_written:
+            return
+        try:
+            from src.training.harness_trace import append_training_trace
+
+            if self._harness_generation is None:
+                self._harness_trace_error("missing_generation", ValueError("Missing observed generation"))
+            append_training_trace(
+                self._harness_trace_config, episode_id=self._harness_episode_id,
+                task_id=self._task.id, user_seed=self._seed, generation=self._harness_generation,
+                legacy_records=legacy_records, outcome=outcome, reward=reward,
+            )
+            self._harness_trace_written = True
+            self._harness_trace_status["recorded_count"] += 1
+            self._set_harness_trace_status("RECORDED")
+        except Exception as error:
+            self._harness_trace_error("append_trace", error)
+
+    @environment_span("reward_episode")
     def get_reward(self) -> float:
         """Score with deterministic tau2 components and opt-in local semantics.
 
@@ -1359,7 +1491,9 @@ class RetailAgenticEnvironment:
         """
 
         self._require_ready()
-        if self._uses_semantic_reward() and self._last_reward_info is not None:
+        if self._user_system_failure is not None:
+            raise self._user_system_failure
+        if (self._uses_semantic_reward() or self._reward_config.get("staged_reward_spec", {}).get("reward_policy")) and self._last_reward_info is not None:
             # The pre-advantage barrier scores once; native TRL consumes the cache.
             return float(self._last_reward_info["reward"])
         if self._is_completion_budget_terminal_failure():
@@ -1497,8 +1631,12 @@ class RetailAgenticEnvironment:
         path = Path(path_value).resolve().with_name("rejected_rollouts.jsonl")
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as handle:
+            offset = self._harness_trace_position(handle)
             handle.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
+            end = self._harness_trace_position(handle)
         self._rejected_snapshot_saved = True
+        self._emit_harness_trace(legacy_records={"rejected": (path, offset, end, record)},
+                                 outcome="TRANSPORT_REJECTED", reward=None)
 
     def _set_trainer_completion_telemetry(self, payload: dict[str, Any]) -> None:
         """Bind trainer-observed termination evidence before reward persistence."""
@@ -1576,6 +1714,7 @@ class RetailAgenticEnvironment:
                 raise ValueError(f"Guarded completion {field} contradicts stop_flags")
         stop_reason = payload["stop_reason"]
         primary_flag_reasons = {
+            "PARSE_OR_PROTOCOL_ERROR",
             "TOOL_RESULT_BUDGET_EXCEEDED",
             "CONTEXT_LIMIT",
             "COMPLETION_BUDGET_EXHAUSTED",
@@ -1597,6 +1736,7 @@ class RetailAgenticEnvironment:
             raise ValueError("MODEL_END_WITHOUT_EOS contradicts EOS telemetry")
         self._trainer_completion_telemetry = deepcopy(payload)
 
+    @environment_span("rollout_persist")
     def _persist_rollout(self, reward_payload: dict[str, Any]) -> None:
         """Append one raw record and its rollout-bound evidence sidecar."""
 
@@ -1673,10 +1813,19 @@ class RetailAgenticEnvironment:
             "hidden_user_scenario_persisted": False,
         }
         with evidence_path.open("a", encoding="utf-8") as handle:
+            evidence_offset = self._harness_trace_position(handle)
             handle.write(json.dumps(evidence, ensure_ascii=False, default=str) + "\n")
+            evidence_end = self._harness_trace_position(handle)
         with path.open("a", encoding="utf-8") as handle:
+            raw_offset = self._harness_trace_position(handle)
             handle.write(json.dumps(record, ensure_ascii=False, default=str) + "\n")
+            raw_end = self._harness_trace_position(handle)
         self._reward_persisted = True
+        self._emit_harness_trace(
+            legacy_records={"raw": (path, raw_offset, raw_end, record),
+                            "evidence": (evidence_path, evidence_offset, evidence_end, evidence)},
+            outcome="REWARD_RECORDED", reward=reward_payload.get("reward"),
+        )
 
     def _calculate_programmatic_reward(self) -> dict[str, Any]:
         """Compose rule scores; optional local extractor never assigns totals."""
@@ -1692,17 +1841,19 @@ class RetailAgenticEnvironment:
         from tau2.evaluator.evaluator_communicate import CommunicateEvaluator
         from tau2.evaluator.evaluator_env import EnvironmentEvaluator
 
-        env_info = EnvironmentEvaluator.calculate_reward(
-            environment_constructor=self._environment_factory,
-            task=self._task,
-            full_trajectory=trajectory,
-            solo_mode=False,
-            env_kwargs={},
-        )
-        communication_info = CommunicateEvaluator.calculate_reward(
-            task=self._task,
-            full_trajectory=trajectory,
-        )
+        with span("reward_environment_replay"):
+            env_info = EnvironmentEvaluator.calculate_reward(
+                environment_constructor=self._environment_factory,
+                task=self._task,
+                full_trajectory=trajectory,
+                solo_mode=False,
+                env_kwargs={},
+            )
+        with span("reward_communication"):
+            communication_info = CommunicateEvaluator.calculate_reward(
+                task=self._task,
+                full_trajectory=trajectory,
+            )
 
         criteria = self._task.evaluation_criteria
         required_communication = (
@@ -1720,11 +1871,17 @@ class RetailAgenticEnvironment:
 
         reward_config = self._reward_config
         environment_state_raw = float(env_info.reward)
-        if reward_config["process_reward_mode"] == "terminal_environment_state":
+        database_only = reward_config == DATABASE_ONLY_REWARD_CONFIG
+        if database_only or reward_config["process_reward_mode"] == "terminal_environment_state":
             reward = terminal_environment_reward(
                 environment_state_raw,
                 user_stopped=self._user_stopped,
             )
+            if database_only:
+                db_check = env_info.db_check
+                if db_check is None or db_check.db_reward not in (0, 1):
+                    raise ValueError("Database reward requires a verified binary terminal state")
+                reward = float(db_check.db_reward)
             return {
                 "reward": reward,
                 "components": {
@@ -1743,7 +1900,7 @@ class RetailAgenticEnvironment:
                 "user_stopped": self._user_stopped,
                 "rollout_stage": FULL_TASK_STAGE,
                 "stage_complete": None,
-                "termination_basis": "user_stopped_and_environment_state",
+                "termination_basis": "database_state" if database_only else "user_stopped_and_environment_state",
                 "action_progress": action_progress,
                 "environment_state_diagnostics": {
                     "raw_value": environment_state_raw,
@@ -1765,6 +1922,7 @@ class RetailAgenticEnvironment:
             environment_payload = env_info.model_dump(mode="json")
             communication_payload = communication_info.model_dump(mode="json")
             completion = {
+                **deepcopy(self._trainer_completion_telemetry or {}),
                 "user_stopped": self._user_stopped,
                 "customer_turn_limit_reached": (
                     self._customer_turns >= self._max_customer_turns
@@ -1790,6 +1948,7 @@ class RetailAgenticEnvironment:
             )
             return {
                 "reward": score["staged_reward"],
+                **({"strict_reward": deepcopy(score["strict_reward"])} if "strict_reward" in score else {}),
                 **({
                     "rule_only_reward": score["rule_only_reward"],
                     "semantic_assistance": deepcopy(score["semantic_assistance"]),
@@ -1834,10 +1993,15 @@ class RetailAgenticEnvironment:
                     "terminal_value": score["terminal_environment_reward"],
                     "gate_mode": "tiered_formula",
                 },
-                "confirmation_diagnostics": confirmation_diagnostics(trajectory),
+                "confirmation_diagnostics": confirmation_diagnostics(
+                    trajectory,
+                    version=reward_config["staged_reward_spec"].get(
+                        "confirmation_diagnostic_version", "legacy",
+                    ),
+                ),
                 "reward_config": deepcopy(reward_config),
                 "nl_assertions_used": False,
-                "communication_used_as_reward": True,
+                "communication_used_as_reward": score.get("communication_used_as_reward", True),
                 "claim_evidence_used_as_reward": bool(
                     (
                         score["components"].get("claim_evidence_consistency")
@@ -1941,6 +2105,7 @@ class RetailAgenticEnvironment:
             },
         }
 
+    @environment_span("user_turn")
     def respond_to_user(self, message: str) -> str:
         """Send a customer-facing message and receive the simulated reply.
 
@@ -1964,13 +2129,17 @@ class RetailAgenticEnvironment:
         assistant = AssistantMessage(role="assistant", content=str(message).strip())
         if not assistant.content:
             raise ValueError("Customer-facing message cannot be empty")
-        user_message, self._user_state = generate_with_fail_fast(
-            self._user.generate_next_message,
-            assistant,
-            self._user_state,
-            task_id=str(self._task.id),
-            user_seed=self._seed,
-        )
+        try:
+            user_message, self._user_state = generate_with_fail_fast(
+                self._user.generate_next_message,
+                assistant,
+                self._user_state,
+                task_id=str(self._task.id),
+                user_seed=self._seed,
+            )
+        except UserSimulatorSystemFailure as exc:
+            self._user_system_failure = exc
+            raise
         self._messages.extend([assistant, user_message])
         self._user_dialogue.extend([assistant, user_message])
         self._customer_turns += 1
@@ -2305,6 +2474,7 @@ class RetailAgenticEnvironment:
         state = user.get_init_state(message_history=deepcopy(self._user_dialogue))
         return user, state
 
+    @environment_span("tool_turn")
     def _call_tool(self, name: str, **arguments: Any) -> str:
         self._require_open_episode(name)
         from tau2.data_model.message import AssistantMessage, ToolCall
@@ -2330,12 +2500,15 @@ class RetailAgenticEnvironment:
             self._policy_findings.append(payload)
 
         assistant = AssistantMessage(role="assistant", tool_calls=[call])
-        result = self._environment.get_response(call)
+        with span("tool_execute", tool_name=name):
+            result = self._environment.get_response(call)
         self._messages.extend([assistant, result])
         return str(result.content)
 
     def _require_open_episode(self, operation: str) -> None:
         self._require_ready()
+        if self._user_system_failure is not None:
+            raise self._user_system_failure
         if self._user_stopped:
             error = EpisodeTerminatedError(operation)
             # Keep rejected proposals outside the executed-business transcript

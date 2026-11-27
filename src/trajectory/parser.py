@@ -1,7 +1,6 @@
 import re
 import json
 import chardet
-import ast
 
 from pathlib import Path
 

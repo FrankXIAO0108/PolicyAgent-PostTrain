@@ -1,0 +1,17 @@
+{
+  "model": "deepseek-v4-pro",
+  "api_base": "https://api.deepseek.com",
+  "credential_env": "DEEPSEEK_API_KEY",
+  "thinking": "disabled",
+  "temperature": 0,
+  "max_tokens": 512,
+  "timeout": 45,
+  "max_calls": 22,
+  "max_request_bytes": 40000,
+  "budget_usd": 0.10,
+  "conservative_input_usd_per_million": 1.32,
+  "conservative_output_usd_per_million": 3.96,
+  "provider_revision": null,
+  "seed_sent": false,
+  "scope": "This invocation only; no automatic budget increase or request retry"
+}

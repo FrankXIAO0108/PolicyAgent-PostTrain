@@ -45,7 +45,8 @@ def run(config_path, output):
             with LocalCheckpointProposer(python=config["inference_python"], checkpoint=checkpoint,
                     output_dir=output / ("worker-" + variant), timeout=config["request_timeout"],
                     load_timeout=min(180, budget), max_tokens=config["max_tokens"],
-                    context_limit=config["context_limit"], threads=config["threads"]) as backend:
+                    context_limit=config["context_limit"], threads=config["threads"],
+                    output_format=config.get("output_format", "unconstrained")) as backend:
                 save(output / (variant + "_worker_metadata.json"), backend.metadata)
                 proposer = adapt_checkpoint_backend(backend, config)
                 def bounded(**kwargs):

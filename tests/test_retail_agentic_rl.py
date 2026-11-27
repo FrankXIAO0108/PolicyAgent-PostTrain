@@ -315,6 +315,16 @@ class RetailAgenticEnvironmentTests(unittest.TestCase):
             env._set_trainer_completion_telemetry(telemetry)
             self.assertEqual(env.get_reward(), 0.0)
 
+    def test_format_diagnostic_changes_label_but_not_reward_or_transport_policy(self) -> None:
+        telemetry = _completion_telemetry(
+            stop_reason="PARSE_OR_PROTOCOL_ERROR", stop_flags=["PARSE_OR_PROTOCOL_ERROR"])
+        self.assertEqual(transport_invalid_reasons(telemetry), [])
+        with patch.dict(os.environ, {REQUIRE_TRANSPORT_COMPLETE_ENV: "1"}):
+            env = self.make_env(reward=0.0)
+            env.reset(task_id="1", initial_user_message="Need help")
+            env._set_trainer_completion_telemetry(telemetry)
+            self.assertEqual(env.get_reward(), 0.0)
+
     def test_transport_rejection_is_quarantined_without_reward_or_duplicate(self):
         with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {
             REQUIRE_TRANSPORT_COMPLETE_ENV: "1",

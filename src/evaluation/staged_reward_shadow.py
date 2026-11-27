@@ -216,6 +216,11 @@ def _claim_evidence_diagnostic(
         # Exclude only explicitly specified local spans, not the entire message:
         # a valid gift-card conditional must not hide a separate false promise.
         trigger_text = assistant_text
+        normalization = rule.get("text_normalization")
+        if normalization is not None:
+            if normalization != "markdown_emphasis_v1":
+                raise ValueError("Unknown explicit claim-text normalization")
+            trigger_text = trigger_text.replace("**", "").replace("__", "")
         exclusion_patterns = list(rule.get("trigger_exclusion_patterns") or [])
         excluded_triggers = _pattern_matches(trigger_text, exclusion_patterns)
         for pattern in exclusion_patterns:
@@ -233,6 +238,7 @@ def _claim_evidence_diagnostic(
             "configured_verdict": verdict,
             "trigger_matches": triggers,
             "excluded_trigger_spans": excluded_triggers,
+            **({"text_normalization": normalization} if normalization else {}),
         }
         if rule_type == "denial_conflicts_with_nonempty_path":
             payload, error = _successful_json_payload(
@@ -682,13 +688,25 @@ def score_rollout(
     if expected_evidence_sha != actual_evidence_sha:
         raise ValueError("Raw rollout and evidence SHA binding differs")
 
+    from src.evaluation.execution_reward import VERSION as EXECUTION_VERSION, score_execution
+    if spec.get("reward_policy") == EXECUTION_VERSION:
+        return score_execution(raw, evidence, spec)
+
     task_id = str(raw["task_id"])
     task_spec = dict(spec["tasks"][task_id])
     reward_spec = dict(spec["reward"])
+    strict_receipt = None
+    if "reward_policy" in spec:
+        from src.evaluation.cancellation_reward import receipt_diagnostic, validate_contract
+
+        validate_contract(spec)
+        strict_receipt = receipt_diagnostic(raw["messages"], task_spec["receipt_contract"])
     trace = list(evidence.get("tool_trace") or [])
     terminal = dict(evidence.get("terminal_evaluator") or {})
 
     evidence_version = spec.get("evidence_rules_version")
+    if evidence_version and spec.get("confirmation_diagnostic_version", "legacy") != "legacy":
+        raise ValueError("Custom evidence rules override confirmation; cannot select both")
     if evidence_version not in {None, "task44_evidence_v2"}:
         raise ValueError("Unsupported reward evidence rules version")
     if evidence_version == "task44_evidence_v2":
@@ -707,6 +725,12 @@ def score_rollout(
     communication = _grounded_communication(
         messages, terminal
     )
+    status_receipt = None
+    if task_spec.get("post_write_receipt") is not None:
+        if "reward_policy" in spec:
+            raise ValueError("Do not combine two receipt reward policies")
+        from src.evaluation.post_write_receipt import receipt_diagnostic
+        status_receipt = receipt_diagnostic(messages, task_spec["post_write_receipt"])
     claim_evidence = _claim_evidence_diagnostic(messages, trace, task_spec)
     terminal_success = bool(terminal.get("user_stopped")) and math.isclose(
         float(terminal.get("reward") or 0.0), 1.0, abs_tol=1e-12
@@ -775,6 +799,8 @@ def score_rollout(
     communication_complete = communication is None or math.isclose(
         float(communication["value"]), 1.0, abs_tol=1e-12
     )
+    if status_receipt is not None:
+        communication_complete = communication_complete and status_receipt["verdict"] == "PASS"
     write_complete = math.isclose(float(write["value"]), 1.0, abs_tol=1e-12)
     complete_success = (
         terminal_success
@@ -984,6 +1010,10 @@ def score_rollout(
                     "write_authorization": write_authorization,
                     "post_write_communication": post_write_communication,
                 }
+        if strict_receipt is not None:
+            additive_components["post_write_communication"] = (
+                float(strict_receipt["value"]) if write_complete else 0.0
+            )
         unpenalized = sum(
             additive_weights[name] * value
             for name, value in additive_components.items()
@@ -1093,7 +1123,7 @@ def score_rollout(
         float(reward_spec["maximum"]),
         max(float(reward_spec["minimum"]), reward),
     )
-    return {
+    result = {
         "task_id": task_id,
         "terminal_reward": float(terminal.get("reward") or 0.0),
         "staged_reward": round(reward, 12),
@@ -1164,10 +1194,26 @@ def score_rollout(
         "claim_evidence_cap_applied": claim_evidence_cap_applied,
         "no_verified_write_cap_applied": float(write["value"]) == 0.0,
     }
+    if status_receipt is not None:
+        result["components"]["post_write_receipt"] = status_receipt
+        result["strict_reward"] = {
+            "version": status_receipt["version"],
+            "optimization_eligible": status_receipt["optimization_eligible"],
+            "review_reasons": [] if status_receipt["optimization_eligible"] else ["post_write_receipt"],
+            "hard_failures": [], "candidate_score_only_until_group_gate": True,
+        }
+    if strict_receipt is not None:
+        from src.evaluation.cancellation_reward import apply_policy
+
+        result["components"]["receipt_grounding"] = strict_receipt
+        result["strict_authorization_evidence"] = confirmation_diagnostic
+        return apply_policy(result, raw, spec)
+    return result
 
 
 def _confirmation_diagnostic_from_serialized_messages(
     messages: list[dict[str, Any]],
+    *, version: str = "legacy",
 ) -> dict[str, Any]:
     from src.rl.retail_agentic_env import confirmation_diagnostics
 
@@ -1186,39 +1232,7 @@ def _confirmation_diagnostic_from_serialized_messages(
                 }
             )
         )
-    return confirmation_diagnostics(converted)
-
-
-def _group_statistics(scores: list[float], num_generations: int) -> dict[str, Any]:
-    if len(scores) % num_generations:
-        raise ValueError("Score count is not divisible by num_generations")
-    groups = [
-        scores[start : start + num_generations]
-        for start in range(0, len(scores), num_generations)
-    ]
-    kinds: Counter[str] = Counter()
-    stds = []
-    for group in groups:
-        std = statistics.pstdev(group)
-        stds.append(std)
-        if std > 1e-12:
-            kinds["mixed"] += 1
-        elif all(math.isclose(value, 0.0, abs_tol=1e-12) for value in group):
-            kinds["all_zero"] += 1
-        else:
-            kinds["uniform_nonzero"] += 1
-    return {
-        "groups": len(groups),
-        "group_counts": {
-            "mixed": kinds["mixed"],
-            "all_zero": kinds["all_zero"],
-            "uniform_nonzero": kinds["uniform_nonzero"],
-        },
-        "zero_reward_std_fraction": sum(std <= 1e-12 for std in stds) / len(stds),
-        "unique_reward_values": len({round(value, 12) for value in scores}),
-        "reward_mean": statistics.mean(scores),
-        "reward_std": statistics.pstdev(scores),
-    }
+    return confirmation_diagnostics(converted, version=version)
 
 
 def _sampling_group_bindings(
@@ -1471,7 +1485,8 @@ def build_report(run_dir: Path, spec_path: Path) -> dict[str, Any]:
     for raw, evidence in zip(raw_rows, evidence_rows, strict=True):
         confirmation = (
             _confirmation_diagnostic_from_serialized_messages(
-                list(raw.get("messages") or [])
+                list(raw.get("messages") or []),
+                version=spec.get("confirmation_diagnostic_version", "legacy"),
             )
             if confirmation_mode
             else None

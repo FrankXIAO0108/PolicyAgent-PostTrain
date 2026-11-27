@@ -25,6 +25,24 @@ import json
 from pathlib import Path
 from typing import Any
 
+# Support both python -m src.<script> and python src/<script>.
+if __package__:
+    from ._baseline_review import (
+        load_json,
+        get_first_simulation,
+        extract_primary_content,
+        extract_tool_calls,
+        extract_tool_result,
+    )
+else:
+    from _baseline_review import (
+        load_json,
+        get_first_simulation,
+        extract_primary_content,
+        extract_tool_calls,
+        extract_tool_result,
+    )
+
 
 # =============================================================================
 # Paths
@@ -67,17 +85,6 @@ AUDIT_TASK_IDS = [
 # Helpers
 # =============================================================================
 
-def load_json(
-    path: Path,
-) -> Any:
-
-    return json.loads(
-        path.read_text(
-            encoding="utf-8"
-        )
-    )
-
-
 def shorten(
     value: Any,
     limit: int = 8000,
@@ -112,39 +119,6 @@ def shorten(
         )
 
     return text
-
-
-def get_first_simulation(
-    result: dict[str, Any],
-) -> dict[str, Any]:
-
-    simulations = (
-        result.get(
-            "simulations"
-        )
-        or []
-    )
-
-    if not simulations:
-
-        raise ValueError(
-            "No simulations found."
-        )
-
-    simulation = (
-        simulations[0]
-    )
-
-    if not isinstance(
-        simulation,
-        dict,
-    ):
-
-        raise TypeError(
-            "Simulation is not a dict."
-        )
-
-    return simulation
 
 
 def find_task_summary(
@@ -212,95 +186,6 @@ def detect_message_type(
         return "TOOL"
 
     return "MESSAGE"
-
-
-def extract_primary_content(
-    raw: dict[str, Any],
-) -> Any:
-
-    for key in (
-        "content",
-        "text",
-        "message",
-    ):
-
-        value = raw.get(
-            key
-        )
-
-        if value not in (
-            None,
-            "",
-            [],
-            {},
-        ):
-
-            return value
-
-    return None
-
-
-def extract_tool_calls(
-    raw: dict[str, Any],
-) -> list[Any]:
-
-    calls: list[Any] = []
-
-    for key in (
-        "tool_calls",
-        "tool_call",
-        "function_call",
-    ):
-
-        value = raw.get(
-            key
-        )
-
-        if not value:
-            continue
-
-        if isinstance(
-            value,
-            list,
-        ):
-
-            calls.extend(
-                value
-            )
-
-        else:
-
-            calls.append(
-                value
-            )
-
-    return calls
-
-
-def extract_tool_result(
-    raw: dict[str, Any],
-) -> Any:
-
-    for key in (
-        "tool_result",
-        "result",
-        "observation",
-    ):
-
-        value = raw.get(
-            key
-        )
-
-        if value not in (
-            None,
-            "",
-            [],
-            {},
-        ):
-
-            return value
-
-    return None
 
 
 def extract_action_checks(

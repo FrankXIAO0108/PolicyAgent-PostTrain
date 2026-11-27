@@ -8,11 +8,12 @@ from copy import deepcopy
 from typing import Any, Literal
 from uuid import uuid4
 
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field
 from tau2.agent.llm_agent import LLMAgent, LLMAgentState
 from tau2.data_model.message import AssistantMessage, MultiToolMessage, ToolCall, UserMessage
 from tau2.utils.llm_utils import generate
 from contracts.consent import is_exact_confirmation
+from agent.execution_checks import before_tool_call
 
 from agent.write_contract import (
     READ_TOOLS, SUPPORTED_WRITES, WriteRejected, canonical, order_matches, preview_write,
@@ -55,6 +56,7 @@ class StatefulRetailAgent(LLMAgent[StatefulRetailState]):
     """Single-session, single-thread controller; user confirmation is deliberately strict."""
 
     supported_writes = SUPPORTED_WRITES
+    read_tools = READ_TOOLS
 
     def propose(self, **kwargs):
         return generate(**kwargs)
@@ -259,17 +261,12 @@ class StatefulRetailAgent(LLMAgent[StatefulRetailState]):
         if len(calls) != 1 or (proposal.content or "").strip():
             return self._blocked(state, "Use exactly one tool and no accompanying text", proposal)
         call = calls[0]
-        available = {tool.name: tool for tool in self.tools}
-        if call.name not in available or call.name not in READ_TOOLS | self.supported_writes | {"transfer_to_human_agents"}:
-            return self._blocked(state, "Tool is not supported by this variant", proposal)
-        tool = available[call.name]
-        try:
-            if set(call.arguments) - set(tool.params.model_fields):
-                raise WriteRejected("Unexpected tool parameter")
-            tool.params.model_validate(call.arguments, strict=True)
-            canonical(call.arguments)
-        except (ValidationError, WriteRejected, TypeError, ValueError) as exc:
-            return self._blocked(state, f"Invalid tool parameters ({type(exc).__name__})", proposal)
+        proposal_check = before_tool_call(
+            call, tools=self.tools,
+            allowed_names=self.read_tools | self.supported_writes | {"transfer_to_human_agents"},
+        )
+        if not proposal_check.passed:
+            return self._blocked(state, proposal_check.reason, proposal)
         identity_fields = {
             "find_user_id_by_email": ("email",),
             "find_user_id_by_name_zip": ("first_name", "last_name", "zip"),

@@ -36,6 +36,35 @@ def test_text_and_closed_reasoning():
     assert message.content == "Please provide an order."
 
 
+def test_parser_keeps_literal_tags_inside_tool_message():
+    text = 'Literal </tool_call> and <think>private?</think>; status "processed".'
+    call = {"name": "respond_to_user", "arguments": {"message": text}}
+    parsed = parse_completion(response('<tool_call>' + json.dumps(call) + '</tool_call>'))
+    assert parsed.tool_calls[0].arguments["message"] == text
+
+
+def test_constrained_backend_requires_worker_validation_receipt(tmp_path, monkeypatch):
+    import subprocess
+    import sys
+    from agent.local_backend import LocalCheckpointProposer
+    popen = subprocess.Popen
+    worker = '''import sys,json
+print(json.dumps({"ready":True}),flush=True)
+for line in sys.stdin:
+ request=json.loads(line)
+ assert request["output_format"]=="single_tool_json_v1"
+ print(json.dumps({"text":"<tool_call>{\\"name\\":\\"respond_to_user\\",\\"arguments\\":{\\"message\\":\\"hello\\"}}</tool_call>","finish_reason":"stop"}),flush=True)
+'''
+    monkeypatch.setattr(subprocess, "Popen", lambda command, **kwargs:
+                        popen([sys.executable, "-u", "-c", worker], **kwargs))
+    with LocalCheckpointProposer(python=sys.executable, checkpoint=tmp_path,
+                                 output_dir=tmp_path / "worker", timeout=5,
+                                 output_format="single_tool_json_v1") as backend:
+        with pytest.raises(ModelProtocolError, match="final validation"):
+            backend(messages=[UserMessage.text("hello")], tools=[])
+        assert backend.last_receipt["response"]["finish_reason"] == "stop"
+
+
 def test_model_messages_keep_tool_binding():
     call = action("get_order_details", order_id="#EXT001")
     rows = chat_messages([UserMessage.text("check"), call,

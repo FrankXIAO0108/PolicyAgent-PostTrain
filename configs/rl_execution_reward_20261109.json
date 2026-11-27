@@ -1,0 +1,16 @@
+{
+  "spec_id": "task113-execution-only-development-20261109",
+  "reward_policy": "verified_cancellation_execution_v1",
+  "reward": {"composition_mode": "verified_cancellation_execution_v1"},
+  "confirmation_diagnostic_version": "cancel_ledger_v3_scoped_reason_question",
+  "tasks": {
+    "113": {
+      "identity_link": {
+        "required_user_id": "yara_muller_8652",
+        "required_order_ids": ["#W9384736", "#W5056519", "#W5995614", "#W8277957"]
+      },
+      "required_write_action_ids": ["114_0", "114_1"],
+      "execution_contract": {"cancel_order_ids": ["#W5056519", "#W5995614"]}
+    }
+  }
+}

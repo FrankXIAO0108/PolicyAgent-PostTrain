@@ -23,6 +23,8 @@ from threading import Lock
 from typing import Any
 from weakref import WeakSet
 
+from contracts.tool_output import unparsed_tool_markup
+
 
 TRL_VERSION = "1.9.0"
 TRANSFORMERS_VERSION = "5.14.1"
@@ -233,7 +235,13 @@ def validate_sampling_request(
                 "Non-legacy pure sampling requires strict opening manifest binding"
             )
         sampling_subset = config.get("data", {}).get("train_subset")
-        if sampling_subset not in {"development_audit", "rl_train"}:
+        paired_evaluation = (
+            sampling_subset == "paired_eval_7477"
+            and set(normalized_task_ids) == {"74", "77"}
+            and config.get("claims", {}).get("parameter_update_allowed") is False
+            and config.get("claims", {}).get("official_test_reserved_for_final_evaluation") is True
+        )
+        if sampling_subset not in {"development_audit", "rl_train"} and not paired_evaluation:
             raise ValueError(
                 "Non-legacy pure sampling remains restricted to "
                 "development_audit or explicitly bound rl_train"
@@ -292,6 +300,22 @@ def validate_sampling_request(
         "top_p": 1.0,
         "top_k": 0,
     }
+    if requested.get("contract_version") == "temperature-comparison-n4-v1":
+        temperature = requested.get("temperature")
+        if type(temperature) is not float or temperature not in (0.6, 0.8, 1.0):
+            raise ValueError("Temperature comparison requires a frozen 0.6/0.8/1.0 arm")
+        expected = {**stochastic_request, "temperature": temperature,
+                    "contract_version": "temperature-comparison-n4-v1"}
+        if (requested != expected or type(requested.get('do_sample')) is not bool
+                or type(requested.get('top_p')) is not float or type(requested.get('top_k')) is not int):
+            raise ValueError("Temperature comparison must hold all other sampling settings fixed")
+        if (config["grpo"]["num_generations"] != 4 or groups != 1
+                or budget != int(config["grpo"]["max_completion_length"])
+                or config["grpo"].get("temperature") != temperature
+                or config["grpo"].get("top_p") != 1 or config["grpo"].get("top_k") != 0):
+            raise ValueError("Temperature comparison config does not match its n4 decode contract")
+        return {**expected, "actual_num_generations": 4, "trl_constructor_num_generations": 4,
+                "groups_per_task": 1, "trainer_max_steps_unused": True}
     adaptive_request = {
         **stochastic_request,
         "contract_version": "adaptive-quality-gate-v1",
@@ -608,7 +632,7 @@ class BudgetTrace:
             last = messages[-1] if messages else {}
             ended = last.get("role") == "assistant" and not last.get("tool_calls")
             # Mark suspicious markup, never attempt an alternative tool parser.
-            if ended and "<tool_call>" in str(last.get("content") or ""):
+            if ended and unparsed_tool_markup(last.get("content")):
                 self.flag(i, "PARSE_OR_PROTOCOL_ERROR")
             if last.get("tool_calls"):
                 self.flag(
@@ -824,6 +848,10 @@ class GuardedTrajectoryTrace:
             last = messages[-1] if messages else {}
             ended = last.get("role") == "assistant" and not last.get("tool_calls")
             final_eos = bool(ids) and ids[-1] == eos_id
+            # Diagnostic only: do not rewrite completions, rewards or the
+            # historical transport-eligibility policy for malformed model text.
+            if ended and unparsed_tool_markup(last.get("content")):
+                self.flag(index, "PARSE_OR_PROTOCOL_ERROR")
             if last.get("tool_calls"):
                 self.flag(
                     index,
@@ -838,6 +866,7 @@ class GuardedTrajectoryTrace:
                 "TOOL_ITERATION_LIMIT",
                 "UNRESOLVED_TOOL_CALL",
             ]
+            priority.append("PARSE_OR_PROTOCOL_ERROR")
             reason = next((code for code in priority if code in row["flags"]), None)
             if reason is None:
                 if final_eos:
@@ -1474,12 +1503,54 @@ def _remaining_batch_generation_budget(trainer, trace, indices, prompts, emit):
         trainer.generation_kwargs = original_kwargs
 
 
+def make_system_failure_guard(base_class: type) -> type:
+    """Let fatal user errors escape TRL's ordinary tool-error conversion."""
+    from src.rl.user_simulator_fail_fast import UserSimulatorSystemFailure
+
+    class SystemFailureGuard(base_class):
+        def _tool_call_loop(self, *args, **kwargs):
+            originals = self._sync_tool_dicts
+
+            def protected(function):
+                @wraps(function)
+                def call(**arguments):
+                    try:
+                        return function(**arguments)
+                    except UserSimulatorSystemFailure as exc:
+                        raise _FatalToolError(exc) from None
+                return call
+
+            class ProtectedTools(dict):
+                def __init__(self, mapping):
+                    self.original = mapping
+                    super().__init__({
+                        name: protected(function) if name == "respond_to_user" else function
+                        for name, function in mapping.items()
+                    })
+
+                def __contains__(self, name):
+                    # Preserve the outer guard's tool_called membership hook.
+                    return name in self.original
+
+            self._sync_tool_dicts = [ProtectedTools(mapping) for mapping in originals]
+            try:
+                return super()._tool_call_loop(*args, **kwargs)
+            except _FatalToolError as failure:
+                # Back outside the native catch-and-convert loop: keep the
+                # public exception type for the runner's SYSTEM failure record.
+                raise failure.cause from None
+            finally:
+                self._sync_tool_dicts = originals
+
+    return SystemFailureGuard
+
+
 def make_guarded_grpo_trainer(base_class: type, emit, *, bf16_generation=False) -> type:
     """Keep native training/KL intact and protect only generation forwards."""
     if type(bf16_generation) is not bool:
         raise ValueError("bf16_generation must be an explicit bool")
 
-    class GuardedGRPOTrainer(base_class):
+    class GuardedGRPOTrainer(make_system_failure_guard(base_class)):
         def _generate(self, prompts):
             if getattr(self, "_policyagent_stop_trace", None) is not None:
                 raise RuntimeError("Nested guarded trajectory generation is forbidden")
@@ -1520,6 +1591,20 @@ def make_guarded_grpo_trainer(base_class: type, emit, *, bf16_generation=False) 
                         {key: value for key, value in row.items() if key != "row"}
                     )
                     record({"event": "rollout_stop", **row})
+                    if getattr(environment, "_harness_trace_config", None) is not None:
+                        try:
+                            index = row["row"]
+                            environment._bind_harness_generation(
+                                generation_batch_index=group_index, batch_row_index=index,
+                                observed_optimizer_step=getattr(getattr(self, "state", None), "global_step", None),
+                                prompt_token_ids=output[0][index], completion_token_ids=output[1][index],
+                                model_observation_mask=None if output[2] is None else output[2][index],
+                                trainer_messages=output[3][index],
+                            )
+                        except Exception as trace_error:
+                            # Additional diagnostics cannot change the native output,
+                            # reward/transport gate, sampling, or optimizer contract.
+                            environment._harness_trace_error("trainer_capture", trace_error)
                 blocking = [
                     environment._blocking_transport_reasons()
                     if hasattr(environment, "_blocking_transport_reasons") else []
@@ -1542,8 +1627,14 @@ def make_guarded_grpo_trainer(base_class: type, emit, *, bf16_generation=False) 
                             "trainer_messages": output[3][index],
                         })
                 if not any(blocking):
+                    from src.evaluation.cancellation_reward import prepare_rule_group
                     from src.evaluation.task44_hybrid_reward import prepare_semantic_group
 
+                    prepare_rule_group(
+                        self.environments, output,
+                        optimizer_step=getattr(getattr(self, "state", None), "global_step", 0),
+                        group_index=group_index,
+                    )
                     prepare_semantic_group(
                         self.environments, output,
                         optimizer_step=getattr(getattr(self, "state", None), "global_step", 0),

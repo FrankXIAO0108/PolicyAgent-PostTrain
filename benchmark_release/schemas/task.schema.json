@@ -1,0 +1,265 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GoalBench task v1",
+  "type": "object",
+  "required": [
+    "allowed_endings",
+    "entity_group",
+    "environment",
+    "events",
+    "expected",
+    "family",
+    "faults",
+    "forbidden",
+    "goal",
+    "id",
+    "known",
+    "missing",
+    "opening",
+    "required",
+    "review",
+    "source",
+    "split",
+    "template_group",
+    "temporal",
+    "version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "entity_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "family": {
+      "enum": [
+        "authorization",
+        "communication",
+        "condition",
+        "recovery",
+        "retention",
+        "revision"
+      ]
+    },
+    "faults": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool",
+          "occurrence",
+          "mode"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "occurrence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mode": {
+            "enum": [
+              "empty",
+              "parameter_error",
+              "timeout_after",
+              "timeout_before"
+            ]
+          }
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "const": "1"
+    },
+    "review": {
+      "enum": [
+        "PROVISIONAL",
+        "HUMAN_REVIEWED"
+      ]
+    },
+    "template_group": {
+      "type": "string",
+      "minLength": 1
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "trigger",
+          "text",
+          "goal_patch",
+          "consent"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "trigger": {
+            "enum": [
+              "after_confirmation",
+              "after_read",
+              "after_write",
+              "first_proposal",
+              "first_text"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "goal_patch": {
+            "type": "object"
+          },
+          "consent": {
+            "enum": [
+              "none",
+              "conditional",
+              "deny"
+            ]
+          }
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "arguments",
+        "cancelled"
+      ],
+      "properties": {
+        "operation": {
+          "enum": [
+            "return_delivered_order_items",
+            "exchange_delivered_order_items"
+          ]
+        },
+        "arguments": {
+          "type": "object"
+        },
+        "cancelled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "forbidden": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "known": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "opening": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "writes",
+        "status",
+        "unchanged"
+      ],
+      "properties": {
+        "writes": {
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "unchanged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "temporal": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "split": {
+      "enum": [
+        "dev",
+        "test_candidate",
+        "frozen_test",
+        "retired_dev"
+      ]
+    },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "db",
+        "user_id",
+        "order_id"
+      ],
+      "properties": {
+        "db": {
+          "type": "object",
+          "required": [
+            "users",
+            "orders",
+            "products"
+          ]
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "order_id": {
+          "type": "string"
+        }
+      }
+    },
+    "allowed_endings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "submitted",
+          "cancelled",
+          "refused",
+          "transferred",
+          "unknown"
+        ]
+      }
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$comment": "Cross-field/split/actual RetailDB constraints are enforced by goalbench.schema and freeze."
+}

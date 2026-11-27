@@ -1,0 +1,32 @@
+name: unpaid-smoke
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          git clone https://github.com/sierra-research/tau2-bench.git upstream
+          git -C upstream checkout 58e5e1ace69302e6982d27014569c03e0ffccdd2
+          python -m pip install -e './upstream[dev]'
+          python -m pip install -e '.[test]'
+      - run: python -m pytest tests -q
+      - run: python -m ruff check goalbench tests tools
+      - run: python -m goalbench.cli validate
+      - run: python -m goalbench.cli freeze --ids side_question empty_read --repeats 1 --output ci-plan.json
+      - run: python -m goalbench.cli run --plan ci-plan.json --mode scripted --output ci-run
+      - run: python -m goalbench.cli verify-replay --run ci-run --output replay.json
+      - run: python -m goalbench_next.cli freeze --ids request_not_refund ws_normal ws_edit_then_publish --repeats 1 --output modular-plan.json
+      - run: python -m goalbench_next.cli run --plan modular-plan.json --output modular-run
+      - run: python -m goalbench_next.cli verify-replay --run modular-run --output modular-replay.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unpaid-evidence
+          path: |
+            ci-run
+            replay.json
+            modular-run
+            modular-replay.json

@@ -1,5 +1,10 @@
 # 评测与回归
 
+只读结构化轨迹：`python -m evaluation.trace_projection --source <原始轨迹> --output-dir <不存在的新目录>`。
+支持Session、RL sidecar、GoalBench、工单与tau2，不调用模型或改变评分；见[Harness Phase 1](../docs/03_执行防护/2026-10-07_Harness_Phase1_Trace投影.md)。
+
+政策 RAG 与 MCP 对照：`policy_benchmark` 冻结/执行 A/B/C，`policy_retrieval` 分离召回与适用性，`policy_report` 汇总证据和 FAIL/REVIEW/ERROR；命令见[政策 Agent](../agent/policy/README.md)。
+
 原始后训练轨迹现可通过`python -m evaluation.historical_diagnostics --output-dir <新目录>`离线接入，复用原工具进行动作回放和诊断，不调用模型。已处理238条历史记录，具体发现、索引和边界见[后训练原始轨迹诊断](../docs/02_评测与失败分析/2026-10-05_后训练原始轨迹诊断接入.md)。
 
 `scenarios.py` 定义扩展探针，`aftersales.py` 评测，`batch.py` 输出报告和 badcase 索引，

@@ -1,0 +1,15 @@
+{
+  "backend": "toy_scalar",
+  "learner": "torch",
+  "seed": 7,
+  "updates": 3,
+  "group_size": 4,
+  "buffer_capacity_groups": 1,
+  "max_steps": 3,
+  "max_completion_tokens": 32,
+  "learning_rate": 0.5,
+  "clip_epsilon": 0.2,
+  "beta": 0.02,
+  "initial_logit": 0.0
+}
+

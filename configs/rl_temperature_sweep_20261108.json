@@ -1,0 +1,64 @@
+{
+  "schema_version": "rl-temperature-presample-v1",
+  "base_config": "_local_private_runs/rl_restart_20261108/presample.json",
+  "output_config_dir": "_local_private_runs/rl_restart_20261108/temperature_sweep_v2",
+  "temperatures": [
+    0.6,
+    0.8,
+    1.0
+  ],
+  "paired_model_seeds": [
+    2026110801,
+    2026110802,
+    2026110803,
+    2026110804
+  ],
+  "group_size": 4,
+  "task_ids": [
+    "113"
+  ],
+  "top_p": 1.0,
+  "top_k": 0,
+  "completion_budget": 12288,
+  "format_constrained_decoding": false,
+  "parameter_updates": false,
+  "selection": {
+    "status": "PENDING",
+    "reject_if_any_infrastructure_or_transport_incomplete_group": true,
+    "review_all_candidates": true,
+    "minimum_useful_discriminative_groups_out_of_four": 2,
+    "known_quality_reward_inversions_allowed": 0,
+    "require_clean_complete_and_valid_negative": true,
+    "primary": "Highest analyst-reviewed clean complete count; report evaluator success and normal termination separately",
+    "secondary": "Useful discriminative group proportion and non-duplicate valid behavior, not raw text variety or reward variance alone",
+    "close_result": "If leading clean counts differ by <=1/16, or paired seed blocks give conflicting quality rankings, do not select from the first stage",
+    "close_result_extension": {
+      "additional_paired_seeds": [
+        2026110805,
+        2026110806
+      ],
+      "rollouts_per_temperature": 8,
+      "total": 24,
+      "launch_automatically": false
+    },
+    "confirmation": {
+      "new_seeds": [
+        2026110807,
+        2026110808
+      ],
+      "rollouts": 8,
+      "selected_temperature_only": true,
+      "launch_automatically": false
+    },
+    "tie_after_extension": "Remain unresolved unless reviewed completion quality is indistinguishable; then prefer lower temperature among safe, usefully discriminative candidates and disclose tie",
+    "no_eligible_temperature": "Stop before GRPO; audit reward or task suitability. Do not choose highest-variance temperature by default",
+    "training_temperature": null,
+    "frozen_posttraining_eval_temperature": 0.8
+  },
+  "limits": {
+    "first_stage_rollouts": 48,
+    "maximum_per_group_seconds": 1800,
+    "maximum_stage_seconds": 7200
+  },
+  "scope": "Single development-task temperature diagnostic, not proof of entropy-collapse prevention or a universal optimal temperature"
+}

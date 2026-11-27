@@ -15,12 +15,6 @@ REJECT = "REJECTED"
 SYSTEM_FAILURE = "SYSTEM_FAILURE"
 
 
-def _value(obj: Any, key: str, default: Any = None) -> Any:
-    if isinstance(obj, dict):
-        return obj.get(key, default)
-    return getattr(obj, key, default)
-
-
 def _tool_calls(messages: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [
         call

@@ -1,0 +1,19 @@
+{
+  "backend": "hf_causal_lm",
+  "model_path": "models/local-causal-lm",
+  "device": "cpu",
+  "cache_mode": "none",
+  "seed": 7,
+  "updates": 2,
+  "group_size": 4,
+  "max_steps": 3,
+  "max_new_tokens_per_turn": 128,
+  "max_completion_tokens": 512,
+  "max_context_tokens": 2048,
+  "temperature": 0.8,
+  "learning_rate": 0.00001,
+  "beta": 0.02,
+  "clip_epsilon": 0.2,
+  "max_grad_norm": 1.0,
+  "micro_batch_size": 1
+}

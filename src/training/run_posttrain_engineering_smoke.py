@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import inspect
 import json
-import os
 import platform
 import random
 import subprocess
@@ -12,7 +11,7 @@ import sys
 import time
 import traceback
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from src.training.dirhash import directory_sha256
 

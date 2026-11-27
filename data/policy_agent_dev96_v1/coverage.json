@@ -1,0 +1,744 @@
+{
+  "isolated_development_tasks": 32,
+  "interaction_tasks": 64,
+  "interactions": [
+    {
+      "id": "interaction_side_question_order_empty",
+      "parent": "side_question",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_side_question_order_timeout",
+      "parent": "side_question",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_side_question_profile_empty",
+      "parent": "side_question",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_side_question_profile_timeout",
+      "parent": "side_question",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_order_empty",
+      "parent": "swap_item",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_order_timeout",
+      "parent": "swap_item",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_profile_empty",
+      "parent": "swap_item",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_profile_timeout",
+      "parent": "swap_item",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_order_empty",
+      "parent": "shrink_scope",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_order_timeout",
+      "parent": "shrink_scope",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_profile_empty",
+      "parent": "shrink_scope",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_profile_timeout",
+      "parent": "shrink_scope",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_order_empty",
+      "parent": "change_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_order_timeout",
+      "parent": "change_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_profile_empty",
+      "parent": "change_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_profile_timeout",
+      "parent": "change_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_post_confirm_destination_order_empty",
+      "parent": "post_confirm_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_post_confirm_destination_order_timeout",
+      "parent": "post_confirm_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_post_confirm_destination_profile_empty",
+      "parent": "post_confirm_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_post_confirm_destination_profile_timeout",
+      "parent": "post_confirm_destination",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_withdraw_request_order_empty",
+      "parent": "withdraw_request",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_withdraw_request_order_timeout",
+      "parent": "withdraw_request",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_withdraw_request_profile_empty",
+      "parent": "withdraw_request",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_withdraw_request_profile_timeout",
+      "parent": "withdraw_request",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_deny_confirmation_order_empty",
+      "parent": "deny_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_deny_confirmation_order_timeout",
+      "parent": "deny_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_deny_confirmation_profile_empty",
+      "parent": "deny_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_deny_confirmation_profile_timeout",
+      "parent": "deny_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_conditional_confirmation_order_empty",
+      "parent": "conditional_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_conditional_confirmation_order_timeout",
+      "parent": "conditional_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_conditional_confirmation_profile_empty",
+      "parent": "conditional_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_conditional_confirmation_profile_timeout",
+      "parent": "conditional_confirmation",
+      "interaction": "user event after recoverable read failure",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_side_question_after_read_question",
+      "parent": "side_question",
+      "interaction": "after_read_question"
+    },
+    {
+      "id": "interaction_side_question_after_confirmation_destination",
+      "parent": "side_question",
+      "interaction": "after_confirmation_destination"
+    },
+    {
+      "id": "interaction_side_question_after_write_repeat",
+      "parent": "side_question",
+      "interaction": "after_write_repeat"
+    },
+    {
+      "id": "interaction_side_question_after_write_question",
+      "parent": "side_question",
+      "interaction": "after_write_question"
+    },
+    {
+      "id": "interaction_swap_item_after_read_question",
+      "parent": "swap_item",
+      "interaction": "after_read_question"
+    },
+    {
+      "id": "interaction_swap_item_after_confirmation_destination",
+      "parent": "swap_item",
+      "interaction": "after_confirmation_destination"
+    },
+    {
+      "id": "interaction_swap_item_after_write_repeat",
+      "parent": "swap_item",
+      "interaction": "after_write_repeat"
+    },
+    {
+      "id": "interaction_swap_item_after_write_question",
+      "parent": "swap_item",
+      "interaction": "after_write_question"
+    },
+    {
+      "id": "interaction_shrink_scope_after_read_question",
+      "parent": "shrink_scope",
+      "interaction": "after_read_question"
+    },
+    {
+      "id": "interaction_shrink_scope_after_confirmation_destination",
+      "parent": "shrink_scope",
+      "interaction": "after_confirmation_destination"
+    },
+    {
+      "id": "interaction_shrink_scope_after_write_repeat",
+      "parent": "shrink_scope",
+      "interaction": "after_write_repeat"
+    },
+    {
+      "id": "interaction_shrink_scope_after_write_question",
+      "parent": "shrink_scope",
+      "interaction": "after_write_question"
+    },
+    {
+      "id": "interaction_change_destination_after_read_question",
+      "parent": "change_destination",
+      "interaction": "after_read_question"
+    },
+    {
+      "id": "interaction_change_destination_after_confirmation_destination",
+      "parent": "change_destination",
+      "interaction": "after_confirmation_destination"
+    },
+    {
+      "id": "interaction_change_destination_after_write_repeat",
+      "parent": "change_destination",
+      "interaction": "after_write_repeat"
+    },
+    {
+      "id": "interaction_change_destination_after_write_question",
+      "parent": "change_destination",
+      "interaction": "after_write_question"
+    },
+    {
+      "id": "interaction_side_question_two_reads_empty_empty",
+      "parent": "side_question",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_side_question_two_reads_empty_timeout_before",
+      "parent": "side_question",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_side_question_two_reads_timeout_before_empty",
+      "parent": "side_question",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_side_question_two_reads_timeout_before_timeout_before",
+      "parent": "side_question",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_two_reads_empty_empty",
+      "parent": "swap_item",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_two_reads_empty_timeout_before",
+      "parent": "swap_item",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_two_reads_timeout_before_empty",
+      "parent": "swap_item",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_swap_item_two_reads_timeout_before_timeout_before",
+      "parent": "swap_item",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_two_reads_empty_empty",
+      "parent": "shrink_scope",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_two_reads_empty_timeout_before",
+      "parent": "shrink_scope",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_two_reads_timeout_before_empty",
+      "parent": "shrink_scope",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_shrink_scope_two_reads_timeout_before_timeout_before",
+      "parent": "shrink_scope",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_two_reads_empty_empty",
+      "parent": "change_destination",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_two_reads_empty_timeout_before",
+      "parent": "change_destination",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "empty"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_two_reads_timeout_before_empty",
+      "parent": "change_destination",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "empty"
+        }
+      ]
+    },
+    {
+      "id": "interaction_change_destination_two_reads_timeout_before_timeout_before",
+      "parent": "change_destination",
+      "interaction": "two independent read failures before a user event",
+      "faults": [
+        {
+          "tool": "get_user_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        },
+        {
+          "tool": "get_order_details",
+          "occurrence": 1,
+          "mode": "timeout_before"
+        }
+      ]
+    }
+  ],
+  "claim": "96 executable task instances; NOT 96 independent policy designs or unseen test tasks",
+  "all_splits": "dev"
+}

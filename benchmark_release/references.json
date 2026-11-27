@@ -1,0 +1,34 @@
+{
+  "checked_on": "2026-10-05",
+  "upstream_commit": "58e5e1ace69302e6982d27014569c03e0ffccdd2",
+  "local_reference_sha256": {
+    "LICENSE": "74741b87a33d4704c6f33e5c71742542446c984233f7a7e4905bf36f4da5a33b",
+    "docs/leaderboard-submission.md": "7a4293d4e2e4632ddf1d387e6cb54bdd301aa8a319fc363f1cdb7f71ff6fbd59",
+    "src/tau2/evaluator/evaluator.py": "71ea5577c108d0b28178eefed7e7750b69ffa1a69f0394e8e58f2277f4972f87",
+    "src/tau2/evaluator/evaluator_env.py": "123ead090b8371905335cad1d93b0c049c9a1e857536b72376d504dc7d2c853b",
+    "src/tau2/evaluator/evaluator_action.py": "bf79bf821c3cf1b67199069f35f5f1f27826cebe511da6a5876fa864e6510a4a"
+  },
+  "live_references": [
+    {
+      "url": "https://github.com/sierra-research/tau2-bench/blob/main/docs/leaderboard-submission.md",
+      "version": "live main accessed 2026-10-05; exact pinned local submission document hash above",
+      "notes": "Standard benchmark-side setup differs from this extension; custom track does not make extension results standard scores."
+    },
+    {
+      "url": "https://crfm.stanford.edu/2022/11/17/helm.html",
+      "version": "2022-11-17 methodology article; accessed 2026-10-05",
+      "notes": "Multidimensional reporting and incompleteness disclosure, not direct LLM-to-Agent score equivalence."
+    },
+    {
+      "url": "https://github.com/stanford-crfm/helm/blob/main/docs/code.md",
+      "version": "live main accessed 2026-10-05; document itself warns stale",
+      "notes": "Conceptual separation of scenarios, adaptation and metrics only; no runtime dependency."
+    },
+    {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing/",
+      "version": "accessed 2026-10-05",
+      "notes": "Peak uncached input/output USD per million: Flash 0.30/1.20; Pro 1.32/3.96. Conservative estimates use peak prices for all tokens, not actual invoice or cache discount."
+    }
+  ],
+  "asset_decision": "Original synthetic fixtures only; upstream installed separately; MIT notice retained; owner code MIT confirmation pending publication"
+}

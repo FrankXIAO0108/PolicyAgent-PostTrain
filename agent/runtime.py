@@ -13,8 +13,9 @@ from tau2.data_model.message import AssistantMessage, ToolCall, ToolMessage
 from tau2.domains.retail.environment import get_environment
 
 from agent.aftersales import AftersalesAgent
-from agent.tool_response import validate_read_response
-from agent.write_contract import READ_TOOLS, canonical, order_matches
+from agent.context import append_host_feedback, capture_native_request, context_view_evidence
+from agent.execution_checks import after_tool_call, check_current_order, check_issued_call
+from agent.write_contract import READ_TOOLS, canonical
 
 from contracts.provenance import ROOT as ROOT, PIN as PIN, git as git
 from contracts.provenance import digest, save, provenance
@@ -58,7 +59,8 @@ class ProposalBaseline(LLMAgent):
 
 class Session:
     def __init__(self, env, *, task_id, variant="controlled", proposer=None, model="offline-probe",
-                 llm_args=None, max_steps=60, max_same_read=3, journal=None, reliability_harness=False):
+                 llm_args=None, max_steps=60, max_same_read=3, journal=None, reliability_harness=False, agent_factory=None,
+                 shadow_turns=False):
         if variant not in {"baseline", "controlled"} or not 1 <= max_steps <= 200 or max_same_read < 1:
             raise ValueError("Invalid variant or execution budget")
         self.env, self.task_id, self.variant = env, task_id, variant
@@ -68,6 +70,10 @@ class Session:
         self.executions, self.model_calls = [], []
         self.counts = Counter()
         self.stop_reason = None
+        if type(shadow_turns) is not bool:
+            raise ValueError("shadow_turns must be boolean")
+        self.shadow_turns = shadow_turns
+        self.turn_decisions = []
         if not isinstance(reliability_harness, bool):
             raise ValueError("reliability_harness must be boolean")
         if reliability_harness and variant != "controlled":
@@ -83,7 +89,7 @@ class Session:
             from tau2.utils.llm_utils import generate
             proposer = generate
         self.backend = proposer
-        factory = AftersalesAgent if variant == "controlled" else ProposalBaseline
+        factory = agent_factory or (AftersalesAgent if variant == "controlled" else ProposalBaseline)
         self.agent = factory(tools=env.get_tools(), domain_policy=env.get_policy(),
                              llm=model, llm_args=self.llm_args, proposer=self._propose,
                              **({"reliability_harness": reliability_harness} if variant == "controlled" else {}))
@@ -125,17 +131,13 @@ class Session:
 
     @staticmethod
     def _with_feedback(kwargs, text):
-        messages = [m.model_copy(deep=True) for m in kwargs["messages"]]
-        if not messages or messages[0].role != "system":
-            raise ValueError("Host feedback requires the runtime system prompt")
-        messages[0].content = (messages[0].content or "") + "\n[Host execution feedback]\n" + text
-        return kwargs | {"messages": messages}
+        return kwargs | {"messages": append_host_feedback(kwargs["messages"], text)}
 
     def _single_propose(self, **kwargs):
         started = time.perf_counter()
-        view = [m.model_dump(mode="json", exclude={"raw_data"}) for m in kwargs["messages"]]
-        row = {"messages": view, "tools": [t.openai_schema for t in kwargs["tools"]],
-               "model": self.model, "sampling": self.llm_args}
+        row = capture_native_request(messages=kwargs["messages"], tools=kwargs["tools"],
+                                     model=self.model, sampling=self.llm_args)
+        previous_receipt = getattr(self.backend, "last_receipt", None)
         try:
             reply = self.backend(**kwargs)
             row.update(output=reply.model_dump(mode="json", exclude={"raw_data"}),
@@ -157,6 +159,9 @@ class Session:
                 if "usage" not in row and isinstance(receipt.get("response"), dict):
                     row["usage"] = receipt["response"].get("usage")
             row["elapsed_seconds"] = time.perf_counter() - started
+            row["context_views"] = context_view_evidence(
+                row, receipt_fresh=receipt is not None and receipt is not previous_receipt,
+            )
             self.model_calls.append(row)
             self._event({"kind": "model", "data": row})
 
@@ -174,16 +179,46 @@ class Session:
             self.stop_reason = self.stop_reason or "AGENT_ERROR"
             raise
         self._event({"kind": "assistant", "data": reply.model_dump(mode="json", exclude={"raw_data"})})
+        if self.shadow_turns:
+            self.turn_decisions.append(self._shadow_turn(reply=reply, incoming=incoming))
         return reply
+
+    def _shadow_turn(self, *, reply=None, incoming=None, driver_stop_reason=None):
+        from agent.turn_decision import TurnFacts, finish_turn
+        plans = getattr(self.state, "plans", None)
+        events = getattr(self.state, "events", [])
+        decision = events[-1].get("decision") if events and reply is not None else None
+        # A receipt verifies only its bound operation, not earlier successes or
+        # queued/new customer goals. Never inspect preview/expected-order here.
+        plan = next((p for p in plans or [] if getattr(incoming, "role", None) == "tool"
+                     and p.call_id == incoming.id), None)
+        issued = getattr(self.state, "issued_calls", None)
+        locks = getattr(self.state, "locked_orders", None)
+        facts = TurnFacts(
+            reply_kind=("TOOL" if reply.tool_calls else "TEXT" if (reply.content or "").strip() else "EMPTY") if reply is not None else "NONE",
+            pending_confirmation=(self.state.pending_plan is not None) if hasattr(self.state, "pending_plan") else None,
+            pending_calls=len(issued) if issued is not None else None,
+            unknown_writes=sum(p.status == "UNKNOWN" for p in plans) if plans is not None else None,
+            locked_orders=len(locks) if locks is not None else None,
+            handoff_requested=getattr(self.state, "handed_off", None),
+            operation_status=plan.status if plan is not None and decision == "WRITE_RECEIPT" else None,
+            controller_decision=decision, guard_mode="ENFORCE" if self.variant == "controlled" else "OFF",
+        )
+        return {**finish_turn(facts, runtime_stop_reason=self.stop_reason, driver_stop_reason=driver_stop_reason),
+                "step": self.steps, "message_index": len(self.state.messages) - 1,
+                "boundary": "TURN_RETURN" if reply is not None else "RECORD_SNAPSHOT",
+                "controller_event_index": len(events) - 1 if decision is not None else None}
 
     def execute(self, call, fault=None):
         """No write retry. Read retries require a fresh model decision and are bounded."""
         if self.stop_reason:
             raise RuntimeError("Session is terminated")
+        binding = None
         if self.variant == "controlled":
             issued = self.state.issued_calls.get(call.id)
-            if issued is None or issued != call or any(e["call"]["id"] == call.id for e in self.executions):
-                raise ValueError("Unbound, altered or already executed tool call")
+            binding = check_issued_call(call, issued, self.executions)
+            if not binding.passed:
+                raise ValueError(binding.reason)
         key = canonical({"name": call.name, "arguments": call.arguments})
         failure_arguments = deepcopy(call.arguments)
         if call.name == "calculate" and isinstance(failure_arguments.get("expression"), str):
@@ -194,6 +229,11 @@ class Session:
         row = {"call": call.model_dump(mode="json"), "message_index": len(self.state.messages) - 1,
                "occurrence": self.counts[key], "fault": fault, "fault_applied": False,
                "before": before, "executed": False}
+        row["execution_checks"] = {
+            "schema_version": "execution-checks-v1", "variant": self.variant,
+            "commit_binding": binding.to_dict() if binding else None,
+            "current_order": None, "read_response": None, "write_readback": None,
+        }
         started = time.perf_counter()
         error = None
         if self.variant == "controlled" and call.name in self.agent.supported_writes:
@@ -203,11 +243,10 @@ class Session:
             row["precheck"] = {"call": check.model_dump(mode="json")}
             observed = self._checked_response(check, row["precheck"])
             row["precheck"]["result"] = observed.model_dump(mode="json")
-            try:
-                if observed.error or not order_matches(json.loads(observed.content), json.loads(plan.preview_json)["before_order"]):
-                    error = "Order changed after confirmation; write was not executed"
-            except (ValueError, TypeError):
-                error = "Could not verify current order before execution"
+            current_order = check_current_order(observed, plan.preview_json)
+            row["execution_checks"]["current_order"] = current_order.to_dict()
+            if not current_order.passed:
+                error = current_order.reason
             if self.reliability_harness and not error and call.name == "modify_pending_order_items":
                 # Refresh monetary facts before committing the already-approved quote.
                 from agent.aftersales import preview_aftersales
@@ -245,7 +284,7 @@ class Session:
                     error = "Financial facts changed or could not be verified; obtain a fresh quote and confirmation"
             if self.reliability_harness and error:
                 plan.execution_prevented = True
-        if call.name in READ_TOOLS and self.counts[key] > self.max_same_read:
+        if call.name in getattr(self.agent, "read_tools", READ_TOOLS) and self.counts[key] > self.max_same_read:
             error, self.stop_reason = "Read repetition budget reached", "REPEATED_READ_LIMIT"
         elif fault == "timeout_before":
             error = "Tool response timed out; execution outcome unknown"
@@ -262,6 +301,10 @@ class Session:
             try:
                 result = self.env.get_response(call)
                 row["executed"] = True
+                if hasattr(self.env, "execution_metadata"):
+                    row["backend_execution"] = self.env.execution_metadata(call.id)
+                    if row["backend_execution"].get("native_invoked") is False:
+                        row["executed"] = False
                 row["underlying_result"] = result.model_dump(mode="json")
             except Exception as exc:
                 row["underlying_error_type"] = type(exc).__name__
@@ -271,7 +314,9 @@ class Session:
                 row["fault_applied"] = True
                 result = ToolMessage(role="tool", id=call.id, name=call.name,
                                      content="Tool response timed out; execution outcome unknown", error=True)
-        validated = validate_read_response(call, result)
+        observation = after_tool_call(call, result)
+        row["execution_checks"]["read_response"] = observation.to_dict()
+        validated = observation.result
         if validated is not result:
             row["transport_result"] = result.model_dump(mode="json")
             row["response_validation"] = "INVALID_STRUCTURED_READ"
@@ -283,13 +328,9 @@ class Session:
             row["readback"] = {"call": check.model_dump(mode="json")}
             observed = self._checked_response(check, row["readback"])
             row["readback"]["result"] = observed.model_dump(mode="json")
-            try:
-                matches = not observed.error and order_matches(json.loads(result.content), json.loads(observed.content))
-            except (ValueError, TypeError):
-                matches = False
-            if not matches:
-                result = ToolMessage(role="tool", id=call.id, name=call.name,
-                                     content="Write return and public read-back disagree; outcome unknown", error=True)
+            readback_check = after_tool_call(call, result, readback=observed)
+            row["execution_checks"]["write_readback"] = readback_check.to_dict()
+            result = readback_check.result
         row.update(result=result.model_dump(mode="json"), after=self.env.tools.db.model_dump(mode="json"),
                    elapsed_seconds=time.perf_counter() - started)
         if self.reliability_harness:
@@ -308,7 +349,7 @@ class Session:
     def _checked_response(self, call, evidence):
         try:
             observed = self.env.get_response(call)
-            validated = validate_read_response(call, observed)
+            validated = after_tool_call(call, observed).result
             if validated is not observed:
                 evidence.update(transport_result=observed.model_dump(mode="json"),
                                 response_validation="INVALID_STRUCTURED_READ")
@@ -347,9 +388,13 @@ class Session:
         if getattr(self.backend, "inference_mode", None) == "RECORDED_REPLAY":
             value.update(inference_mode="RECORDED_REPLAY", source_episode_sha256=self.backend.source_sha256,
                          new_model_calls=0, training_release_allowed=False)
+        if self.shadow_turns:
+            value["turn_decisions"] = self.turn_decisions + [self._shadow_turn(driver_stop_reason=reason)]
         return deepcopy(value)
 
     def checkpoint(self, path, model_config_hash):
+        if not getattr(self.agent, "checkpoint_supported", True):
+            raise ValueError("This extended Agent requires its own restore protocol; do not silently restore as the legacy Agent")
         if self.variant != "controlled" or self.state.issued_calls:
             raise ValueError("Pause only a controlled session with no in-flight tool call")
         payload = {"schema": "aftersales-session-v1", "model_config_hash": model_config_hash,
@@ -358,6 +403,9 @@ class Session:
                    "counts": dict(self.counts), "steps": self.steps,
                    "max_steps": self.max_steps, "max_same_read": self.max_same_read,
                    "failed_calls": self.failed_calls, "reliability_harness": self.reliability_harness}
+        if self.shadow_turns:
+            payload["shadow_turns"] = True
+            payload["turn_decisions"] = deepcopy(self.turn_decisions)
         save(path, {"payload": payload, "sha256": digest(payload)})
 
     @classmethod
@@ -379,12 +427,14 @@ class Session:
         session = cls(env, task_id=record["task_id"], proposer=proposer, model=record["model"],
                       llm_args=record["sampling"], max_steps=payload["max_steps"],
                       max_same_read=payload["max_same_read"], journal=journal,
-                      reliability_harness=payload.get("reliability_harness", False))
+                      reliability_harness=payload.get("reliability_harness", False),
+                      shadow_turns=payload.get("shadow_turns", False))
         session.state, session.run_id = state, record["run_id"]
         session.before = record["initial_state"]
         session.executions, session.model_calls = record["executions"], record["model_calls"]
         session.counts, session.steps = Counter(payload["counts"]), payload["steps"]
         session.failed_calls = payload.get("failed_calls", {})
+        session.turn_decisions = deepcopy(payload.get("turn_decisions", []))
         session.harness_events = record.get("reliability_harness", {}).get("events", [])
         session.empty_repairs = record.get("reliability_harness", {}).get("empty_repairs", 0)
         session.stop_reason = record["completion"]["stop_reason"] if record["completion"]["stop_reason"] != "SESSION_PAUSED" else None

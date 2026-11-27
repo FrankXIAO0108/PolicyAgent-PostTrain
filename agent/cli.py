@@ -11,7 +11,7 @@ from contracts.provenance import provenance, save, digest
 from contracts.api_budget import _budget, mark_interrupted_billing
 from agent.runtime import Session, extension_environment
 
-def chat(output, model_config, resume=None):
+def chat(output, model_config, resume=None, *, shadow_turns=False):
     config, binding = checkpoint_config(model_config)
     manifest = provenance(config, scope="agent")
     output.mkdir(parents=True, exist_ok=False)
@@ -23,9 +23,11 @@ def chat(output, model_config, resume=None):
     session = Session(extension_environment(), task_id="extension:interactive", model=config["model"],
                       llm_args={k: config[k] for k in ("api_base", "temperature", "seed", "max_tokens", "timeout") if k in config},
                       journal=output / "events.jsonl", proposer=proposer,
-                      reliability_harness=config.get("reliability_harness", False))
+                      reliability_harness=config.get("reliability_harness", False), shadow_turns=shadow_turns)
     if resume:
         session = Session.restore(resume, digest(config), journal=output / "events.jsonl", proposer=proposer)
+        if shadow_turns and not session.shadow_turns:
+            raise ValueError("Cannot enable shadow turns on an old non-shadow snapshot")
     _interactive_loop(session, output, digest(config))
 
 
@@ -115,7 +117,7 @@ def _resume_budget(config, resume, ledger):
     return current
 
 
-def chat_api(output, config_path, budget_ledger=None, resume=None):
+def chat_api(output, config_path, budget_ledger=None, resume=None, *, shadow_turns=False):
     output.mkdir(parents=True, exist_ok=False)
     session, backend = None, None
     summary = {"status": "INITIALIZING", "calls": None, "conservative_cost_usd": None,
@@ -138,11 +140,13 @@ def chat_api(output, config_path, budget_ledger=None, resume=None):
         stage = "session"
         if resume:
             session = Session.restore(resume, config_hash, proposer=unavailable, journal=output / "events.jsonl")
+            if shadow_turns and not session.shadow_turns:
+                raise ValueError("Cannot enable shadow turns on an old non-shadow snapshot")
         else:
             session = Session(extension_environment(), task_id="extension:interactive_api", model=config["model"],
                               llm_args={k: config[k] for k in ("temperature", "seed", "max_tokens", "timeout") if k in config},
                               proposer=unavailable, journal=output / "events.jsonl",
-                              reliability_harness=config.get("reliability_harness", False))
+                              reliability_harness=config.get("reliability_harness", False), shadow_turns=shadow_turns)
         stage = "backend"
         if not budget["remaining_calls"] or not budget["remaining_budget_usd"]:
             raise ValueError("No remaining API budget")
@@ -196,11 +200,13 @@ def main(argv=None):
     command.add_argument("--model-config", type=Path, required=True)
     command.add_argument("--output-dir", type=Path, required=True)
     command.add_argument("--resume", type=Path)
+    command.add_argument("--shadow-turns", action="store_true", help="Record shadow-only turn decisions; do not control execution")
     api = commands.add_parser("chat-api")
     api.add_argument("--config", type=Path, required=True)
     api.add_argument("--output-dir", type=Path, required=True)
     api.add_argument("--budget-ledger", type=Path)
     api.add_argument("--resume", type=Path)
+    api.add_argument("--shadow-turns", action="store_true", help="Record shadow-only turn decisions; do not control execution")
     demo = commands.add_parser("demo")
     demo.add_argument("--output-dir", type=Path, required=True)
     check = commands.add_parser("checkpoint-check")
@@ -211,10 +217,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     logger.disable("tau2")
     if args.command == "chat":
-        chat(args.output_dir, args.model_config, args.resume)
+        chat(args.output_dir, args.model_config, args.resume, **({"shadow_turns": True} if args.shadow_turns else {}))
         return 0
     if args.command == "chat-api":
-        return chat_api(args.output_dir, args.config, args.budget_ledger, args.resume)
+        return chat_api(args.output_dir, args.config, args.budget_ledger, args.resume,
+                        **({"shadow_turns": True} if args.shadow_turns else {}))
     if args.command == "demo":
         from agent.demo import run
         result = run(args.output_dir)

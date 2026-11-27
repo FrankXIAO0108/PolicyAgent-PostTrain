@@ -23,6 +23,18 @@ import json
 from pathlib import Path
 from typing import Any
 
+# Support both python -m src.<script> and python src/<script>.
+if __package__:
+    from ._baseline_review import (
+        load_json,
+        get_first_simulation,
+    )
+else:
+    from _baseline_review import (
+        load_json,
+        get_first_simulation,
+    )
+
 
 RUN_DIR = Path(
     r"D:\PolicyAgent-PostTrain\experiments"
@@ -40,17 +52,6 @@ OUTPUT_DIR = (
     RUN_DIR
     / "failure_dossiers"
 )
-
-
-def load_json(
-    path: Path,
-) -> Any:
-
-    return json.loads(
-        path.read_text(
-            encoding="utf-8"
-        )
-    )
 
 
 def write_json(
@@ -72,39 +73,6 @@ def write_json(
         ),
         encoding="utf-8",
     )
-
-
-def get_first_simulation(
-    result: dict[str, Any],
-) -> dict[str, Any]:
-
-    simulations = (
-        result.get(
-            "simulations"
-        )
-        or []
-    )
-
-    if not simulations:
-
-        raise ValueError(
-            "No simulations found."
-        )
-
-    simulation = (
-        simulations[0]
-    )
-
-    if not isinstance(
-        simulation,
-        dict,
-    ):
-
-        raise TypeError(
-            "Simulation is not a dict."
-        )
-
-    return simulation
 
 
 def compact_message(

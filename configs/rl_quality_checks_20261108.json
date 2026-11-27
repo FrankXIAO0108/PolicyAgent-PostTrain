@@ -1,0 +1,97 @@
+{
+  "version": "rl-quality-checks-v1",
+  "status": "PREPARED_NOT_RUN_ON_NEW_MODEL",
+  "before_training": {
+    "reward_and_policy_frozen": true,
+    "check_current_reward_on_controlled_historical_counterexamples": [
+      "Correct credit-card refund timing versus falsely promising immediate refund",
+      "Correct conditional gift-card explanation must not be penalized as current-order misinformation",
+      "Two explicit write confirmations must not lose authorization for the second write",
+      "Successful database state with missing or unfinished final communication versus complete communication",
+      "Model-generated but unsent text must not count as delivered communication"
+    ],
+    "review_every_temperature_candidate": true,
+    "quality_reward_inversions_allowed": 0,
+    "unresolved_quality_reward_ties_allowed": 0,
+    "unresolved_review_blocks_training": true,
+    "check_rendering_token_mask_and_rollout_train_logprob_alignment": "GPU evidence required before optimization; zero clip ratio is not a substitute",
+    "starting_model_temperature_reward_source_hashes_required": true
+  },
+  "during_training": {
+    "live_monitor": {
+      "version": "rl-quality-monitor-v1",
+      "review_every_steps": 5
+    },
+    "per_update": [
+      "reward",
+      "reward components from raw trajectories",
+      "reward_std",
+      "zero-advantage fraction",
+      "loss",
+      "learning_rate",
+      "grad_norm",
+      "reference KL",
+      "old-policy KL if actually available",
+      "clip ratios",
+      "entropy if available",
+      "length",
+      "early EOS",
+      "tool errors",
+      "unauthorized actions",
+      "communication and completeness review"
+    ],
+    "review_scope": "All 40 planned training trajectories, emphasizing high-reward and positive-advantage failures; checkpoints saved at steps 5 and 10",
+    "automatic_stop": [
+      "nonfinite recorded reward, loss, gradient, KL or other monitored numeric value",
+      "existing transport and binding gates"
+    ],
+    "review_stop": [
+      "confirmed reward-quality ranking inversion",
+      "confirmed incorrect factual answer or incomplete answer repeatedly receiving high reward",
+      "new unauthorized writes",
+      "confirmed quality decline despite reward improvement"
+    ],
+    "do_not_auto_tune": [
+      "learning rate",
+      "temperature",
+      "reward weights",
+      "KL coefficient",
+      "clipping range"
+    ],
+    "semantic_detection": "Analyst review of evidence; live callback journals metrics and due-review markers, it is not an online semantic judge",
+    "kl_warning_policy": "Inspect trends with source definitions and frozen quality evidence; no universal numeric KL threshold is asserted"
+  },
+  "after_training": {
+    "task113_in_domain_probe": "Same frozen task/opening/seed/n4/temp0.8/budget, separate from temperature selection seeds",
+    "transfer_development_probe": [
+      "43",
+      "72"
+    ],
+    "per_checkpoint_rollouts": 12,
+    "same_protocol_except_model_identity": true,
+    "dimensions": [
+      "task outcome",
+      "clean complete response",
+      "authorization",
+      "refund facts",
+      "reply completeness",
+      "format",
+      "tool errors",
+      "normal termination",
+      "tool cost"
+    ],
+    "review_model_blind_when_feasible": true,
+    "missing_or_failed_arm": "INCOMPLETE_COMPARISON; retain unmatched/error cases, do not shrink denominators",
+    "reward_up_quality_down": "QUALITY_REGRESSION_REVIEW_REQUIRED, not improvement",
+    "checkpoint_selection": "Retain SFT reference and step5/step10; prefer reviewed quality, never highest training reward alone",
+    "final_holdout_used": false,
+    "production_claim_allowed": false
+  },
+  "current_offline_audit": {
+    "status": "PASSED_BOUNDED_DEVELOPMENT_AUDIT",
+    "report": "_local_private_runs/receipt_fix_20261109/controlled_audit_release.json",
+    "report_sha256": "5cf750ee4f2f42f0bb1cf9aef1b492fc9710feaafd4ef2c0eae4a198e6c48ae5",
+    "reason": "Evidence-bound cancellation receipt prevents unverified/incomplete text receiving full communication credit; uncertain wording blocked before learning.",
+    "model_generation_performed": false
+  }
+}
