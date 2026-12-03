@@ -2,7 +2,19 @@
 
 [项目首页](../README.md) · [配置导航](../configs/README.md) · [脚本导航](../scripts/README.md)
 
-## 离线示例
+## 先运行研究平台
+
+在仓库根目录使用 Git 和 Python 3.12。基础示例只需要 Pydantic 2。查询已有归档不会创建新实验，demo 会向指定的新目录写入结果。
+
+```bash
+python -m pip install "pydantic>=2,<3"
+python -m research_infra history --status COMPLETED --summary
+python -m research_infra demo --config configs/research_counter_v1.json --output output/my_counter_study
+```
+
+若要验证真实参数更新，在装有 PyTorch、Transformers 和 safetensors 的 CPU 环境中，可从[两种 SFT 数据配比](../experiments/20261130_sft_mixture_cpu/README.md)或[两种 PPO 奖励配方](../experiments/20261201_ppo_reward_v1/README.md)任选一个实验。每个实验页面列有配置、命令、保留任务结果与核验方法。其他实验包括[逐 token 信用分配](../experiments/20261130_credit_assignment_v1/README.md)、[在线蒸馏](../experiments/20261130_opd_cpu_v1/README.md)、[拒绝采样微调](../experiments/20261130_rsft_cpu_v1/README.md)和[DPO/PPO 对照](../experiments/20261201_dpo_ppo_cpu_v1/README.md)。
+
+## 读取历史 Retail 摘要
 
 在项目根目录使用 Python 3.12：
 
@@ -39,16 +51,17 @@ python -m pytest tests/test_project_summary.py tests/test_strict_task_evaluator.
 
 ## 重放公开轨迹
 
-基于同一初始 DB 重放实际和参考操作，输出结构化差分及失败分析；自然语言断言复用冻结结果，不调用新的 Judge：
+在上节的固定 τ² 环境中执行以下命令（bash）。先把任务 59 的原始结果投影为统一轨迹，再用同一份原始文件在本地重执行工具。
 
 ```bash
-python -m src.evaluation.pipeline \
-  --experiment experiments/20260722_110504_retail_baseline20_trial1_deepseek \
-  --tau2-root "$POLICYAGENT_TAU2_ROOT" \
-  --output output/replay-demo
+raw=experiments/20260722_110504_retail_baseline20_trial1_deepseek/task_59/returned_results.json
+python -m research_infra import-tau2 "$raw" --output output/task59_projection.jsonl
+python -m research_infra replay output/task59_projection.jsonl --source "$raw"
 ```
 
-输出 `final_report.json` 和 `failure_analysis.md`。对同一组轨迹运行 Guard 离线反事实审计：
+核验结果包含 5 个 `MATCH` 和 5 个 `RECORDED_ONLY`。前者表示工具返回匹配，后者只展示原对话。投影文件需使用新路径。[统一回放验收](../experiments/20261201_run_management_v1/README.md)
+
+对同一组轨迹运行 Guard 离线反事实审计：
 
 ```bash
 python -m src.guards.offline_audit \
@@ -60,7 +73,7 @@ python -m src.guards.offline_audit \
 
 ## 训练入口
 
-训练使用 Linux / NVIDIA CUDA 环境，额外依赖见 [requirements-agentic-rl.txt](../requirements-agentic-rl.txt)。在匹配 GPU 驱动的 PyTorch 环境中安装：
+以下 Qwen Retail 训练使用 Linux / NVIDIA CUDA 环境，额外依赖见 [requirements-agentic-rl.txt](../requirements-agentic-rl.txt)。在匹配 GPU 驱动的 PyTorch 环境中安装：
 
 ```bash
 python -m pip install -r requirements-agentic-rl.txt

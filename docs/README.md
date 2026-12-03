@@ -11,7 +11,10 @@
 | 阅读 SFT、GRPO、奖励公式和失败分析 | [技术报告](../TECHNICAL_REPORT.md) |
 | 找到对应训练配置 | [配置导航](../configs/README.md) |
 | 启动持续售后工单服务 | [服务与 API](../agent/cases/README.md) |
-| 查看本轮可公开验证结果 | [工单服务及 checkpoint 回接摘要](../experiments/20261006_case_service_delivery/README.md) |
+| 核对 12 月研究平台验收和清理后回归 | [验收报告](../EVALUATION_REPORT.md) · [阶段对照](../IMPLEMENTATION_PLAN.md) |
+| 查看 43 次归档运行、权重重载和续训证据 | [运行归档核验](../experiments/20261201_run_management_v1/README.md) |
+| 对照 11 月取消执行奖励与回复质量 | [48 条离线重评](04_数据治理与后训练/2026-11-09_执行奖励边界与48条离线重评.md) |
+| 查看 10 月工单服务交付 | [工单服务及 checkpoint 回接摘要](../experiments/20261006_case_service_delivery/README.md) |
 | 绘制真实训练曲线或检查轨迹 | [脚本导航](../scripts/README.md) |
 
 ## 数据与后训练

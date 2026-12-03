@@ -1,6 +1,11 @@
 # 脚本导航
 
-正式数据与训练逻辑位于 `src/`；本目录提供绘图、启动和轨迹诊断工具。
+研究实验由 `python -m research_infra` 或各实验模块启动。Retail 数据与训练的领域实现位于 `src/`，本目录提供独立核验、绘图和诊断工具。
+
+## 复核研究结果
+
+- [verify_research_delivery.py](verify_research_delivery.py) 核对首批 7 次运行、20 个历史 Retail 结果及任务 59 的工具回放。使用固定 τ² 环境执行 `python -m scripts.verify_research_delivery`。
+- [verify_ppo_reward_training.py](verify_ppo_reward_training.py) 从原始采样独立重算 4 次 CPU PPO 训练的更新与权重。命令与依赖见[奖励配方实验](../experiments/20261201_ppo_reward_v1/README.md)。
 
 ## 绘图
 

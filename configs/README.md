@@ -2,7 +2,16 @@
 
 配置按数据、模型和任务版本保存。选择配置时以目标、数据路径及模型哈希为准；文件名中的步数不代表已完成运行。
 
-## 主要入口
+## 可直接复现的研究配置
+
+| 实验 | 输入配置 | 已归档结果 |
+|---|---|---|
+| 计数器提示消融 | [两个任务、两个种子](research_counter_v1.json) | [配对对照表](../experiments/20261130_research_infra_v1/counter/report/comparison.md) |
+| CPU SFT | [数据配比](research_sft_mixture_v1.json) · [标签质量与模型规模](research_sft_factors_v1.json) | [配比实验](../experiments/20261130_sft_mixture_cpu/README.md) · [质量与规模实验](../experiments/20261201_sft_factors_v1/README.md) |
+| 训练奖励 | [PPO 奖励配方](research_ppo_reward_v1.json) | [逐步复算与对照](../experiments/20261201_ppo_reward_v1/README.md) |
+| Retail 工具与角色 | [四种条件](research_retail_factors_v1.json) | [20 个任务的执行记录](../experiments/20261201_retail_factors_v1/README.md) |
+
+## Retail 教师与训练配置
 
 | 用途 | 配置 | 说明 |
 |---|---|---|
