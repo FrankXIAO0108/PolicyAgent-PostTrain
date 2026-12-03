@@ -1,6 +1,6 @@
 # 技术报告 v2.0：对抗式审阅记录
 
-日期：2026-09-14。对象：[TECHNICAL_REPORT.md](TECHNICAL_REPORT.md)。
+日期：2026-09-14。对象：[9 月技术报告](TECHNICAL_REPORT_20260914.md)。
 
 ## 范围与独立性
 

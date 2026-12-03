@@ -1,0 +1,148 @@
+{
+  "scope": "Retail development; database terminal reward; partial checkpoint-8 evaluation",
+  "planned_post_rollouts": 32,
+  "recovered_complete_post_rollouts": 8,
+  "checkpoint_step": 8,
+  "adapter_sha256": "9941c376bf8a31b6fccee5bd743bc60bff962316fabc1b50709a4b6f9432a5bd",
+  "verified_recovery_files": 171,
+  "recovery_inventory_sha256": "9d0809536b90165f921cd5313b7deca0e4252ed351b758d90b60f050d3098557",
+  "source_sha256": {
+    "grpo4389_campaign_v4/before0": {
+      "raw_rollouts.jsonl": "ac73df632b17cd10b73dd6283601fb80e88d0ca6a7ee165793e706308632962d",
+      "sampling_groups.jsonl": "9c960192c4410f05e2450f6403a78525324577250a8779a679364c04352ec11a",
+      "config.json": "9cd05173c3a1cf28bffdf9f6f1fdb22de418408b18eabfef5b8cb14d58f3edea"
+    },
+    "grpo4389_campaign_v4/before1": {
+      "raw_rollouts.jsonl": "2a2e5dde60139348e30ced6da32c4263402259ca5649089e4cf3429cc0e9a7b1",
+      "sampling_groups.jsonl": "bb96fffe9dbb6d05a872a6fee63860d0caf38ee9af47422784dd79c1d7c2fe4b",
+      "config.json": "5dce7f2de10d9589b70c12e3cba137cef889aeec208d4661cb0d648c97f03d9e"
+    },
+    "grpo4389_campaign_v4/before2": {
+      "raw_rollouts.jsonl": "5aa3a3d20073d8f3aecb87a71782591d467630c491311498f043cca4cfa1c913",
+      "sampling_groups.jsonl": "3a417fc74c1c7be3c714cc420e1f8affb0db291645357158227217abde3c479d",
+      "config.json": "2a272a413463202fd44f6481b9a59c01253ed4092028c950e4eab0fa0252a636"
+    },
+    "grpo4389_campaign_v4/before3": {
+      "raw_rollouts.jsonl": "14fecdec2c7e098a5e9d76d8a873c80a729f477e0ecb6a62b3d19af798db5592",
+      "sampling_groups.jsonl": "76d49957cee7ae620050c5527d07de54690ea9854ef8c390ce1c44624056e6e6",
+      "config.json": "389c2eabea5c56ed441311dc6c130625e168075bd246c6c72662bf88c977633c"
+    },
+    "grpo4389_eval_checkpoint8/after0": {
+      "raw_rollouts.jsonl": "1ae51640779cc572c057d79773f7e580adb1b2b60ca7b34e8c99c29766ee0df1",
+      "sampling_groups.jsonl": "94697cbe1d768162ff763523a39047f7f631624ea989435e861b238de6d39481",
+      "config.json": "40048e6d39ce3b54cfc17308079067884510413ae0af8a34399c38ddab426898"
+    }
+  },
+  "groups": [
+    {
+      "phase": "before",
+      "task": "74",
+      "user_seed": 2026111001,
+      "terminal_rewards": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "phase": "before",
+      "task": "77",
+      "user_seed": 2026111001,
+      "terminal_rewards": [
+        1.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "phase": "before",
+      "task": "74",
+      "user_seed": 2026111002,
+      "terminal_rewards": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "phase": "before",
+      "task": "77",
+      "user_seed": 2026111002,
+      "terminal_rewards": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "phase": "before",
+      "task": "74",
+      "user_seed": 2026111003,
+      "terminal_rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "before",
+      "task": "77",
+      "user_seed": 2026111003,
+      "terminal_rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "phase": "before",
+      "task": "74",
+      "user_seed": 2026111004,
+      "terminal_rewards": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "phase": "before",
+      "task": "77",
+      "user_seed": 2026111004,
+      "terminal_rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "phase": "after",
+      "task": "74",
+      "user_seed": 2026111001,
+      "terminal_rewards": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "phase": "after",
+      "task": "77",
+      "user_seed": 2026111001,
+      "terminal_rewards": [
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

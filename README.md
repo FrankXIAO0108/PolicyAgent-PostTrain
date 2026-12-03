@@ -38,4 +38,4 @@ python -m research_infra demo --config configs/research_counter_v1.json --output
 | 从轨迹构造训练数据、运行 Retail SFT 或 GRPO | [后训练入口](posttrain/README.md) · [配置导航](configs/README.md) |
 | 核对任务终态、授权证据与最终回复 | [评测模块](evaluation/README.md) · [共享数据契约](contracts/README.md) |
 | 改变一个实验因素，比较多个种子，追溯配置与权重 | [研究平台](research_infra/) · [实验管理与断点恢复](experiments/20261201_run_management_v1/README.md) |
-| 深入某一版奖励公式或失败案例 | [9 月 Retail 技术报告](TECHNICAL_REPORT.md) · [后续实验与证据索引](docs/README.md) |
+| 深入某一版奖励公式或失败案例 | [Retail 训练与评测技术报告](TECHNICAL_REPORT.md) · [后续实验与证据索引](docs/README.md) |
