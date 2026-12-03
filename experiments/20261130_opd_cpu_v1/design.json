@@ -1,0 +1,178 @@
+{
+  "study": "Local teacher on-policy distillation",
+  "kind": "training_algorithm",
+  "hypothesis": "Updating on the student's own generated positions reduces divergence from its paired teacher.",
+  "settings": {
+    "model": {
+      "architecture": "GPT2LMHeadModel",
+      "device": "cpu",
+      "checkpoint_pairs_by_seed": {
+        "7": {
+          "teacher": {
+            "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+            "variant": "balanced",
+            "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+            "weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+            }
+          },
+          "student": {
+            "run_id": "e531a17b6d85478796a90b5b0e8a7ff6",
+            "variant": "up_heavy",
+            "result_sha256": "2cc7a93cbdbcc5fe46b8a40926e94287fb04eaf97d1c3add9ef8611f03da4a82",
+            "weights_sha256": "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "66a4fcefe898977d46b94844480c1accbe8acd1b491df3413400c459d9bd517b"
+            }
+          }
+        },
+        "11": {
+          "teacher": {
+            "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+            "variant": "balanced",
+            "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+            "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+            }
+          },
+          "student": {
+            "run_id": "389ae2101ce343968fc4373cc7924b9c",
+            "variant": "up_heavy",
+            "result_sha256": "1761e001b480c026012c603f57aba52f6b7ec7c84df3a397fdd97b5fced8644d",
+            "weights_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "eea34a07215d741421afe9ae55b9118a6a4d7f0bf002acce0aaf42ae3db68e33"
+            }
+          }
+        }
+      }
+    },
+    "dataset": {
+      "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+      "rollout_prompts": [
+        {
+          "task_id": "up-30",
+          "input": "raise counter from 30"
+        },
+        {
+          "task_id": "down-30",
+          "input": "lower counter from 30"
+        },
+        {
+          "task_id": "up-31",
+          "input": "raise counter from 31"
+        },
+        {
+          "task_id": "down-31",
+          "input": "lower counter from 31"
+        },
+        {
+          "task_id": "up-32",
+          "input": "raise counter from 32"
+        },
+        {
+          "task_id": "down-32",
+          "input": "lower counter from 32"
+        },
+        {
+          "task_id": "up-33",
+          "input": "raise counter from 33"
+        },
+        {
+          "task_id": "down-33",
+          "input": "lower counter from 33"
+        },
+        {
+          "task_id": "up-34",
+          "input": "raise counter from 34"
+        },
+        {
+          "task_id": "down-34",
+          "input": "lower counter from 34"
+        },
+        {
+          "task_id": "up-35",
+          "input": "raise counter from 35"
+        },
+        {
+          "task_id": "down-35",
+          "input": "lower counter from 35"
+        }
+      ],
+      "eval_initials": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "eval_rows_sha256": "efdd59cc4aa37dd473a953f8674b4b01fe261571f5e25caf57cd0d2a58a3cbb2"
+    },
+    "prompt": {
+      "generator": "counter-sft-v1",
+      "codec": "utf8-byte-sft-v1"
+    },
+    "training": {
+      "method": "frozen_student",
+      "loss": "mean over generated tokens of KL(teacher || student)",
+      "steps": 6,
+      "batch_size": 4,
+      "learning_rate": 0.0005,
+      "optimizer": "AdamW",
+      "weight_decay": 0.0
+    },
+    "sampling": {
+      "decoder": "fresh unconstrained greedy",
+      "max_new_tokens": 8
+    },
+    "evaluation": {
+      "actions": "greedy free decoding and execution",
+      "kl": "same before-student causal prefixes"
+    },
+    "reward": "unused; task success measured in evaluation",
+    "tools": [
+      "add"
+    ],
+    "environment": "in_memory_counter",
+    "task_ids": [
+      "up-40",
+      "down-40",
+      "up-41",
+      "down-41",
+      "up-42",
+      "down-42",
+      "up-43",
+      "down-43",
+      "up-44",
+      "down-44",
+      "up-45",
+      "down-45"
+    ]
+  },
+  "seeds": [
+    7,
+    11
+  ],
+  "factors": [
+    "training.method"
+  ],
+  "variants": {
+    "frozen_student": {
+      "training.method": "frozen_student"
+    },
+    "on_policy_forward_kl": {
+      "training.method": "on_policy_forward_kl"
+    }
+  }
+}

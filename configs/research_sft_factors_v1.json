@@ -1,0 +1,11 @@
+{
+  "schema_version": "counter-sft-factors-v1",
+  "seeds": [7, 11],
+  "train_initials": [0, 1, 2, 3, 4, 5, 6, 7],
+  "eval_initials": [26, 27, 28, 29, 36, 37],
+  "corrupt_initials": [1, 5],
+  "model": {"context_length": 48, "width": 32, "heads": 2, "layers": 1},
+  "alternative_width": 64,
+  "training": {"batch_size": 4, "epochs": 8, "learning_rate": 0.003},
+  "max_new_tokens": 8
+}

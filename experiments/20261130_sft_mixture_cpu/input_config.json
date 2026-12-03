@@ -1,0 +1,14 @@
+{
+  "schema_version": "counter-sft-mixture-v1",
+  "seeds": [7, 11],
+  "train_initials": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "eval_initials": [20, 21, 22, 23, 24, 25],
+  "size": 12,
+  "variants": {
+    "up_heavy": {"up@v1": 3, "down@v1": 1},
+    "balanced": {"up@v1": 1, "down@v1": 1}
+  },
+  "model": {"width": 32, "heads": 2, "layers": 1, "context_length": 48},
+  "training": {"batch_size": 4, "epochs": 10, "learning_rate": 0.003},
+  "max_new_tokens": 8
+}

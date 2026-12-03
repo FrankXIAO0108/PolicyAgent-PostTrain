@@ -1,0 +1,3044 @@
+{
+  "schema_version": "research-comparison-v1",
+  "design": {
+    "study": "CPU DPO and PPO from a common counter student",
+    "kind": "training_algorithm",
+    "hypothesis": "Each training recipe can change instruction-conditioned tool execution from a common policy.",
+    "factors": [
+      "training.method"
+    ],
+    "controls": {
+      "model": {
+        "device": "cpu",
+        "student_by_seed": {
+          "7": {
+            "student": {
+              "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+              "variant": "balanced",
+              "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+              "weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+              "files": {
+                "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+                "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+                "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+              }
+            }
+          },
+          "11": {
+            "student": {
+              "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+              "variant": "balanced",
+              "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+              "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+              "files": {
+                "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+                "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+                "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+              }
+            }
+          }
+        },
+        "architecture": "GPT2LMHeadModel"
+      },
+      "dataset": {
+        "offline_pools": {
+          "7": {
+            "pool_file": "pools/seed-7.jsonl",
+            "pool_sha256": "edaa4ee07ce93c186c0eac9f3bb9b4aad22363ff22cab23dde5b85c8d4b33097",
+            "examined_candidates": 192,
+            "selection_sha256": "68a63c382b217108b5e78634d501eed7dbc8d5e5fd9ceb2e6f20e9a863f1778b"
+          },
+          "11": {
+            "pool_file": "pools/seed-11.jsonl",
+            "pool_sha256": "48f7173739a0d6b3dedc68540ae97aa65b9c81d28fb3326ada8054b14bcbbdb3",
+            "examined_candidates": 192,
+            "selection_sha256": "d217f0896ae5dc093ad033267fdad7089aae6259075f4b6a5580dba8119de49c"
+          }
+        },
+        "pool_comparison_sha256": "d809ecee25f99474d2f51766cd7c96698dc9026d3a56c23165d792209d2b45e2",
+        "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+        "train_tasks": [
+          {
+            "task_id": "up-50",
+            "input": "raise counter from 50",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 50,
+              "goal": 51
+            }
+          },
+          {
+            "task_id": "down-50",
+            "input": "lower counter from 50",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 50,
+              "goal": 49
+            }
+          },
+          {
+            "task_id": "up-51",
+            "input": "raise counter from 51",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 51,
+              "goal": 52
+            }
+          },
+          {
+            "task_id": "down-51",
+            "input": "lower counter from 51",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 51,
+              "goal": 50
+            }
+          },
+          {
+            "task_id": "up-52",
+            "input": "raise counter from 52",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 52,
+              "goal": 53
+            }
+          },
+          {
+            "task_id": "down-52",
+            "input": "lower counter from 52",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 52,
+              "goal": 51
+            }
+          },
+          {
+            "task_id": "up-53",
+            "input": "raise counter from 53",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 53,
+              "goal": 54
+            }
+          },
+          {
+            "task_id": "down-53",
+            "input": "lower counter from 53",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 53,
+              "goal": 52
+            }
+          },
+          {
+            "task_id": "up-54",
+            "input": "raise counter from 54",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 54,
+              "goal": 55
+            }
+          },
+          {
+            "task_id": "down-54",
+            "input": "lower counter from 54",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 54,
+              "goal": 53
+            }
+          },
+          {
+            "task_id": "up-55",
+            "input": "raise counter from 55",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 55,
+              "goal": 56
+            }
+          },
+          {
+            "task_id": "down-55",
+            "input": "lower counter from 55",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 55,
+              "goal": 54
+            }
+          }
+        ],
+        "eval_initials": [
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "held_out_sha256": "df43ffe7237a3444cee1e3b68f0157c2e08f9d43519c51b421ca7305900e8b2f"
+      },
+      "prompt": {
+        "generator": "counter-sft-v1",
+        "codec": "utf8-byte-sft-v1"
+      },
+      "training": {
+        "dpo": {
+          "pair_budget": 12,
+          "batch_size": 4,
+          "epochs": 2,
+          "beta": 0.1
+        },
+        "ppo": {
+          "rounds": 3,
+          "batch_size": 4,
+          "samples_per_prompt": 4,
+          "update_epochs": 2,
+          "temperature": 0.25,
+          "clip": 0.2,
+          "value_coefficient": 0.5
+        },
+        "optimizer": "AdamW",
+        "learning_rate": 0.0005,
+        "weight_decay": 0
+      },
+      "sampling": {
+        "dpo": "archived pairs",
+        "ppo": "fresh temperature-scaled categorical sequences",
+        "max_new_tokens": 8
+      },
+      "reward": "counter execution; DPO confirmed opposite outcomes; PPO terminal +1/-1",
+      "evaluation": {
+        "decode": "unconstrained greedy",
+        "oracle": "final counter value",
+        "max_new_tokens": 8
+      },
+      "environment": "in_memory_counter",
+      "tools": [
+        "add"
+      ],
+      "task_ids": [
+        "up-90",
+        "down-90",
+        "up-91",
+        "down-91",
+        "up-92",
+        "down-92",
+        "up-93",
+        "down-93",
+        "up-94",
+        "down-94",
+        "up-95",
+        "down-95"
+      ]
+    },
+    "source": {
+      "project_commit": "53a733f214a63eac3ff5218670bfab7eaeb4da02",
+      "source_sha256": {
+        "contracts/__init__.py": "3ed11c1d6476cb07a15e4851a8d84e5234f0c06a0537dc24701c34277773e001",
+        "contracts/api_budget.py": "03c23f92a6452dde53e85163060725be4efaf57fb51ca374eeb2d548ec832cc7",
+        "contracts/consent.py": "2a5d10fb2103401d1100cff64f03e5b1d5ed192905f830682c1662dabda27a7f",
+        "contracts/episode.py": "0b26e354e8704df817b3af090d0f6986dc0bb1f6f02d13fae21fa3782ca37d1f",
+        "contracts/json_io.py": "d5579a3d2f84c40931804dbc28f8b6fcfed890f17004adce7d928f1f061575bc",
+        "contracts/model.py": "d253651a1153f04f05ea194eb53435a2ba27bf0333ae5987bd299a3124dac0e3",
+        "contracts/model_loading.py": "b14585634e306501efb5baf7f2eabaad779a76c7a12f754f537a6b74d35111cf",
+        "contracts/provenance.py": "76fd30351586adb27d1f1aa0de717989a6372296edf590aab4148ed43308ef9b",
+        "contracts/request_ledger.py": "952e92af30186128566dc092efefe791fe47ab18c1ec5ce3b535c3bcface2bdc",
+        "contracts/supervision.py": "29ef7efd0f0eb94a87e791556ecb877b63e494cca01e4fe56c36886af76853ee",
+        "contracts/tokenizer.py": "27b8ec4b7c8bf1f830fb65c70c8e3e5f9a5bb7664adea2af9ad5edf2184a5a13",
+        "contracts/tool_output.py": "91e195fdbdee0db9d6ae4b86c6637e3437a8217aabd675294f6cd7711496bb04",
+        "contracts/trace.py": "5fd489adac7f7f2f1ec23318eef0248f123b377bbc4befff8fe93b18895f3a4a",
+        "research_infra/__init__.py": "9fe2e254db8e430c271d459b3472517f26d2df5275f9397f150436f268e8bd70",
+        "research_infra/__main__.py": "c524efa15fcc91140c69a2889bc4a00d3546e70c738dfe0e2495ab8940a1c5fb",
+        "research_infra/_artifact_io.py": "9b0c95a8ab1abd2fe383269b38118302fdb8629a454e7e7ea27e25b6bf152eb7",
+        "research_infra/_versions.py": "ee2718264d46c7721e6cb4693f6eec5d2f60f071b9c1f8268f8863533949d0e8",
+        "research_infra/analysis.py": "944ed4c412e6a72a9dde64aaad11992de786002a94a444476cc6fc7835140edf",
+        "research_infra/counter_sources.py": "3731b8c2f681b1a22fa6cb7f387d0b909594f473fd560f7f1775a6086a690319",
+        "research_infra/credit.py": "55990b6e4daf1ccdc0eb346874e5612c6f7f953c62f026c5b4f60b141a98f0aa",
+        "research_infra/credit_study.py": "53fa6aa2c2fc774ff061b7d242eea573ac9699560c087198013cd98b537d9bc1",
+        "research_infra/datasets.py": "385cb02d50217f49851c7c8757dd36a2285415ec4d56fbf51967aa32c49a1d52",
+        "research_infra/demo.py": "9c1f36afcb8aca1f04cc7b83b7890253c4da52c26ddaac130980f54ab1a290a2",
+        "research_infra/dpo_cpu.py": "c72b7546ea2d15978189241b7a82c38ed0f629cde179dbaf4a46aeb6259502d6",
+        "research_infra/evaluation.py": "558814d36a597900252e01bc642b93b3f6918faf1d7b87d702c1d856a3fa0cd8",
+        "research_infra/failures.py": "0f5c0e441f967ccc80055b7066c346002c927d00e1f03ffcfbbe017c4f1a5602",
+        "research_infra/local_teacher.py": "7ba14acd990eff4483c8336c585e6a89a6bd8d09519c869c3d5b96390e97dbaf",
+        "research_infra/opd_cpu.py": "7490909436859dc8a57eadd16a5aec5f6fe8e23a0798131516829b611ca7b572",
+        "research_infra/opd_study.py": "135bd06e717c67bd085f6f570b6e770f072b1f34225140f282df011631a150d9",
+        "research_infra/ppo_cpu.py": "077dafd1fde7b9e6c1af27bd7302ce13700422800e146239c49d8755b2b44d4a",
+        "research_infra/preference_study.py": "96c4bf0c8a57c4552d82ca1a5bd9087f8be07e4b48daccdd546a2b9107740f65",
+        "research_infra/prompts.py": "15a0667bb20c6e89d02520fce72faeaf1396d15c9a43ee9d26267b7bf6a9c749",
+        "research_infra/replay.py": "cd9bee24ceed938299092ad06f377f45cf6066be532fa0b9beec580b79eec91d",
+        "research_infra/rewards.py": "c9ff80636ceb4a39538f6cec7e791fe576fbf5df224f787e576251324763a9a4",
+        "research_infra/rsft_candidates.py": "9d58969351b1b723ee9b251ba29240832c1417c8365f7b7e3744b665e5f3591c",
+        "research_infra/rsft_fit.py": "5f2b60413982ee61da1ff7de81ae1756242a90d523f10f21ff3d93c57edb1988",
+        "research_infra/rsft_study.py": "952e78b3f38ab581a76936b9ba776c5991cc49caf018e294dc17f629a2045081",
+        "research_infra/sft_counter.py": "ccc0f6bcf1dce251feeae37f45099e7ca71b4536af756c34f36d0fa01b2918ba",
+        "research_infra/sft_lm.py": "ebed7db3617f30684cda1b85e33f5bccd6c075997e418e7b4d30257c06b753b2",
+        "research_infra/sft_mixture.py": "fb43e05fced5700621cf4a751f686228bff4b853ed1879caa3f4d20c6f6b4ff8",
+        "research_infra/sft_token_evidence.py": "8d5d748fbe91da0cd98d7ad3144aeee86151671e95283e48f14a32647c2a9f8b",
+        "research_infra/studies.py": "306d38c708270356c776e034868226f2fb96eb8223a8119fda065c89c9573566",
+        "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+        "research_infra/tracker.py": "c9b717cba1c7afad2a954f5f9ef50b373ad5b83171ba42f64777dd5d8e2a0914",
+        "research_infra/training.py": "4f56e77e7c3c70351b65a7000ddbf5c4d401eed6568863073de898dbd0c725e3",
+        "research_infra/training_demo.py": "ae3e851b725265a4dadd70ebab28decff82fb362aabfcb72f1f4811878f2523d",
+        "research_infra/trajectory.py": "e3a5a5aa55fe15acafb6b44be1e78913fe774ba59b256ba65ba5b14e32aa6646",
+        "src/evaluation/db_diff.py": "850a56f166182d252bb0eb5af22a2625fad3d03fc413b71ac40afe893d2d4e46",
+        "src/rl/profiling.py": "df1e6e3bf2f1be79ceb5cca98a835ee02c8bc4e86d8dfb23d32c36d29cdaf0d4",
+        "src/rl/user_simulator_fail_fast.py": "5cea618c5d10b6e87bb4ef384836d565c8afb2474b0fc1426b94ec5de031300f",
+        "src/training/dirhash.py": "9180ed3a4f1e6a580509eca8a1591c6f7badf86a4c766864368229175191a683",
+        "src/training/run_retail_agentic_grpo.py": "8c581a4b221504ade020285073002c28b507d806905f094d9e7be9d425bda82e"
+      },
+      "python": "3.12.10",
+      "pydantic": "2.12.5",
+      "packages": {
+        "torch": "2.12.1",
+        "transformers": "4.57.3",
+        "safetensors": "0.8.0"
+      },
+      "source_archive_sha256": "4bb7ebf6ff81535d3181fb779bc0d6b3df03f55cd6a6e6eeaebe5dc39bd23a5d",
+      "study_config_sha256": "c1af003f478662a95661b136d86d5d9172ba74b7f4ce369081587a550bc3440f",
+      "workload": {
+        "callable": "__main__.run_comparison.<locals>.workload",
+        "source_sha256": "96c4bf0c8a57c4552d82ca1a5bd9087f8be07e4b48daccdd546a2b9107740f65"
+      }
+    },
+    "upstream_commit": null
+  },
+  "levels": {
+    "ppo": {
+      "training.method": "ppo"
+    },
+    "frozen_student": {
+      "training.method": "frozen_student"
+    },
+    "dpo": {
+      "training.method": "dpo"
+    }
+  },
+  "runs": [
+    {
+      "run_id": "322e949f65d74be2b99cf79842d07af2",
+      "variant": "ppo",
+      "seed": 11,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.004297849999299312,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2843876112075079,
+        "before.up_success_rate": 1.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.0031885833335157563,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.512732778276716,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 48,
+        "fresh_generated_tokens": 347,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 694,
+        "run.runtime_seconds": 0.8184593999976641,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "9f123ccd33905c3ab45b81430e1251b96a77780c92338d22d4619b0b9bc5b22a",
+      "result_sha256": "106b121e742a5f45311017b48b86d54428b750d43134c0242db906f70d74130a",
+      "artifacts": {
+        "updates.jsonl": "05c5be5ac0aaed706ce7a69e73d5f5845b6c48f3af32b851a39973983e1b477f",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "ab68f490987f52f3b652f839a5a1483cf6e258094f2943afc536d9f4d4e109f4",
+        "critic.safetensors": "7d994f430ba3837e60ee3fbbd9b41be0e59f438e4bff7ed24bdd1c58a3e616a0",
+        "training.json": "342ae1263b1a418a149a944c98dd3bf7f47eb6f5ca76141958157fcd955f3e74",
+        "before.json": "9826cc9f0d6e1ea8dbc6382b5a506de6fd0ccf02b76e1384cc88664b67b1b490",
+        "before.jsonl": "90ca5011e858367c952ae4ef9725e3aeeeb067c12adab15ce013d42d3d1d3004",
+        "after.json": "3c67b6e2440b6a1fa59586a14a5f1bb0a559095dfafb9d90bf364601752fd2a8",
+        "after.jsonl": "a98ca7ee14c4f450d6673b1190a952618b8b1c227ad532a6cf09797a4220b9ee"
+      }
+    },
+    {
+      "run_id": "464288a28d1c4ffbb664b18050671d5c",
+      "variant": "frozen_student",
+      "seed": 7,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.0033398333325749263,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.21290423756554,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 1.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.0033502916667202953,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.21290423756554,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 0,
+        "fresh_rollouts": 0,
+        "fresh_generated_tokens": 0,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 0,
+        "run.runtime_seconds": 6.874280700001691,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "16a5327506408ba43e12fcda84873ac932336fc3f0d8fbdf5d34bf3ae12706d8",
+      "result_sha256": "72aa1b4f34c2b2f1ad045eed98805fc87a3393238855c150db462c84480fc130",
+      "artifacts": {
+        "training.json": "522f6665b74e21a9721e8311a1249c111c259247a0aed56a94aae9a48256e23c",
+        "before.json": "232e347f2b855abdecb316146dfe2da6746b07345d2fc8d200278fbce3cced11",
+        "before.jsonl": "b61409150e9244537e3046759930898af634c1a49f7ee3bb38bccf7216b49118",
+        "after.json": "c4e3f8d2a9e7ab47856d0ddb4ff44aec5ec3510048e0ebe46ccb2a3f80b320be",
+        "after.jsonl": "7eb6802de4e073dff14e77dfe2e2d3d43ce78246ef30d6dfc09c3fb78f3a3299"
+      }
+    },
+    {
+      "run_id": "5ec6cf3ba2f74737b62a7942b4777d2b",
+      "variant": "frozen_student",
+      "seed": 11,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.003948208333288979,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2843876112075079,
+        "before.up_success_rate": 1.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.0038296999997934713,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2843876112075079,
+        "after.up_success_rate": 1.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 0.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 0,
+        "fresh_rollouts": 0,
+        "fresh_generated_tokens": 0,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 0,
+        "run.runtime_seconds": 0.19811140000092564,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "c56b629bb297822aaf5f17fe7d5f233a0bf4cc7bed726427a76d4be59a866926",
+      "result_sha256": "1a87868b7489169ac130b71806f45eaa79339d41eb4b9ce6a4c7d67530099506",
+      "artifacts": {
+        "training.json": "96bbb30c57dffcfeca04ee8eaead078c8e5e881aa4e647f544db35e444dbf1a6",
+        "before.json": "a7b3381eeb0c37e3c10e8593c53c72e99cd01ebdc1a1e8a292f94f26f71f0da5",
+        "before.jsonl": "0014b232c9001878343d190c026f707b61cefb074599b7ac1c69b702eae2e22e",
+        "after.json": "db8bbdba1e9b192fd674e920db47c2f067ba2ef3c77921f8b7115de7e08d4af8",
+        "after.jsonl": "ac4e83d6c53c3e89836a5a333cb1e3c3ff75351db2813563e0ee7b50bf057679"
+      }
+    },
+    {
+      "run_id": "60fb4e51b75d4b3485467ec22c0f4ac0",
+      "variant": "ppo",
+      "seed": 7,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.0033767666676188433,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.21290423756554,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 1.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.002625491666549351,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2371750899723597,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 48,
+        "fresh_generated_tokens": 337,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 674,
+        "run.runtime_seconds": 0.6611319000003277,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "16cfb71df5a88d498acdc9a566a471b81196e9d65ed813e26e309bb2dc4f5acd",
+      "result_sha256": "3c5ce74790dbd3430f52dc4d396ba551da83bd0860c82c40633ed8088f4edbf0",
+      "artifacts": {
+        "updates.jsonl": "d25956dc9cd69d0fa5ffe2e07056ccc5f5031937c815d67f645db77cfba8fab7",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "028d458ea5326ebbc51f8e88660b0c05960256d602b3cb5a4c3230ec303bc3e0",
+        "critic.safetensors": "bd5d8a033a17aa396307c40660476d5046a5bf4563245bbf2347a9ef517346fc",
+        "training.json": "b2f99c684b562c74003febe92e916ba947e8a44d1da0d6c963a382186a890d98",
+        "before.json": "a91a33bb0f1a155d675dc0fa1bd00840683d07bf2ffa268e8911a77a28722e83",
+        "before.jsonl": "ed26e108e8137c655a95d0e65acb44118614963f2675cb611adc2e065d9a3795",
+        "after.json": "ce6d6f87e0a7d072ae3457c56dd3853050ad3b45b3231729d64d2c94d081f705",
+        "after.jsonl": "f9f18fd1bdf4f6343c36ec361b0638fbfcdc49a4bc912278fd7b0b1e946bad67"
+      }
+    },
+    {
+      "run_id": "de8b557832e0497a9b735b661a905324",
+      "variant": "dpo",
+      "seed": 11,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.003892758334283523,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2843876112075079,
+        "before.up_success_rate": 1.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.004096924999733649,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2933586211431594,
+        "after.up_success_rate": 1.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 0.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 0,
+        "fresh_generated_tokens": 0,
+        "preference_pairs": 12,
+        "optimizer_response_token_exposures": 336,
+        "run.runtime_seconds": 0.3771753999972134,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "93fb13cbd7c00a91fda3db4d1a075f40a6726f1523e943534e7d93847ba3125a",
+      "result_sha256": "f8c805b7b9e731cb1552e00fcc6c5d2e942e446a1490a6530b3e60f89bd7a0a2",
+      "artifacts": {
+        "updates.jsonl": "4bf417f20e9d8948d933b9028589f97eabfea52b061d9e41c8188d7ed15e91f3",
+        "pairs.json": "716b75edcd763c99775d3a55f0b5d8a701b41153e43b5fe3dad643969bd5afe4",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "728aec495ef8adada804249a0713364ab24a07ecb495a3176d33697c9a08c99b",
+        "training.json": "bf8103a37c233577150f1b89c2d3800dd6b3474430105924e3b3dd7dd6fac9d7",
+        "before.json": "b37500846d706669e8d269db6d1f9f33a9ba47442521dae0084e5ad9eaf7a332",
+        "before.jsonl": "99cba905e55bce6e130f3f002d92812d60396e12926a9549876d88a4e6c375d9",
+        "after.json": "5f54e1f41abb8ac9b430f8d9f61711175c45bd0e20c7c630ca7111049afb20e9",
+        "after.jsonl": "a73cab6cdcfc0857464e6f9f28056d42029371beeb4628f40c9c5248e99aea43"
+      }
+    },
+    {
+      "run_id": "eba7672dd1b14c52ad1e8232f176d482",
+      "variant": "dpo",
+      "seed": 7,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.0038509833332985486,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.21290423756554,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 1.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.004135091667800832,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2258220173063732,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 0,
+        "fresh_generated_tokens": 0,
+        "preference_pairs": 12,
+        "optimizer_response_token_exposures": 336,
+        "run.runtime_seconds": 0.381752499997674,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "04caec9416efe01139d09792706738a950da7bc5d86c2bd8d569b944e56227a7",
+      "result_sha256": "cae69d6e4b7e11fd2662ceb23b662c39e41ad13b27db84b56b60fcd9f91af6e4",
+      "artifacts": {
+        "updates.jsonl": "2a2441d93faf9fd6aa0030ef23e9a1d0816af335a56558d03741ced9cec0194e",
+        "pairs.json": "d33cb5f2b68ffc47c79aa41417d23118cfc805723562f07a29a457fba9b2db05",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "55fddbc145aed414e4e898c7a53eb8a5cb736f80ae59c423981893213dcfd876",
+        "training.json": "86e68c3e4a2f84f81f9b20e73be8413a853c8ef24d14c5bba4315c155a270a8e",
+        "before.json": "7139921de9376bb169abd4d8928663c16fb796d8af6dec7b419940e3ce6dc8c0",
+        "before.jsonl": "1a34b6289afdb0418bf1cff99f373512472ee2fe67d42234403dbd1c3595d44c",
+        "after.json": "ec03a681b670b8578e8b19ac05c727cdf953880e74011dd8e590f9ce9af8b9a5",
+        "after.jsonl": "ccd9be99a8a053b031af6dfc73e8fe0aab325080c4c7e3373e68ca448e7db46f"
+      }
+    }
+  ],
+  "statistics": [
+    {
+      "variant": "dpo",
+      "metric": "after.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.00411600833376724,
+      "sample_sd": 2.6987909805600714e-05,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.00411600833376724
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.2595903192247664,
+      "sample_sd": 0.0477555905513009,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.2595903192247664
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "after.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0038718708337910357,
+      "sample_sd": 2.953938648054998e-05,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0038718708337910357
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.248645924386524,
+      "sample_sd": 0.050546378244327124,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.248645924386524
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "dpo",
+      "metric": "before.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "dpo",
+      "metric": "fresh_generated_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "dpo",
+      "metric": "fresh_rollouts",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "dpo",
+      "metric": "optimizer_response_token_exposures",
+      "n": 2,
+      "runs": 2,
+      "mean": 336,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 336
+    },
+    {
+      "variant": "dpo",
+      "metric": "optimizer_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "dpo",
+      "metric": "preference_pairs",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "dpo",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "dpo",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.3794639499974437,
+      "sample_sd": 0.003236498448494663,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.3794639499974437
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.003589995833256883,
+      "sample_sd": 0.00033899288327338177,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.003589995833256883
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.248645924386524,
+      "sample_sd": 0.050546378244327124,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.248645924386524
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "after.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0036440208329319526,
+      "sample_sd": 0.0004301860885092772,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0036440208329319526
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.248645924386524,
+      "sample_sd": 0.050546378244327124,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.248645924386524
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "before.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "fresh_generated_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "fresh_rollouts",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "optimizer_response_token_exposures",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "optimizer_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "preference_pairs",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "frozen_student",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 3.5361960500013083,
+      "sample_sd": 4.720764584379987,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 3.5361960500013083
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.002907037500032554,
+      "sample_sd": 0.0003981659361415822,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.002907037500032554
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.3749539341245378,
+      "sample_sd": 0.19484871000809928,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.3749539341245378
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "after.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0038373083334590774,
+      "sample_sd": 0.0006513042698691574,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0038373083334590774
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.248645924386524,
+      "sample_sd": 0.050546378244327124,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.248645924386524
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "ppo",
+      "metric": "before.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "ppo",
+      "metric": "fresh_generated_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 342,
+      "sample_sd": 7.0710678118654755,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 342
+    },
+    {
+      "variant": "ppo",
+      "metric": "fresh_rollouts",
+      "n": 2,
+      "runs": 2,
+      "mean": 48,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 48
+    },
+    {
+      "variant": "ppo",
+      "metric": "optimizer_response_token_exposures",
+      "n": 2,
+      "runs": 2,
+      "mean": 684,
+      "sample_sd": 14.142135623730951,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 684
+    },
+    {
+      "variant": "ppo",
+      "metric": "optimizer_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "ppo",
+      "metric": "preference_pairs",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "ppo",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "ppo",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.7397956499989959,
+      "sample_sd": 0.11124734211524312,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.7397956499989959
+    }
+  ]
+}

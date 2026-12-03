@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from src.badcases.store import CaseStore
-from src.harness.evidence_adapter import adapt_source
+from evaluation.evidence_adapter import adapt_source
 
 
 ROOT = Path(__file__).resolve().parents[1]

@@ -1,0 +1,29 @@
+{
+  "schema_version": "episode-text-loopback-check-v1",
+  "provider_calls": 3,
+  "scope": "127.0.0.1",
+  "input_payload_sha256": "CA74BA04A5147DDDAE5CF63FFDF0F36AA69CE8E49F20A66D1C42B336F06F3705",
+  "plain_response_sha256": "BE924D66CD1A124F775207EE53C859F8A113A687DD57D366F72EEE37B2DFF14D",
+  "json_response_sha256": "5864707F02C0986F6565EB793FB912AE14338D888D176AF684603A628F45F2C6",
+  "episodes_with_whole_text": 3,
+  "aligned_tokens": 0,
+  "plain_reported_model": null,
+  "json_reported_model": "fixture-rev1",
+  "bound_source_episode_digests": [
+    "1212121212121212121212121212121212121212121212121212121212121212",
+    "3434343434343434343434343434343434343434343434343434343434343434",
+    "5656565656565656565656565656565656565656565656565656565656565656"
+  ],
+  "same_payload_different_episode_bindings": true,
+  "json_server_echo_validated": true,
+  "command": "python experiments/20261201_episode_teacher_v1/verify_loopback.py",
+  "packages": {
+    "httpx": "0.28.1"
+  },
+  "sources_sha256": {
+    "research_infra/episode_teacher.py": "6582f59cc9f9c0651ab266e81de0f8621b911064fefda4ee9025d9cf120942d0",
+    "research_infra/http_teacher.py": "8748b5a4b9f98d35c1c9174e669419ad26d66d663cea197e8ac4ecf18bd5556a",
+    "tests/test_episode_teacher.py": "7ace416e93277f18b8c2a1e58ab96d7e4844a854298709f41f60aed4a5e68c13",
+    "experiments/20261201_episode_teacher_v1/verify_loopback.py": "b710cb572569ac178638b7546859cec564207e0df47ea5cfbc2bf560fb58b2d7"
+  }
+}

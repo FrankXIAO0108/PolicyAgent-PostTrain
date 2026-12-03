@@ -1,0 +1,107 @@
+{
+  "rows": [
+    {
+      "data_type": "action",
+      "difficulty": "medium",
+      "group_ids": [],
+      "id": "s3",
+      "input": "Counter 5, target 3.",
+      "quality": 1.0,
+      "split": "TRAIN",
+      "target": "add -2",
+      "task_id": "train-3",
+      "source": "signed@v1"
+    },
+    {
+      "data_type": "action",
+      "difficulty": "easy",
+      "group_ids": [],
+      "id": "s2",
+      "input": "Counter 3, target 4.",
+      "quality": 1.0,
+      "split": "TRAIN",
+      "target": "add 1",
+      "task_id": "train-2",
+      "source": "short@v1"
+    }
+  ],
+  "report": {
+    "schema_version": 1,
+    "seed": 13,
+    "mode": "manual",
+    "size": 2,
+    "weights": {
+      "short@v1": 0.5,
+      "signed@v1": 0.5
+    },
+    "effective_weights": {
+      "short@v1": 0.5,
+      "signed@v1": 0.5
+    },
+    "sources": {
+      "short@v1": {
+        "source": "short@v1",
+        "kind": "synthetic",
+        "version_sha256": "eab1a8da3f9926cad34f2697936b63822cd7a7d059b70cd6ae5eea93367b1446",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      },
+      "signed@v1": {
+        "source": "signed@v1",
+        "kind": "synthetic",
+        "version_sha256": "3f35154ab44fa6c161b7cf305a325d470bcbf6d165acfc2d88bc7e11d6a33464",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      }
+    },
+    "by_source": {
+      "short@v1": {
+        "raw": 2,
+        "train": 2,
+        "deduplicated": 2,
+        "eligible": 2,
+        "sampled": 1,
+        "sequence_tokens": 26,
+        "supervised_tokens": 5,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5
+      },
+      "signed@v1": {
+        "raw": 1,
+        "train": 1,
+        "deduplicated": 1,
+        "eligible": 1,
+        "sampled": 1,
+        "sequence_tokens": 27,
+        "supervised_tokens": 6,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5
+      }
+    },
+    "by_type": {
+      "action": {
+        "raw": 3,
+        "train": 3,
+        "deduplicated": 3,
+        "eligible": 3,
+        "sampled": 2,
+        "sequence_tokens": 53,
+        "supervised_tokens": 11,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 1.0
+      }
+    },
+    "min_quality": null,
+    "difficulties": null,
+    "data_types": null,
+    "selected_sha256": "1c95f64de2693d9a0dadb957b3aab4b867853bd8187886acdbb8f9de7f4802e5",
+    "tokenizer_id": "synthetic-utf8-bytes-v1",
+    "max_sequence_tokens": null,
+    "sampled_sequence_tokens": 53,
+    "sampled_supervised_tokens": 11,
+    "actual_training_tokens": null,
+    "actual_supervised_tokens": null
+  }
+}

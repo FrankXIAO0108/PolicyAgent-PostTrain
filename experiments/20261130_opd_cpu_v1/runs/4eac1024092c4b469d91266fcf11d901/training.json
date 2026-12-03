@@ -1,0 +1,31 @@
+{
+  "student_initial_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+  "student_final_sha256": "85873cae93ec2dd9c715d905291dc1051ab1ddef3c920764aaad31ae0c5627c0",
+  "teacher_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+  "source_pair": {
+    "teacher": {
+      "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+      "variant": "balanced",
+      "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+      "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "files": {
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+      }
+    },
+    "student": {
+      "run_id": "389ae2101ce343968fc4373cc7924b9c",
+      "variant": "up_heavy",
+      "result_sha256": "1761e001b480c026012c603f57aba52f6b7ec7c84df3a397fdd97b5fced8644d",
+      "weights_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+      "files": {
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "eea34a07215d741421afe9ae55b9118a6a4d7f0bf002acce0aaf42ae3db68e33"
+      }
+    }
+  },
+  "checkpoint": "checkpoint",
+  "algorithm": "on_policy_forward_kl"
+}

@@ -1,0 +1,160 @@
+{
+  "initial_sha256": "0244d3147d3bd4274eab5e1f2e34011bb2dc5b3d6d3534e230a1652d6de77c9e",
+  "final_sha256": "2dc9b18a6642eea9c9968379dbda6425b0897909602621a847d7d9ba182d669e",
+  "optimizer_step_losses": [
+    5.535815715789795,
+    5.177607536315918,
+    4.968826770782471,
+    4.79046106338501,
+    4.615128993988037,
+    4.4607343673706055,
+    4.29815673828125,
+    4.133389472961426,
+    3.9702508449554443,
+    3.8090834617614746,
+    3.64703369140625,
+    3.4853909015655518,
+    3.3219802379608154,
+    3.1604766845703125,
+    3.002575397491455,
+    2.848562717437744,
+    2.7008883953094482,
+    2.5590736865997314,
+    2.4244771003723145,
+    2.2973239421844482,
+    2.176884889602661,
+    2.0648906230926514,
+    1.957556962966919,
+    1.857564926147461,
+    1.765020489692688,
+    1.6804779767990112,
+    1.5942342281341553,
+    1.5131027698516846,
+    1.441442847251892,
+    1.3746159076690674,
+    1.3023008108139038,
+    1.2346830368041992
+  ],
+  "mixture": {
+    "schema_version": 1,
+    "seed": 11,
+    "mode": "manual",
+    "size": 16,
+    "weights": {
+      "up@v1": 1,
+      "down@v1": 1,
+      "eval@v1": 0
+    },
+    "effective_weights": {
+      "up@v1": 1,
+      "down@v1": 1,
+      "eval@v1": 0
+    },
+    "sources": {
+      "down@v1": {
+        "source": "down@v1",
+        "kind": "synthetic",
+        "version_sha256": "57a13c32010971d221c7970f7fa8e21a77c7271e75e3843bee70fc13a8fdf25b",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      },
+      "eval@v1": {
+        "source": "eval@v1",
+        "kind": "synthetic",
+        "version_sha256": "18701302e09b78bde2eb2b6eeb498fad662625a06c9ccb3bea1e647ee3a46cff",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      },
+      "up@v1": {
+        "source": "up@v1",
+        "kind": "synthetic",
+        "version_sha256": "e0b476f37f15e7c0ad5324a0e7a9d2307883626e32d2fee137ff1a7837f643d1",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      }
+    },
+    "by_source": {
+      "down@v1": {
+        "raw": 8,
+        "train": 8,
+        "deduplicated": 8,
+        "eligible": 8,
+        "sampled": 8,
+        "sequence_tokens": 240,
+        "supervised_tokens": 56,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1920,
+        "actual_supervised_tokens": 448
+      },
+      "eval@v1": {
+        "raw": 12,
+        "train": 0,
+        "deduplicated": 0,
+        "eligible": 0,
+        "sampled": 0,
+        "eligible_fraction_of_train": null,
+        "sample_fraction": 0.0
+      },
+      "up@v1": {
+        "raw": 8,
+        "train": 8,
+        "deduplicated": 8,
+        "eligible": 8,
+        "sampled": 8,
+        "sequence_tokens": 240,
+        "supervised_tokens": 56,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1920,
+        "actual_supervised_tokens": 448
+      }
+    },
+    "by_type": {
+      "down": {
+        "raw": 14,
+        "train": 8,
+        "deduplicated": 8,
+        "eligible": 8,
+        "sampled": 8,
+        "sequence_tokens": 240,
+        "supervised_tokens": 56,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1920,
+        "actual_supervised_tokens": 448
+      },
+      "up": {
+        "raw": 14,
+        "train": 8,
+        "deduplicated": 8,
+        "eligible": 8,
+        "sampled": 8,
+        "sequence_tokens": 240,
+        "supervised_tokens": 56,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1920,
+        "actual_supervised_tokens": 448
+      }
+    },
+    "min_quality": null,
+    "difficulties": null,
+    "data_types": null,
+    "selected_sha256": "e418f9b6ee8836d42ee69890ff56df4fcb557f0e79a6b590a5ba6b0e1aa24553",
+    "tokenizer_id": "utf8-byte-sft-v1",
+    "max_sequence_tokens": null,
+    "sampled_sequence_tokens": 480,
+    "sampled_supervised_tokens": 112,
+    "actual_training_tokens": 3840,
+    "actual_supervised_tokens": 896,
+    "clean_selected_sha256": "e418f9b6ee8836d42ee69890ff56df4fcb557f0e79a6b590a5ba6b0e1aa24553",
+    "training_run_id": "4b45ca59d24a44e78ab8ab5cbf90ff23",
+    "training_log_sha256": "931f5184c5a4ad037ec80646a4664867c019d26585eddc7e656bc35d7b9d6b5c",
+    "training_tokenizer_id": "utf8-byte-sft-v1",
+    "consumed_microbatches": 32
+  }
+}

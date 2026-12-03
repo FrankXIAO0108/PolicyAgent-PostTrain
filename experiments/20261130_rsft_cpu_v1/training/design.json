@@ -1,0 +1,133 @@
+{
+  "study": "Execution-filtered rejection sampling on a CPU counter student",
+  "kind": "training_algorithm",
+  "hypothesis": "Fine-tuning on verified student samples changes greedy execution on fresh counter tasks.",
+  "settings": {
+    "model": {
+      "device": "cpu",
+      "architecture": "GPT2LMHeadModel",
+      "source_models_by_seed": {
+        "7": {
+          "student": {
+            "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+            "variant": "balanced",
+            "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+            "weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+            }
+          }
+        },
+        "11": {
+          "student": {
+            "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+            "variant": "balanced",
+            "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+            "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+            }
+          }
+        }
+      }
+    },
+    "dataset": {
+      "pools": {
+        "7": {
+          "file": "pools/seed-7.jsonl",
+          "sha256": "edaa4ee07ce93c186c0eac9f3bb9b4aad22363ff22cab23dde5b85c8d4b33097",
+          "selected_sha256": "12e534c3e6c5c4b176532df95a2256a97f5d2f49a52954c825e2971daf6f9681",
+          "source_run_id": "2b7c178fd89e42e48094bd95fea43e77",
+          "source_weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3"
+        },
+        "11": {
+          "file": "pools/seed-11.jsonl",
+          "sha256": "48f7173739a0d6b3dedc68540ae97aa65b9c81d28fb3326ada8054b14bcbbdb3",
+          "selected_sha256": "6fb167d79cef85cc85f0851cd02ab022eb80fac53cb0eb6aa0aacd92b921602b",
+          "source_run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+          "source_weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178"
+        }
+      },
+      "rollout_initials": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ],
+      "eval_initials": [
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "held_out_sha256": "dab63d92ce7db095d067529d476e69e743a7149cf1591665bbdfe71a81019026",
+      "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361"
+    },
+    "prompt": {
+      "generator": "counter-sft-v1",
+      "codec": "utf8-byte-sft-v1"
+    },
+    "training": {
+      "method": "frozen_student",
+      "optimizer": "AdamW",
+      "weight_decay": 0,
+      "unique_rows": 6,
+      "selection": "seeded uniform selection after per-prompt emitted-token deduplication",
+      "batch_size": 2,
+      "epochs": 3,
+      "learning_rate": 0.0005
+    },
+    "sampling": {
+      "candidates_per_prompt": 16,
+      "temperature": 0.25,
+      "max_new_tokens": 8
+    },
+    "reward": "1 for verified EOS-terminated action reaching the target state, else 0; retain score 1",
+    "evaluation": {
+      "decode": "unconstrained greedy",
+      "max_new_tokens": 8,
+      "oracle": "counter final state"
+    },
+    "environment": "in_memory_counter",
+    "tools": [
+      "add"
+    ],
+    "task_ids": [
+      "up-70",
+      "down-70",
+      "up-71",
+      "down-71",
+      "up-72",
+      "down-72",
+      "up-73",
+      "down-73",
+      "up-74",
+      "down-74",
+      "up-75",
+      "down-75"
+    ]
+  },
+  "factors": [
+    "training.method"
+  ],
+  "seeds": [
+    7,
+    11
+  ],
+  "variants": {
+    "frozen_student": {
+      "training.method": "frozen_student"
+    },
+    "execution_rsft": {
+      "training.method": "execution_rsft"
+    }
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "study": "CPU DPO and PPO from a common counter student",
+  "kind": "training_algorithm",
+  "hypothesis": "Each training recipe can change instruction-conditioned tool execution from a common policy.",
+  "settings": {
+    "model": {
+      "device": "cpu",
+      "student_by_seed": {
+        "7": {
+          "student": {
+            "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+            "variant": "balanced",
+            "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+            "weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+            }
+          }
+        },
+        "11": {
+          "student": {
+            "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+            "variant": "balanced",
+            "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+            "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+            }
+          }
+        }
+      },
+      "architecture": "GPT2LMHeadModel"
+    },
+    "dataset": {
+      "offline_pools": {
+        "7": {
+          "pool_file": "pools/seed-7.jsonl",
+          "pool_sha256": "edaa4ee07ce93c186c0eac9f3bb9b4aad22363ff22cab23dde5b85c8d4b33097",
+          "examined_candidates": 192,
+          "selection_sha256": "68a63c382b217108b5e78634d501eed7dbc8d5e5fd9ceb2e6f20e9a863f1778b"
+        },
+        "11": {
+          "pool_file": "pools/seed-11.jsonl",
+          "pool_sha256": "48f7173739a0d6b3dedc68540ae97aa65b9c81d28fb3326ada8054b14bcbbdb3",
+          "examined_candidates": 192,
+          "selection_sha256": "d217f0896ae5dc093ad033267fdad7089aae6259075f4b6a5580dba8119de49c"
+        }
+      },
+      "pool_comparison_sha256": "d809ecee25f99474d2f51766cd7c96698dc9026d3a56c23165d792209d2b45e2",
+      "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+      "train_tasks": [
+        {
+          "task_id": "up-50",
+          "input": "raise counter from 50",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 50,
+            "goal": 51
+          }
+        },
+        {
+          "task_id": "down-50",
+          "input": "lower counter from 50",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 50,
+            "goal": 49
+          }
+        },
+        {
+          "task_id": "up-51",
+          "input": "raise counter from 51",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 51,
+            "goal": 52
+          }
+        },
+        {
+          "task_id": "down-51",
+          "input": "lower counter from 51",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 51,
+            "goal": 50
+          }
+        },
+        {
+          "task_id": "up-52",
+          "input": "raise counter from 52",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 52,
+            "goal": 53
+          }
+        },
+        {
+          "task_id": "down-52",
+          "input": "lower counter from 52",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 52,
+            "goal": 51
+          }
+        },
+        {
+          "task_id": "up-53",
+          "input": "raise counter from 53",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 53,
+            "goal": 54
+          }
+        },
+        {
+          "task_id": "down-53",
+          "input": "lower counter from 53",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 53,
+            "goal": 52
+          }
+        },
+        {
+          "task_id": "up-54",
+          "input": "raise counter from 54",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 54,
+            "goal": 55
+          }
+        },
+        {
+          "task_id": "down-54",
+          "input": "lower counter from 54",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 54,
+            "goal": 53
+          }
+        },
+        {
+          "task_id": "up-55",
+          "input": "raise counter from 55",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 55,
+            "goal": 56
+          }
+        },
+        {
+          "task_id": "down-55",
+          "input": "lower counter from 55",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 55,
+            "goal": 54
+          }
+        }
+      ],
+      "eval_initials": [
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "held_out_sha256": "df43ffe7237a3444cee1e3b68f0157c2e08f9d43519c51b421ca7305900e8b2f"
+    },
+    "prompt": {
+      "generator": "counter-sft-v1",
+      "codec": "utf8-byte-sft-v1"
+    },
+    "training": {
+      "method": "frozen_student",
+      "dpo": {
+        "pair_budget": 12,
+        "batch_size": 4,
+        "epochs": 2,
+        "beta": 0.1
+      },
+      "ppo": {
+        "rounds": 3,
+        "batch_size": 4,
+        "samples_per_prompt": 4,
+        "update_epochs": 2,
+        "temperature": 0.25,
+        "clip": 0.2,
+        "value_coefficient": 0.5
+      },
+      "optimizer": "AdamW",
+      "learning_rate": 0.0005,
+      "weight_decay": 0
+    },
+    "sampling": {
+      "dpo": "archived pairs",
+      "ppo": "fresh temperature-scaled categorical sequences",
+      "max_new_tokens": 8
+    },
+    "reward": "counter execution; DPO confirmed opposite outcomes; PPO terminal +1/-1",
+    "evaluation": {
+      "decode": "unconstrained greedy",
+      "oracle": "final counter value",
+      "max_new_tokens": 8
+    },
+    "environment": "in_memory_counter",
+    "tools": [
+      "add"
+    ],
+    "task_ids": [
+      "up-90",
+      "down-90",
+      "up-91",
+      "down-91",
+      "up-92",
+      "down-92",
+      "up-93",
+      "down-93",
+      "up-94",
+      "down-94",
+      "up-95",
+      "down-95"
+    ]
+  },
+  "seeds": [
+    7,
+    11
+  ],
+  "factors": [
+    "training.method"
+  ],
+  "variants": {
+    "frozen_student": {
+      "training.method": "frozen_student"
+    },
+    "dpo": {
+      "training.method": "dpo"
+    },
+    "ppo": {
+      "training.method": "ppo"
+    }
+  }
+}

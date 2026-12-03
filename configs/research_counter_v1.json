@@ -1,0 +1,27 @@
+{
+  "schema_version": "counter-study-v1",
+  "study": "Counter prompt ablation",
+  "hypothesis": "The scripted policy reaches a wider range of integer targets when it reads the verify-delta instruction.",
+  "seeds": [7, 11],
+  "template": {
+    "version": "counter-prompt-v1",
+    "base": "Read the counter and add the delta needed to reach the target.",
+    "components": {"verify": "[verify-delta] Calculate the target minus the observed value."}
+  },
+  "variants": {"baseline": [], "verify": ["verify"]},
+  "tasks": [
+    {"id": "plus-one", "initial": 1, "target": 2},
+    {"id": "plus-three", "initial": 2, "target": 5}
+  ],
+  "datasets": {
+    "short": [
+      {"id": "s1", "task_id": "train-1", "input": "Counter 0, target 1.", "target": "add 1", "data_type": "action", "difficulty": "easy", "quality": 1.0},
+      {"id": "s2", "task_id": "train-2", "input": "Counter 3, target 4.", "target": "add 1", "data_type": "action", "difficulty": "easy", "quality": 1.0}
+    ],
+    "signed": [
+      {"id": "s3", "task_id": "train-3", "input": "Counter 5, target 3.", "target": "add -2", "data_type": "action", "difficulty": "medium", "quality": 1.0}
+    ]
+  },
+  "mixture": {"weights": {"short@v1": 0.5, "signed@v1": 0.5}, "size": 2, "seed": 13, "mode": "manual"},
+  "reward_weights": {"task_completion": 1.0, "state_consistency": 1.0}
+}

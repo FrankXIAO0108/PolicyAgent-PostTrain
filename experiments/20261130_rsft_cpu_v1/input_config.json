@@ -1,0 +1,16 @@
+{
+  "schema_version": "counter-rsft-study-v1",
+  "source_study": "../experiments/20261130_sft_mixture_cpu",
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "student_variant": "balanced",
+  "seeds": [7, 11],
+  "rollout_initials": [50, 51, 52, 53, 54, 55],
+  "eval_initials": [70, 71, 72, 73, 74, 75],
+  "candidates_per_prompt": 16,
+  "temperature": 0.25,
+  "max_new_tokens": 8,
+  "train_examples": 6,
+  "batch_size": 2,
+  "epochs": 3,
+  "learning_rate": 0.0005
+}

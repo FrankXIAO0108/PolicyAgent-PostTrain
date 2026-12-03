@@ -1,0 +1,26 @@
+{
+  "schema_version": "research-run-v1",
+  "run_id": "cb0de9a99ddc438f98e5aacffe26cc74",
+  "status": "COMPLETED",
+  "manifest_sha256": "df5ca708866ceb02f93724e0c3316d330af6706ce1f8645ddf3458346ba22be0",
+  "metrics": {
+    "action_tokens": 12,
+    "observation_tokens": 24,
+    "mean_reward": 0.75,
+    "objective_loss": -6.938893903907228e-17,
+    "logit_before": 0.0,
+    "logit_after": 0.005858203359328134
+  },
+  "artifacts": {
+    "training/config.json": "3d5b9073c92401eb3e8267132260399695e3b378716b3e566e8f30d0f27c2fa2",
+    "training/raw_group.json": "bb849596bd646e75e46df43eba446f5ccb0142dfee92ac03cedde214e352c364",
+    "training/tokens.json": "bd4673bd3fd246feb8fe6fb52a413de9eca1a5797357ae1415aae75dfae4ac62",
+    "training/events.jsonl": "919e7ced2b4fdfb633fc723c21df267a3a466223816cff9b1ae2995cfff74833",
+    "training/summary.json": "f1bca4c992e7f85b77be9fe953501fef4f0110d7f1cfc323321fafe06c82b2e2"
+  },
+  "runtime_seconds": 0.38238790000468725,
+  "cost_usd": 0.0,
+  "finished_at": "2026-11-30T12:32:13.042141+00:00",
+  "error_type": null,
+  "result_sha256": "88c25fee581eae029cff199a9aff214a3319e1e7005c39e360b6d26c695cab55"
+}

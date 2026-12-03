@@ -1,0 +1,2236 @@
+{
+  "schema_version": "research-comparison-v1",
+  "design": {
+    "study": "Counter PPO training reward",
+    "kind": "reward",
+    "hypothesis": "Adding execution feedback changes the training signal on valid wrong-direction actions.",
+    "factors": [
+      "reward.recipe"
+    ],
+    "controls": {
+      "dataset": {
+        "train_tasks": [
+          {
+            "task_id": "up-56",
+            "input": "raise counter from 56",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 56,
+              "goal": 57
+            }
+          },
+          {
+            "task_id": "down-56",
+            "input": "lower counter from 56",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 56,
+              "goal": 55
+            }
+          },
+          {
+            "task_id": "up-57",
+            "input": "raise counter from 57",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 57,
+              "goal": 58
+            }
+          },
+          {
+            "task_id": "down-57",
+            "input": "lower counter from 57",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 57,
+              "goal": 56
+            }
+          },
+          {
+            "task_id": "up-58",
+            "input": "raise counter from 58",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 58,
+              "goal": 59
+            }
+          },
+          {
+            "task_id": "down-58",
+            "input": "lower counter from 58",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 58,
+              "goal": 57
+            }
+          },
+          {
+            "task_id": "up-59",
+            "input": "raise counter from 59",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 59,
+              "goal": 60
+            }
+          },
+          {
+            "task_id": "down-59",
+            "input": "lower counter from 59",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 59,
+              "goal": 58
+            }
+          },
+          {
+            "task_id": "up-60",
+            "input": "raise counter from 60",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 60,
+              "goal": 61
+            }
+          },
+          {
+            "task_id": "down-60",
+            "input": "lower counter from 60",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 60,
+              "goal": 59
+            }
+          },
+          {
+            "task_id": "up-61",
+            "input": "raise counter from 61",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 61,
+              "goal": 62
+            }
+          },
+          {
+            "task_id": "down-61",
+            "input": "lower counter from 61",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 61,
+              "goal": 60
+            }
+          }
+        ],
+        "eval_initials": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "held_out_sha256": "c9b36d35e9b2b9ce92954f9d3b81805a446918fb96dc4bcabe6029fc62702111",
+        "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361"
+      },
+      "model": {
+        "device": "cpu",
+        "student_by_seed": {
+          "7": {
+            "student": {
+              "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+              "variant": "balanced",
+              "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+              "weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+              "files": {
+                "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+                "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+                "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+              }
+            }
+          },
+          "11": {
+            "student": {
+              "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+              "variant": "balanced",
+              "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+              "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+              "files": {
+                "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+                "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+                "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+              }
+            }
+          }
+        },
+        "architecture": "GPT2LMHeadModel"
+      },
+      "prompt": {
+        "generator": "counter-sft-v1",
+        "codec": "utf8-byte-sft-v1"
+      },
+      "training": {
+        "method": "ppo",
+        "optimizer": "AdamW",
+        "learning_rate": 0.0005,
+        "rounds": 3,
+        "batch_size": 4,
+        "samples_per_prompt": 4,
+        "update_epochs": 2,
+        "temperature": 0.25,
+        "clip": 0.2,
+        "value_coefficient": 0.5
+      },
+      "sampling": {
+        "decoder": "fresh temperature-scaled categorical",
+        "max_new_tokens": 8
+      },
+      "evaluation": {
+        "decode": "unconstrained greedy",
+        "oracle": "counter final state"
+      },
+      "reward": {
+        "scale": "signed-unit-v1"
+      },
+      "environment": "in_memory_counter",
+      "tools": [
+        "add"
+      ],
+      "task_ids": [
+        "up-84",
+        "down-84",
+        "up-85",
+        "down-85",
+        "up-86",
+        "down-86",
+        "up-87",
+        "down-87",
+        "up-88",
+        "down-88",
+        "up-89",
+        "down-89"
+      ]
+    },
+    "source": {
+      "project_commit": "53a733f214a63eac3ff5218670bfab7eaeb4da02",
+      "source_sha256": {
+        "contracts/__init__.py": "3ed11c1d6476cb07a15e4851a8d84e5234f0c06a0537dc24701c34277773e001",
+        "contracts/api_budget.py": "03c23f92a6452dde53e85163060725be4efaf57fb51ca374eeb2d548ec832cc7",
+        "contracts/consent.py": "2a5d10fb2103401d1100cff64f03e5b1d5ed192905f830682c1662dabda27a7f",
+        "contracts/episode.py": "0b26e354e8704df817b3af090d0f6986dc0bb1f6f02d13fae21fa3782ca37d1f",
+        "contracts/json_io.py": "d5579a3d2f84c40931804dbc28f8b6fcfed890f17004adce7d928f1f061575bc",
+        "contracts/model.py": "d253651a1153f04f05ea194eb53435a2ba27bf0333ae5987bd299a3124dac0e3",
+        "contracts/model_loading.py": "b14585634e306501efb5baf7f2eabaad779a76c7a12f754f537a6b74d35111cf",
+        "contracts/provenance.py": "76fd30351586adb27d1f1aa0de717989a6372296edf590aab4148ed43308ef9b",
+        "contracts/request_ledger.py": "952e92af30186128566dc092efefe791fe47ab18c1ec5ce3b535c3bcface2bdc",
+        "contracts/supervision.py": "29ef7efd0f0eb94a87e791556ecb877b63e494cca01e4fe56c36886af76853ee",
+        "contracts/tokenizer.py": "27b8ec4b7c8bf1f830fb65c70c8e3e5f9a5bb7664adea2af9ad5edf2184a5a13",
+        "contracts/tool_output.py": "91e195fdbdee0db9d6ae4b86c6637e3437a8217aabd675294f6cd7711496bb04",
+        "contracts/trace.py": "5fd489adac7f7f2f1ec23318eef0248f123b377bbc4befff8fe93b18895f3a4a",
+        "research_infra/__init__.py": "9fe2e254db8e430c271d459b3472517f26d2df5275f9397f150436f268e8bd70",
+        "research_infra/__main__.py": "789e5bba0ffea0b116116e5eb12450fd223d98dea003770fdbc266f48163ee34",
+        "research_infra/_artifact_io.py": "9b0c95a8ab1abd2fe383269b38118302fdb8629a454e7e7ea27e25b6bf152eb7",
+        "research_infra/_versions.py": "ee2718264d46c7721e6cb4693f6eec5d2f60f071b9c1f8268f8863533949d0e8",
+        "research_infra/analysis.py": "c5ab5fd2949e830978f748dbb19b6652ef0176bdda3f3a994cd0d0af5c8c5d93",
+        "research_infra/checkpoints.py": "a800b457151b9594a92c07d27c7c0bb9d6caf02fb7005a9fe9cb11ce91d0e04c",
+        "research_infra/counter_sources.py": "3731b8c2f681b1a22fa6cb7f387d0b909594f473fd560f7f1775a6086a690319",
+        "research_infra/credit.py": "55990b6e4daf1ccdc0eb346874e5612c6f7f953c62f026c5b4f60b141a98f0aa",
+        "research_infra/credit_study.py": "53fa6aa2c2fc774ff061b7d242eea573ac9699560c087198013cd98b537d9bc1",
+        "research_infra/datasets.py": "385cb02d50217f49851c7c8757dd36a2285415ec4d56fbf51967aa32c49a1d52",
+        "research_infra/demo.py": "9c1f36afcb8aca1f04cc7b83b7890253c4da52c26ddaac130980f54ab1a290a2",
+        "research_infra/dpo_cpu.py": "c72b7546ea2d15978189241b7a82c38ed0f629cde179dbaf4a46aeb6259502d6",
+        "research_infra/episode_teacher.py": "6582f59cc9f9c0651ab266e81de0f8621b911064fefda4ee9025d9cf120942d0",
+        "research_infra/evaluation.py": "caf2445f8c83632cec226b5abb821b807329f4ce8fd94913706bb684a6b0b02c",
+        "research_infra/failures.py": "34184144ccbdedb005dabe6d2b8bbeb4ac2b4a3c127aed7a31ea70148b879e9f",
+        "research_infra/goalbench_trajectory.py": "bc4dc3ff23b1b61eb806678804a62980166b890f49a9a8ed61f43db88e67b9cc",
+        "research_infra/http_teacher.py": "8748b5a4b9f98d35c1c9174e669419ad26d66d663cea197e8ac4ecf18bd5556a",
+        "research_infra/local_teacher.py": "7ba14acd990eff4483c8336c585e6a89a6bd8d09519c869c3d5b96390e97dbaf",
+        "research_infra/opd_cpu.py": "1f664a057171872ef1f33d10fb0ea534867711815b36cb7adae6e45ce21c6899",
+        "research_infra/opd_study.py": "135bd06e717c67bd085f6f570b6e770f072b1f34225140f282df011631a150d9",
+        "research_infra/ppo_cpu.py": "0a913c599f0ad6c432762ad4eb4e469f94f61a3a37dc675fff0467dabe66f6b4",
+        "research_infra/ppo_reward_study.py": "4b30e3c428e38daa47b0060ff405aa38c9dfbcd09e4a9ba7d3d466b2f5fac548",
+        "research_infra/preference_study.py": "96c4bf0c8a57c4552d82ca1a5bd9087f8be07e4b48daccdd546a2b9107740f65",
+        "research_infra/prompts.py": "15a0667bb20c6e89d02520fce72faeaf1396d15c9a43ee9d26267b7bf6a9c749",
+        "research_infra/replay.py": "1e06c329a298d882bad1fde3e176f8eb88f8f4f2ad43432aa8a1aadf65ad5d17",
+        "research_infra/resources.py": "4a29cd26fbcf76f340a10815d8846ebfcb2684f8f5ec885b7a4bf615345f1865",
+        "research_infra/retail_ablation.py": "346062e13bf797a4d3e6f9da3439a687f12953abb6dd8903618f48058595644f",
+        "research_infra/retail_study.py": "3323954c9b849c24bc6249c6e3586456532d4795eb49cd927512b1c981cd2d63",
+        "research_infra/rewards.py": "c9ff80636ceb4a39538f6cec7e791fe576fbf5df224f787e576251324763a9a4",
+        "research_infra/rsft_candidates.py": "9d58969351b1b723ee9b251ba29240832c1417c8365f7b7e3744b665e5f3591c",
+        "research_infra/rsft_fit.py": "5f2b60413982ee61da1ff7de81ae1756242a90d523f10f21ff3d93c57edb1988",
+        "research_infra/rsft_study.py": "952e78b3f38ab581a76936b9ba776c5991cc49caf018e294dc17f629a2045081",
+        "research_infra/sft_counter.py": "ccc0f6bcf1dce251feeae37f45099e7ca71b4536af756c34f36d0fa01b2918ba",
+        "research_infra/sft_factors.py": "9651b29c61b77104cdf676491add410a7c7682bf9fb9e9234924291cc642bb6f",
+        "research_infra/sft_lm.py": "ebed7db3617f30684cda1b85e33f5bccd6c075997e418e7b4d30257c06b753b2",
+        "research_infra/sft_mixture.py": "0505aba517cb63531f2324f4b8a577582f7fa5b34b1272b7ec21a4d401d2dcc9",
+        "research_infra/sft_token_evidence.py": "8d5d748fbe91da0cd98d7ad3144aeee86151671e95283e48f14a32647c2a9f8b",
+        "research_infra/studies.py": "306d38c708270356c776e034868226f2fb96eb8223a8119fda065c89c9573566",
+        "research_infra/tau2_accounting.py": "29aae24acc510a4d9a9444972ada76ec693bbbf38c456506e1590f8d9632c9f4",
+        "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+        "research_infra/tracker.py": "31e458ca005cd44d58eab59f29c5a07303080f0352e1c7afb5b558ef19dbe374",
+        "research_infra/training.py": "4f56e77e7c3c70351b65a7000ddbf5c4d401eed6568863073de898dbd0c725e3",
+        "research_infra/training_demo.py": "dc7ff522ac34df042c00333ad6c41679c3fca930200527a38ef9c2cbde8a5bc0",
+        "research_infra/trajectory.py": "957e9a714160e6fb54755c960c956fd10352e077b0892be5dd126a9edcf0fd87",
+        "src/evaluation/db_diff.py": "850a56f166182d252bb0eb5af22a2625fad3d03fc413b71ac40afe893d2d4e46",
+        "src/rl/profiling.py": "df1e6e3bf2f1be79ceb5cca98a835ee02c8bc4e86d8dfb23d32c36d29cdaf0d4",
+        "src/rl/user_simulator_fail_fast.py": "5cea618c5d10b6e87bb4ef384836d565c8afb2474b0fc1426b94ec5de031300f",
+        "src/training/dirhash.py": "9180ed3a4f1e6a580509eca8a1591c6f7badf86a4c766864368229175191a683",
+        "src/training/run_retail_agentic_grpo.py": "8c581a4b221504ade020285073002c28b507d806905f094d9e7be9d425bda82e"
+      },
+      "python": "3.12.10",
+      "pydantic": "2.12.5",
+      "packages": {
+        "torch": "2.12.1",
+        "transformers": "4.57.3",
+        "safetensors": "0.8.0"
+      },
+      "study_config_sha256": "868da8186375e9aa197b9e3029aa82b057e088fc4e2d88c2e31b1202688bc6f9",
+      "source_archive_sha256": "7d28a31bd47f907034d6bfaaa801504db3fa949a90cb1716c5093b4c94ea42a5",
+      "workload": {
+        "callable": "__main__.run_reward_study.<locals>.workload",
+        "source_sha256": "4b30e3c428e38daa47b0060ff405aa38c9dfbcd09e4a9ba7d3d466b2f5fac548"
+      }
+    },
+    "upstream_commit": null
+  },
+  "levels": {
+    "terminal": {
+      "reward.recipe": {
+        "weights": {
+          "task_completion": 1.0
+        }
+      }
+    },
+    "terminal_and_execution": {
+      "reward.recipe": {
+        "weights": {
+          "task_completion": 1.0,
+          "executable_command": 1.0
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "3e0b1ad4f76941ccbe1c14b02ceea9d7",
+      "variant": "terminal",
+      "seed": 11,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.00232385000102416,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2843634287516277,
+        "before.up_success_rate": 1.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.002002899999448952,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.4274917557126,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 48,
+        "fresh_generated_tokens": 347,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 694,
+        "run.runtime_seconds": 0.5781432999938261,
+        "run.cost_usd": 0.0,
+        "run.process_cpu_seconds": 0.5,
+        "run.tree_rss_sampled_peak_bytes": 451194880,
+        "run.estimated_compute_cost_usd": null
+      },
+      "config_sha256": "16419c7919e9a047d51c606db8efc9ecf6b6e655aaab70d593710c9857bb4bd1",
+      "result_sha256": "7c00e666388a9ccef4654b6cdb52c4e97ee68274baa2e923c23f44c9f4f129fe",
+      "artifacts": {
+        "updates.jsonl": "da798b8f5f2e3233561497bb3dea3dc980c5cfa5ab379f31d470d5539983602d",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "3befd83de1fa11be6d01d1115d32d7c9e2263974a325a6c447147f4d181628e6",
+        "critic.safetensors": "0f59b6c7a0bd91c2aa175f41dd76b95dc91c7122e94f9e116893f88f223a74d1",
+        "training.json": "b73650e1e1fd42b336c53895eb7b9120780e688e5ad05c3840d005da5c64c0dc",
+        "before.json": "5bb9e0ac712ad5a76486901ba49a6ab3ac688c7c8ef2ff19c1b3b832c3a5eb6f",
+        "before.jsonl": "15d53615a7e2f8ec61b5f5c42b4c158d11abe25d8bdc596d8cf036bbd02d4250",
+        "after.json": "cc5dedce9d5dbc1a5eb91adc0a80a31350f29bdc39f384cd0ff6c59f7eb4921e",
+        "after.jsonl": "9c8e104ad2d9fd661a934225881e3b8c4d642d236c0737e23526c36cf86b0772",
+        "reward_summary.json": "06ca08b4f93a346cf2933828859c2da8bd4f08587dbb5f3a1d12bc0f0e3fe8c6"
+      }
+    },
+    {
+      "run_id": "63156790e4314158850dfd45e03e0c71",
+      "variant": "terminal",
+      "seed": 7,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.0024311500007267264,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2129185540335519,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 1.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.0,
+        "after.step_success_rate": 0.0,
+        "after.tool_selection_accuracy": null,
+        "after.argument_validity": null,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.0,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 96,
+        "after.token_consumption": 372,
+        "after.latency_seconds": 0.0022056249993814467,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2940783954802013,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 0.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 48,
+        "fresh_generated_tokens": 332,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 664,
+        "run.runtime_seconds": 6.566880099999253,
+        "run.cost_usd": 0.0,
+        "run.process_cpu_seconds": 5.109375,
+        "run.tree_rss_sampled_peak_bytes": 451256320,
+        "run.estimated_compute_cost_usd": null
+      },
+      "config_sha256": "3ac739cc92852c967a57f276caf60a017de2eea9ac38db35a24ec2edbc83a67c",
+      "result_sha256": "7032c94dcbd4f9cc313b0de0eaa0c478d6ae5a8f10dbaad7292fa3a659a9f0a6",
+      "artifacts": {
+        "updates.jsonl": "afecafa6a2b121000a52ff799a2ff6bcf9232ec9da390bb5c2a0d3d5eb576b0c",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "22a763e0efde43a5503c0e12d7897c6c4eb3c1921f0be561d888bd05e2e9638e",
+        "critic.safetensors": "0f733abc2531f4dc58689d7ca8ca725a327a85e233cc9a1669e40ffbcfb3e30a",
+        "training.json": "a2b2f38ffbd5a438992934f1da2c77d57692181feef204901f1c51a46fbc2ca7",
+        "before.json": "1f997cd33e8af58b8d0413b0069f39d0f431dd427ac1bf46d8c6f1009367172e",
+        "before.jsonl": "dbf459fe140c06a080bd0524cc3ea79fe1ac3f3a31e8d982f4cbbd9ff87d1327",
+        "after.json": "596767ccc1cf11c835c6e714eb97cbc20146279e0d9aa043dbd536e18d1147ee",
+        "after.jsonl": "59d4b24cb43a20ccbdca1c5525e08ce0abce1d0700086e50fafc5b7cdc03170f",
+        "reward_summary.json": "424a30e4bd50f628457060279a634eaca7c533b91a0be8a57f5a814b2dfb95c6"
+      }
+    },
+    {
+      "run_id": "783cd02a5d6948f9a40a7255a27a6320",
+      "variant": "terminal_and_execution",
+      "seed": 7,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.0021406499993948578,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2129185540335519,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 1.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.0022497249992738944,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2727241629645938,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 48,
+        "fresh_generated_tokens": 335,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 670,
+        "run.runtime_seconds": 0.6180652000039117,
+        "run.cost_usd": 0.0,
+        "run.process_cpu_seconds": 0.5625,
+        "run.tree_rss_sampled_peak_bytes": 451756032,
+        "run.estimated_compute_cost_usd": null
+      },
+      "config_sha256": "d37145d9c7ffc86df53c926d6fa5d753a7571868d84c0768455f71674f286de7",
+      "result_sha256": "bb978e1fc1cb4e1349c8f8d84162048ea11487649ad7585d4a0dc25e8497c374",
+      "artifacts": {
+        "updates.jsonl": "bc4a7aa7ce0443634cb6e5625572f52a4e0cf68b0edae734552f8066d331551b",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "82f6ff7b307a9c6a2a8b0d3ead3c2c70c9572f673e65e249d2b2e8ed3d9f7b6d",
+        "critic.safetensors": "0c6c9dde663c2114038f752cc42d367759fcb0b551fab9ee0738cbfac3543036",
+        "training.json": "0bd08979b52051e75598897469443a1d6d648d89860cef6908572df144e2b115",
+        "before.json": "64a6dd71c49c61bad0f953b6b9868e926673cc418da882a1dad2868917814b89",
+        "before.jsonl": "49657366be004d20509fbad018c42a232b125a2e762fb86ea80865fd7976c352",
+        "after.json": "91b3180b8a627943ea0ffdc645c571c0a59672447086b7ff887f6b48f610af0a",
+        "after.jsonl": "ca0c54f6d77981af84521ad2cee2da04f0536e8452423d80716ad11907cdf445",
+        "reward_summary.json": "a023c3111dde34f7ff45e013296cfee7dacd91b68fd58a595ab8a77abcdd4a9f"
+      }
+    },
+    {
+      "run_id": "b210a0b1f4564775afbae8f47ce873d6",
+      "variant": "terminal_and_execution",
+      "seed": 11,
+      "values": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.00242015833282494,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2843634287516277,
+        "before.up_success_rate": 1.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.0020520500002021436,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.5135817300705683,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 48,
+        "fresh_generated_tokens": 342,
+        "preference_pairs": 0,
+        "optimizer_response_token_exposures": 684,
+        "run.runtime_seconds": 0.6710965000092983,
+        "run.cost_usd": 0.0,
+        "run.process_cpu_seconds": 0.578125,
+        "run.tree_rss_sampled_peak_bytes": 450772992,
+        "run.estimated_compute_cost_usd": null
+      },
+      "config_sha256": "3ce48c9637394473f4c38482075e5f410eaa08f7d265dc55b3b68e05430380a1",
+      "result_sha256": "e1dff5396d1bcbbd512130d825229b04ba2e50e51520c21f3f922a765a8e4aa3",
+      "artifacts": {
+        "updates.jsonl": "219060ddc90520c730f39fd5353e86749840f1f52987a1eefb7d266581e6369e",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "4898c94baa9bb81d6efd9041845b8f37d6b77441e4ad60108ddbfca8ad2f3a4e",
+        "critic.safetensors": "dc3eb3dbfdbcf099560ad76c4c119358c900988b79b3cb7a93e80443bdb02e0a",
+        "training.json": "5b609af1f57132aacba503e983f12afb132031a0ca4657d11406c4f7b0776210",
+        "before.json": "672d708a17943cbe71cdb60c7dd5c95cd8272ef8e8d4a5c987cb1430c49567f2",
+        "before.jsonl": "d770c3284a4bc3215860b3f6a8d3fc6b6148ee6546cb570634110a5b6aa66d74",
+        "after.json": "4a2ef363afd3f38ff0c86f0155425444d7214e50a88f569c74073e5ed6951620",
+        "after.jsonl": "46969d5882604993812ddaba4ef5699e2aed5c4ad15c35450aefb31cd0c6a90a",
+        "reward_summary.json": "11f08708470c0010bbd4bb63c744b552f6b01c5a4e65c28dc3139fb9f2f2ef1e"
+      }
+    }
+  ],
+  "statistics": [
+    {
+      "variant": "terminal",
+      "metric": "after.argument_validity",
+      "n": 1,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": null,
+      "measured_seeds": [
+        11
+      ],
+      "paired_seeds": [
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0021042624994151993,
+      "sample_sd": 0.00014334822216830956,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0021042624994151993
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 90,
+      "sample_sd": 8.48528137423857,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 90
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.25,
+      "sample_sd": 0.3535533905932738,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.25
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.25,
+      "sample_sd": 0.3535533905932738,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.25
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.3607850755964006,
+      "sample_sd": 0.09433749172121271,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.3607850755964006
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.25,
+      "sample_sd": 0.3535533905932738,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.25
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 366,
+      "sample_sd": 8.48528137423857,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 366
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.tool_selection_accuracy",
+      "n": 1,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": null,
+      "measured_seeds": [
+        11
+      ],
+      "paired_seeds": [
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "after.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0023775000008754432,
+      "sample_sd": 7.587255741099917e-05,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0023775000008754432
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.2486409913925898,
+      "sample_sd": 0.05051915539417474,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.2486409913925898
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal",
+      "metric": "before.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal",
+      "metric": "fresh_generated_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 339.5,
+      "sample_sd": 10.606601717798213,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 339.5
+    },
+    {
+      "variant": "terminal",
+      "metric": "fresh_rollouts",
+      "n": 2,
+      "runs": 2,
+      "mean": 48,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 48
+    },
+    {
+      "variant": "terminal",
+      "metric": "optimizer_response_token_exposures",
+      "n": 2,
+      "runs": 2,
+      "mean": 679,
+      "sample_sd": 21.213203435596427,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 679
+    },
+    {
+      "variant": "terminal",
+      "metric": "optimizer_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal",
+      "metric": "preference_pairs",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "terminal",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal",
+      "metric": "run.estimated_compute_cost_usd",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal",
+      "metric": "run.process_cpu_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 2.8046875,
+      "sample_sd": 3.2593203195317426,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 2.8046875
+    },
+    {
+      "variant": "terminal",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 3.5725116999965394,
+      "sample_sd": 4.234676402025262,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 3.5725116999965394
+    },
+    {
+      "variant": "terminal",
+      "metric": "run.tree_rss_sampled_peak_bytes",
+      "n": 2,
+      "runs": 2,
+      "mean": 451225600,
+      "sample_sd": 43444.64063610148,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 451225600
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.002150887499738019,
+      "sample_sd": 0.00013977733231467946,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.002150887499738019
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.393152946517581,
+      "sample_sd": 0.1703120190007285,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.393152946517581
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "after.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.002280404166109899,
+      "sample_sd": 0.00019764223796656162,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.002280404166109899
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.2486409913925898,
+      "sample_sd": 0.05051915539417474,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.2486409913925898
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.7071067811865476,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "before.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "fresh_generated_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 338.5,
+      "sample_sd": 4.949747468305833,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 338.5
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "fresh_rollouts",
+      "n": 2,
+      "runs": 2,
+      "mean": 48,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 48
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "optimizer_response_token_exposures",
+      "n": 2,
+      "runs": 2,
+      "mean": 677,
+      "sample_sd": 9.899494936611665,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 677
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "optimizer_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "preference_pairs",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "run.estimated_compute_cost_usd",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "run.process_cpu_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5703125,
+      "sample_sd": 0.011048543456039806,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5703125
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.644580850006605,
+      "sample_sd": 0.03749879184894705,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.644580850006605
+    },
+    {
+      "variant": "terminal_and_execution",
+      "metric": "run.tree_rss_sampled_peak_bytes",
+      "n": 2,
+      "runs": 2,
+      "mean": 451264512,
+      "sample_sd": 695114.2501776237,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 451264512
+    }
+  ]
+}

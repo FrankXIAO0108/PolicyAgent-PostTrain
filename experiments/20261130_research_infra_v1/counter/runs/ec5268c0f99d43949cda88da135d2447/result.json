@@ -1,0 +1,40 @@
+{
+  "schema_version": "research-run-v1",
+  "run_id": "ec5268c0f99d43949cda88da135d2447",
+  "status": "COMPLETED",
+  "manifest_sha256": "9c3e871e385b4b8f5928ecabee98a36c4c5d161ff6207d296d21124400657711",
+  "metrics": {
+    "task_success_rate": 0.5,
+    "step_success_rate": 0.75,
+    "tool_selection_accuracy": 1.0,
+    "argument_validity": 1.0,
+    "policy_violation_rate": 0.0,
+    "unauthorized_action_rate": 0.0,
+    "state_consistency": 0.75,
+    "execution_cost_usd": 0.0,
+    "average_steps": 2.0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "token_consumption": null,
+    "latency_seconds": 8.989999696495943e-05,
+    "mean_reward": 0.625,
+    "candidate_failures": 1,
+    "prompt_codec_tokens": 62
+  },
+  "artifacts": {
+    "input.json": "9d05bd6968ee6a4227f5982f0626fe4eac9e26db45d31cde9b9d70a26c763f16",
+    "mixture.json": "ed57e5646ed04b0d7e0110076e061b902f81981cd62dc1aa5f69895ffbe4437c",
+    "prompt.json": "df67aea992b734175e58dac84b5f6a8b6e8116436165577cab0d7580efa67928",
+    "episodes.jsonl": "96757cc85c87ad30dd7235f019c4ff8679cb6787655f685b45cca9dadbfd3be7",
+    "rewards.json": "2d120ebcb6f960158b5111c6f2c860003ef90e66710e9c2d844dd6c2d8b4694c",
+    "credit.json": "3773e4a1f6224b35ba656846392e3a11cdcf4c6945b1fd751c6bc23dd4f13bcb",
+    "replay.json": "30e9944b376e15678355af43457dddb2f2cc01cd61a65e8f6ef183027763d272",
+    "failures.json": "4bd777871941d1d05362c8039a4e92341730b917d120d4d0c3569181caa676f7",
+    "evaluation.json": "9814d956e7c990ff044c56a4f07a69d040352aeef8ca7bef5824d21f7ad24984"
+  },
+  "runtime_seconds": 0.055874199999379925,
+  "cost_usd": 0.0,
+  "finished_at": "2026-11-30T12:32:14.198195+00:00",
+  "error_type": null,
+  "result_sha256": "98a867cce7e6b855c6e6dceabfae608bc8782596fc5bb8151c31ca0c8ed4aee3"
+}

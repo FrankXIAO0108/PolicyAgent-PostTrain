@@ -1,0 +1,31 @@
+{
+  "candidates": [
+    {
+      "experiment_id": "1e3492b2171247ff963d749bb79284bc",
+      "model_name": "scripted-counter-v1",
+      "episode_id": "plus-three",
+      "task_id": "plus-three",
+      "step_id": 1,
+      "category": "State Tracking Failure",
+      "triggered_checks": [
+        "state_consistent",
+        "step_success"
+      ],
+      "rule_version": "step-checks-v1",
+      "episode_sha256": "D88080952F6C6E6E77F13F8515AA9E3B2C0EC9FCD64C96F2C250CACDE6D1FB78",
+      "source_sha256": null,
+      "source_pointer": null,
+      "source_line": null,
+      "candidate_id": "7B34D37B846E92C44C41AFF2329B593D52D172444FF31E48D0FB42EC042A25F8",
+      "status": "PENDING_REVIEW"
+    }
+  ],
+  "counts": [
+    {
+      "experiment_id": "1e3492b2171247ff963d749bb79284bc",
+      "model_name": "scripted-counter-v1",
+      "category": "State Tracking Failure",
+      "candidate_count": 1
+    }
+  ]
+}

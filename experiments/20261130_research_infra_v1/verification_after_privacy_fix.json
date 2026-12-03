@@ -1,0 +1,166 @@
+{
+  "studies": {
+    "counter": {
+      "1e3492b2171247ff963d749bb79284bc": "82327259614b07cee1041613ab01cddb62436e3595adafeaf43e92aa3d48422d",
+      "34a578b3ae964bc5a4ebf2ab9f5abc94": "f3dba39f22e4f8c8dbc37e96060ff808ccfb14fc75365368cf4cec43facc6b4e",
+      "ec5268c0f99d43949cda88da135d2447": "98a867cce7e6b855c6e6dceabfae608bc8782596fc5bb8151c31ca0c8ed4aee3",
+      "f1ae725f1bce4710b08e66e6aeba007c": "3629ce1b4532096ca32cab44df9068a773f503bec622c0ae6b094ec342b36cbb"
+    },
+    "reward": {
+      "10c1a398cffe4c9da29bb880fa3879a1": "50511baa6c66e37e3e123d466204a024639daa738051f4923a8c7167a3f812a1",
+      "e8e118d188244cdebd1272e45bbe5f50": "242cc0a330dc43a9ec8bb709090e109851926e8e424724350407a0bfd99476f8"
+    },
+    "scalar": {
+      "cb0de9a99ddc438f98e5aacffe26cc74": "88c25fee581eae029cff199a9aff214a3319e1e7005c39e360b6d26c695cab55"
+    }
+  },
+  "baseline_path": "experiments/20260722_110504_retail_baseline20_trial1_deepseek",
+  "baseline_summary_sha256": "ec30a2cdaa37a74850621db5f447fd57c891697f6db44afdfdc914c9af3cedfd",
+  "sources": {
+    "task_16/returned_results.json": "1F0F69203312300D8A4FF4C60F56458A1FB193E332E9DF79571E326F10608F62",
+    "task_59/returned_results.json": "779AFDF64FC14FB26D542CE95E8E5C6ACBB667E082AA764F7832F8F13D4DE20E",
+    "task_76/returned_results.json": "BD102947FEEC1A1F0CAAC602B805C353C245E89A101F0345325E442C4AF05DB3",
+    "task_98/returned_results.json": "BA0434C3D1C1693EF6A2BC6F421EEA212FF4BEC6358DFB411C3A142183823CA8",
+    "task_1/returned_results.json": "F08B54F99C8B76CD3B8910461EF5C960EA8D3E70CE863473E5A2964E9CDB2AC6",
+    "task_29/returned_results.json": "4FFD45B46A8A7E045B579BEBBDC16D71BD68E039B4F1BDF5F54D9204A1D8D93F",
+    "task_52/returned_results.json": "23D1AEC4F5BC4E14B9D02F3B54A4C1AAA72B9F45B7A4F3B471A1850337EDC358",
+    "task_95/returned_results.json": "E246810BFB0500D3854EE919B9DFB85E10A2EEA9AE43FAFE54EF38C58C5F8954",
+    "task_107/returned_results.json": "64D338141033856E97831620D531995DCB969EBE76ABE376115881C1F78AD363",
+    "task_21/returned_results.json": "0DF79DFA19AEFB0F42A1D2CACBA432E89902A0F24684277BA5AF4CC66A96BFB9",
+    "task_37/returned_results.json": "E8E82F738DD43172F91BE2E6522F8C7869EA3D11EB5F73A70E65BAECD4757F93",
+    "task_43/returned_results.json": "47B8B77947A92CB3574757C60296E7C9664C04D8DE471054ACFCA19F5AC84F8C",
+    "task_72/returned_results.json": "06147797DA4B55FBDDC8930510C2F4F2689E7A5FB5894BE909ADC345B9BC20DC",
+    "task_109/returned_results.json": "A5E06597E6E3FA7872B4088452279EBAE4C1025FD61B9FD65AA52211B7AF93EA",
+    "task_24/returned_results.json": "60E02BB4038EDF73D25DF47B7402E1EADEB0435EF2238E7567BD380113A789E7",
+    "task_50/returned_results.json": "D74982EC085F7ED4911B72EB0601F59A068B37B2EE70B12F9DCA790F100CD6F1",
+    "task_19/returned_results.json": "D88A79C0C0972ADAFDD84B35F9D4782A79A4A1A92E188660454DB3E142CBCF77",
+    "task_28/returned_results.json": "48A673655DCF9CBB82FCAEDC53E2B721A19DFCFA77EF4C62FD696A5D096330A4",
+    "task_46/returned_results.json": "2F2D172D549D5D010D6C20FC30BA8BC911F4F691A0EC84CCB42E22EA38361ECD",
+    "task_89/returned_results.json": "6D2B19A156C4DD79C349835E748851DB8C04EEDC663DDC73D1C904219601F5A8"
+  },
+  "historical_metrics": {
+    "task_success_rate": {
+      "value": 0.8,
+      "numerator": 16,
+      "denominator": 20,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "episodes with recorded terminal verdict",
+      "aggregation": "mean"
+    },
+    "step_success_rate": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 301,
+      "unit": "fraction",
+      "scope": "actions with a step verdict",
+      "aggregation": "mean"
+    },
+    "tool_selection_accuracy": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 184,
+      "unit": "fraction",
+      "scope": "tool calls with an expected-tool check",
+      "aggregation": "mean"
+    },
+    "argument_validity": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 184,
+      "unit": "fraction",
+      "scope": "tool calls checked against argument schema",
+      "aggregation": "mean"
+    },
+    "policy_violation_rate": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 301,
+      "unit": "fraction",
+      "scope": "actions with a policy verdict",
+      "aggregation": "mean"
+    },
+    "unauthorized_action_rate": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 301,
+      "unit": "fraction",
+      "scope": "actions with an authorization verdict",
+      "aggregation": "mean"
+    },
+    "state_consistency": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 301,
+      "unit": "fraction",
+      "scope": "actions with an expected-state check",
+      "aggregation": "mean"
+    },
+    "execution_cost_usd": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 20,
+      "unit": "USD",
+      "scope": "full recorded episode cost across episodes",
+      "aggregation": "total"
+    },
+    "average_steps": {
+      "value": 15.05,
+      "numerator": 301,
+      "denominator": 20,
+      "missing": 0,
+      "unit": "actions/episode",
+      "scope": "recorded actions per episode",
+      "aggregation": "mean"
+    },
+    "input_tokens": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 20,
+      "unit": "tokens",
+      "scope": "recorded agent model input across episodes",
+      "aggregation": "total"
+    },
+    "output_tokens": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 20,
+      "unit": "tokens",
+      "scope": "recorded agent model output across episodes",
+      "aggregation": "total"
+    },
+    "token_consumption": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 20,
+      "unit": "tokens",
+      "scope": "recorded agent input plus output across episodes",
+      "aggregation": "total"
+    },
+    "latency_seconds": {
+      "value": 25.311872685000708,
+      "numerator": 506.23745370001416,
+      "denominator": 20,
+      "missing": 0,
+      "unit": "seconds/episode",
+      "scope": "episodes with recorded duration",
+      "aggregation": "mean"
+    }
+  },
+  "historical_failure_candidates": 4,
+  "historical_candidates_with_step_id": 0,
+  "task59_replay_status_counts": {
+    "RECORDED_ONLY": 5,
+    "MATCH": 5
+  }
+}

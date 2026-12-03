@@ -1,0 +1,42 @@
+{
+  "schema_version": "managed-cpu-lm-resume-v1",
+  "command": "python experiments/20261201_run_management_v1/verify_lm_resume.py",
+  "packages": {
+    "torch": "2.12.1",
+    "transformers": "4.57.3",
+    "safetensors": "0.8.0"
+  },
+  "config": {
+    "backend": "hf_causal_lm",
+    "device": "cpu",
+    "seed": 7,
+    "updates": 2,
+    "group_size": 4,
+    "max_steps": 3,
+    "max_new_tokens_per_turn": 4,
+    "max_completion_tokens": 64,
+    "max_context_tokens": 256,
+    "temperature": 0.8,
+    "learning_rate": 1e-06,
+    "beta": 0.02,
+    "clip_epsilon": 0.2,
+    "max_grad_norm": 1.0,
+    "micro_batch_size": 1
+  },
+  "fixture": "mini-agent-rl/tests/lm_fixture.py",
+  "initial_actor_sha256": "de587422329b933fba7c9d09872a127aed5aa174807518ef7c24b732afb686d1",
+  "paused_actor_sha256": "0564d29499a53218f594504f08dad0aa0cd0957dccab89165376c42163f75aa6",
+  "full_final_actor_sha256": "9f2a47f75e463d02dbe248c614b62bc44b29dee8f765bd483541bc2676e37a7f",
+  "resumed_final_actor_sha256": "9f2a47f75e463d02dbe248c614b62bc44b29dee8f765bd483541bc2676e37a7f",
+  "full_and_resumed_policy_sha256": "c4a3d2f505fc66f95b38461823eee5a0e70eff2594c816ce0c007af31cfa45fc",
+  "completed_before": 1,
+  "completed_after": 2,
+  "restored_new_groups": 1,
+  "optimizer_tensor_state_equal": true,
+  "torch_and_sampling_rng_equal": true,
+  "config_mismatch_rejected": true,
+  "weight_only_resume_rejected": true,
+  "paid_calls": 0,
+  "device": "cpu",
+  "fixture_source_sha256": "0fd270a05950bfda7b702e997586b93663acfc41945fd4f8eb453181d19dbf14"
+}

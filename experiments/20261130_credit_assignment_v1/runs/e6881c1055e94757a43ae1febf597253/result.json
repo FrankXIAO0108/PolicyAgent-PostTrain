@@ -1,0 +1,23 @@
+{
+  "schema_version": "research-run-v1",
+  "run_id": "e6881c1055e94757a43ae1febf597253",
+  "status": "COMPLETED",
+  "manifest_sha256": "cc5ab7288facc5864be10052df7bca41105978b9c456034c8149cc6a1540d98e",
+  "metrics": {
+    "episodes": 48,
+    "generated_tokens": 336,
+    "credited_tokens": 336,
+    "credited_fraction": 1.0,
+    "eos_absolute_credit_fraction": 0.14285714285714285,
+    "max_reward_conservation_error": 0.0,
+    "task_success_rate": 0.375
+  },
+  "artifacts": {
+    "allocations.jsonl": "26864a2bdf146da89ffe18208f0d27a0c7cb85e6bb06aeffb570cd77c9f17f89"
+  },
+  "runtime_seconds": 0.017102799996791873,
+  "cost_usd": 0,
+  "finished_at": "2026-11-30T13:04:12.046583+00:00",
+  "error_type": null,
+  "result_sha256": "35ad9b3576537f235711bbc86be08ac5fee7feee7941c3d00ecde2c23a3e3bc8"
+}

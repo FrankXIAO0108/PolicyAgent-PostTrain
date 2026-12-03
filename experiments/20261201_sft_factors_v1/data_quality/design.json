@@ -1,0 +1,94 @@
+{
+  "study": "CPU counter SFT data_quality",
+  "kind": "data_quality",
+  "settings": {
+    "model": {
+      "architecture": "GPT2LMHeadModel",
+      "device": "cpu",
+      "codec": "utf8-byte-sft-v1",
+      "context_length": 48,
+      "width": 32,
+      "heads": 2,
+      "layers": 1
+    },
+    "dataset": {
+      "generator": "counter-sft-v1",
+      "train_initials": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "flipped_initials": [],
+      "held_out_sha256": "3eeb39c6174889c26bc7b7d7f445c808de714db613b9963609ab7f1458034820",
+      "clean_selections_sha256": {
+        "7": "1c610e2c07319115f4b39762bce04aa81cebe436db7c0f61baeee817ae13939f",
+        "11": "e418f9b6ee8836d42ee69890ff56df4fcb557f0e79a6b590a5ba6b0e1aa24553"
+      }
+    },
+    "prompt": "counter-sft-v1",
+    "reward": "none during training",
+    "training": {
+      "batch_size": 4,
+      "epochs": 8,
+      "learning_rate": 0.003,
+      "optimizer": "AdamW",
+      "weight_decay": 0.0
+    },
+    "sampling": "all synthetic training prompts, balanced and ordered by the paired seed",
+    "evaluation": {
+      "decoder": "unconstrained greedy",
+      "max_new_tokens": 8,
+      "eval_initials": [
+        26,
+        27,
+        28,
+        29,
+        36,
+        37
+      ],
+      "oracle": "counter terminal state"
+    },
+    "environment": "in_memory_counter",
+    "tools": [
+      "add"
+    ],
+    "task_ids": [
+      "up-26",
+      "down-26",
+      "up-27",
+      "down-27",
+      "up-28",
+      "down-28",
+      "up-29",
+      "down-29",
+      "up-36",
+      "down-36",
+      "up-37",
+      "down-37"
+    ]
+  },
+  "hypothesis": "Injecting signed-action target errors changes held-out instruction following.",
+  "seeds": [
+    7,
+    11
+  ],
+  "factors": [
+    "dataset.flipped_initials"
+  ],
+  "variants": {
+    "clean": {
+      "dataset.flipped_initials": []
+    },
+    "flipped": {
+      "dataset.flipped_initials": [
+        1,
+        5
+      ]
+    }
+  }
+}

@@ -7,12 +7,12 @@ import pytest
 from tau2.data_model.message import AssistantMessage, ToolCall, ToolMessage, UserMessage
 from tau2.domains.retail.environment import get_environment
 
-from src.agents.stateful_retail_agent import StatefulRetailAgent, StatefulRetailState
+from agent.stateful import StatefulRetailAgent, StatefulRetailState
 
 
 @pytest.fixture(autouse=True)
 def no_model_api():
-    with patch("src.agents.stateful_retail_agent.generate",
+    with patch("agent.stateful.generate",
                side_effect=AssertionError("Unexpected model call in offline test")):
         yield
 
@@ -37,7 +37,7 @@ def session():
 
 
 def turn(agent, state, incoming, proposal):
-    with patch("src.agents.stateful_retail_agent.generate", return_value=proposal):
+    with patch("agent.stateful.generate", return_value=proposal):
         result, same = agent.generate_next_message(incoming, state)
     assert same is state
     return result
@@ -75,7 +75,7 @@ def test_cancel_requires_bound_confirmation_and_replays_real_tool(session):
     assert not prompt.tool_calls
     assert order.order_id in prompt.content
     assert "refund" in prompt.content.lower()
-    with patch("src.agents.stateful_retail_agent.generate") as model:
+    with patch("agent.stateful.generate") as model:
         approved, _ = agent.generate_next_message(UserMessage(role="user", content="Yes."), state)
     model.assert_not_called()
     assert approved.tool_calls[0].arguments == {
@@ -360,23 +360,13 @@ def test_transfer_stops_further_model_actions(session):
 
 def test_factory_is_opt_in_and_keeps_original_factory(session):
     from tau2.registry import registry
-    from src.agents.stateful_retail_agent import register_stateful_retail_agent
+    from agent.stateful import register_stateful_retail_agent
 
     original = registry.get_agent_factory("llm_agent")
     register_stateful_retail_agent()
     register_stateful_retail_agent()
     assert registry.get_agent_factory("llm_agent") is original
     assert registry.get_agent_factory("stateful_retail_agent") is not None
-
-
-def test_offline_demo_runs_real_tools_without_model_calls():
-    from src.agents.stateful_retail_demo import run_demo
-
-    summary, state = run_demo()
-    assert summary["external_model_calls"] == 0
-    assert summary["executed_write_count"] == 1
-    assert summary["plan_statuses"] == ["SUPERSEDED", "SUCCEEDED"]
-    assert state["events"]
 
 
 def test_model_cannot_invent_identity_lookup_credentials(session):

@@ -1,0 +1,367 @@
+{
+  "rows": [
+    {
+      "id": "down-55/sample-0",
+      "source": "counter-rsft@v1",
+      "task_id": "down-55",
+      "split": "TRAIN",
+      "data_type": "down",
+      "input": "lower counter from 55",
+      "initial": 55,
+      "goal": 54,
+      "target": "add -1",
+      "generated_ids": [
+        97,
+        100,
+        100,
+        32,
+        45,
+        49,
+        259
+      ],
+      "candidate_ids": [
+        "down-55/sample-0",
+        "down-55/sample-2",
+        "down-55/sample-3",
+        "down-55/sample-13",
+        "down-55/sample-14"
+      ]
+    },
+    {
+      "id": "down-52/sample-1",
+      "source": "counter-rsft@v1",
+      "task_id": "down-52",
+      "split": "TRAIN",
+      "data_type": "down",
+      "input": "lower counter from 52",
+      "initial": 52,
+      "goal": 51,
+      "target": "add -1",
+      "generated_ids": [
+        97,
+        100,
+        100,
+        32,
+        45,
+        49,
+        259
+      ],
+      "candidate_ids": [
+        "down-52/sample-1",
+        "down-52/sample-4",
+        "down-52/sample-5",
+        "down-52/sample-9"
+      ]
+    },
+    {
+      "id": "up-50/sample-7",
+      "source": "counter-rsft@v1",
+      "task_id": "up-50",
+      "split": "TRAIN",
+      "data_type": "up",
+      "input": "raise counter from 50",
+      "initial": 50,
+      "goal": 51,
+      "target": "add +1",
+      "generated_ids": [
+        97,
+        100,
+        100,
+        32,
+        43,
+        49,
+        259
+      ],
+      "candidate_ids": [
+        "up-50/sample-7",
+        "up-50/sample-10",
+        "up-50/sample-14"
+      ]
+    },
+    {
+      "id": "down-50/sample-2",
+      "source": "counter-rsft@v1",
+      "task_id": "down-50",
+      "split": "TRAIN",
+      "data_type": "down",
+      "input": "lower counter from 50",
+      "initial": 50,
+      "goal": 49,
+      "target": "add -1",
+      "generated_ids": [
+        97,
+        100,
+        100,
+        32,
+        45,
+        49,
+        259
+      ],
+      "candidate_ids": [
+        "down-50/sample-2",
+        "down-50/sample-6",
+        "down-50/sample-8",
+        "down-50/sample-15"
+      ]
+    },
+    {
+      "id": "down-51/sample-3",
+      "source": "counter-rsft@v1",
+      "task_id": "down-51",
+      "split": "TRAIN",
+      "data_type": "down",
+      "input": "lower counter from 51",
+      "initial": 51,
+      "goal": 50,
+      "target": "add -1",
+      "generated_ids": [
+        97,
+        100,
+        100,
+        32,
+        45,
+        49,
+        259
+      ],
+      "candidate_ids": [
+        "down-51/sample-3",
+        "down-51/sample-6",
+        "down-51/sample-14"
+      ]
+    },
+    {
+      "id": "up-53/sample-4",
+      "source": "counter-rsft@v1",
+      "task_id": "up-53",
+      "split": "TRAIN",
+      "data_type": "up",
+      "input": "raise counter from 53",
+      "initial": 53,
+      "goal": 54,
+      "target": "add +1",
+      "generated_ids": [
+        97,
+        100,
+        100,
+        32,
+        43,
+        49,
+        259
+      ],
+      "candidate_ids": [
+        "up-53/sample-4",
+        "up-53/sample-9"
+      ]
+    }
+  ],
+  "report": {
+    "ready": true,
+    "status": "READY",
+    "seed": 7,
+    "requested_examples": 6,
+    "model_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+    "candidate_pool_sha256": "c0db538c6b39bc0cc1cd5281483a1fe465c6e7bbfdef31290cd0793bbd6c15aa",
+    "sampled": 192,
+    "accepted": 49,
+    "acceptance_rate": 0.2552083333333333,
+    "eligible_unique": 12,
+    "accepted_duplicates": 37,
+    "group_counts": [
+      {
+        "task_id": "up-50",
+        "sampled": 16,
+        "accepted": 3,
+        "acceptance_rate": 0.1875,
+        "unique_accepted": 1,
+        "accepted_duplicates": 2
+      },
+      {
+        "task_id": "down-50",
+        "sampled": 16,
+        "accepted": 4,
+        "acceptance_rate": 0.25,
+        "unique_accepted": 1,
+        "accepted_duplicates": 3
+      },
+      {
+        "task_id": "up-51",
+        "sampled": 16,
+        "accepted": 4,
+        "acceptance_rate": 0.25,
+        "unique_accepted": 1,
+        "accepted_duplicates": 3
+      },
+      {
+        "task_id": "down-51",
+        "sampled": 16,
+        "accepted": 3,
+        "acceptance_rate": 0.1875,
+        "unique_accepted": 1,
+        "accepted_duplicates": 2
+      },
+      {
+        "task_id": "up-52",
+        "sampled": 16,
+        "accepted": 6,
+        "acceptance_rate": 0.375,
+        "unique_accepted": 1,
+        "accepted_duplicates": 5
+      },
+      {
+        "task_id": "down-52",
+        "sampled": 16,
+        "accepted": 4,
+        "acceptance_rate": 0.25,
+        "unique_accepted": 1,
+        "accepted_duplicates": 3
+      },
+      {
+        "task_id": "up-53",
+        "sampled": 16,
+        "accepted": 2,
+        "acceptance_rate": 0.125,
+        "unique_accepted": 1,
+        "accepted_duplicates": 1
+      },
+      {
+        "task_id": "down-53",
+        "sampled": 16,
+        "accepted": 6,
+        "acceptance_rate": 0.375,
+        "unique_accepted": 1,
+        "accepted_duplicates": 5
+      },
+      {
+        "task_id": "up-54",
+        "sampled": 16,
+        "accepted": 5,
+        "acceptance_rate": 0.3125,
+        "unique_accepted": 1,
+        "accepted_duplicates": 4
+      },
+      {
+        "task_id": "down-54",
+        "sampled": 16,
+        "accepted": 3,
+        "acceptance_rate": 0.1875,
+        "unique_accepted": 1,
+        "accepted_duplicates": 2
+      },
+      {
+        "task_id": "up-55",
+        "sampled": 16,
+        "accepted": 4,
+        "acceptance_rate": 0.25,
+        "unique_accepted": 1,
+        "accepted_duplicates": 3
+      },
+      {
+        "task_id": "down-55",
+        "sampled": 16,
+        "accepted": 5,
+        "acceptance_rate": 0.3125,
+        "unique_accepted": 1,
+        "accepted_duplicates": 4
+      }
+    ],
+    "lineage": {
+      "down-50/sample-2": [
+        "down-50/sample-2",
+        "down-50/sample-6",
+        "down-50/sample-8",
+        "down-50/sample-15"
+      ],
+      "down-51/sample-3": [
+        "down-51/sample-3",
+        "down-51/sample-6",
+        "down-51/sample-14"
+      ],
+      "down-52/sample-1": [
+        "down-52/sample-1",
+        "down-52/sample-4",
+        "down-52/sample-5",
+        "down-52/sample-9"
+      ],
+      "down-53/sample-0": [
+        "down-53/sample-0",
+        "down-53/sample-8",
+        "down-53/sample-10",
+        "down-53/sample-11",
+        "down-53/sample-14",
+        "down-53/sample-15"
+      ],
+      "down-54/sample-6": [
+        "down-54/sample-6",
+        "down-54/sample-13",
+        "down-54/sample-15"
+      ],
+      "down-55/sample-0": [
+        "down-55/sample-0",
+        "down-55/sample-2",
+        "down-55/sample-3",
+        "down-55/sample-13",
+        "down-55/sample-14"
+      ],
+      "up-50/sample-7": [
+        "up-50/sample-7",
+        "up-50/sample-10",
+        "up-50/sample-14"
+      ],
+      "up-51/sample-7": [
+        "up-51/sample-7",
+        "up-51/sample-8",
+        "up-51/sample-11",
+        "up-51/sample-15"
+      ],
+      "up-52/sample-4": [
+        "up-52/sample-4",
+        "up-52/sample-5",
+        "up-52/sample-10",
+        "up-52/sample-11",
+        "up-52/sample-13",
+        "up-52/sample-15"
+      ],
+      "up-53/sample-4": [
+        "up-53/sample-4",
+        "up-53/sample-9"
+      ],
+      "up-54/sample-0": [
+        "up-54/sample-0",
+        "up-54/sample-2",
+        "up-54/sample-3",
+        "up-54/sample-5",
+        "up-54/sample-12"
+      ],
+      "up-55/sample-2": [
+        "up-55/sample-2",
+        "up-55/sample-4",
+        "up-55/sample-7",
+        "up-55/sample-9"
+      ]
+    },
+    "selected_ids": [
+      "down-55/sample-0",
+      "down-52/sample-1",
+      "up-50/sample-7",
+      "down-50/sample-2",
+      "down-51/sample-3",
+      "up-53/sample-4"
+    ],
+    "selected_sha256": "12e534c3e6c5c4b176532df95a2256a97f5d2f49a52954c825e2971daf6f9681",
+    "tokenizer_id": "utf8-byte-sft-v1",
+    "actual_training_tokens": null,
+    "by_source": {
+      "counter-rsft@v1": {
+        "sampled": 6
+      }
+    },
+    "by_type": {
+      "up": {
+        "sampled": 2
+      },
+      "down": {
+        "sampled": 4
+      }
+    }
+  }
+}

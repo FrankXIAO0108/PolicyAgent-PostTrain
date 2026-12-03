@@ -1,0 +1,163 @@
+{
+  "schema_version": "research-run-v1",
+  "run_id": "34a578b3ae964bc5a4ebf2ab9f5abc94",
+  "status": "STARTED",
+  "started_at": "2026-11-30T12:32:14.374541+00:00",
+  "config": {
+    "study": "Counter prompt ablation",
+    "kind": "prompt",
+    "variant": "verify",
+    "hypothesis": "The scripted policy reaches a wider range of integer targets when it reads the verify-delta instruction.",
+    "factors": [
+      "prompt.enabled",
+      "prompt.sha256",
+      "prompt.tokens"
+    ],
+    "seed": 11,
+    "settings": {
+      "model": "scripted-counter-v1",
+      "tools": [
+        "read_counter",
+        "add"
+      ],
+      "environment": {
+        "version": "mock-counter-v1",
+        "tasks": [
+          {
+            "id": "plus-one",
+            "initial": 1,
+            "target": 2
+          },
+          {
+            "id": "plus-three",
+            "initial": 2,
+            "target": 5
+          }
+        ]
+      },
+      "dataset": {
+        "version": "v1",
+        "mixture_config": {
+          "weights": {
+            "short@v1": 0.5,
+            "signed@v1": 0.5
+          },
+          "size": 2,
+          "seed": 13,
+          "mode": "manual"
+        },
+        "sources": {
+          "short@v1": {
+            "source": "short@v1",
+            "kind": "synthetic",
+            "version_sha256": "eab1a8da3f9926cad34f2697936b63822cd7a7d059b70cd6ae5eea93367b1446",
+            "manifest_sha256": null,
+            "dataset_sha256": null,
+            "origin": null
+          },
+          "signed@v1": {
+            "source": "signed@v1",
+            "kind": "synthetic",
+            "version_sha256": "3f35154ab44fa6c161b7cf305a325d470bcbf6d165acfc2d88bc7e11d6a33464",
+            "manifest_sha256": null,
+            "dataset_sha256": null,
+            "origin": null
+          }
+        },
+        "selected_sha256": "1c95f64de2693d9a0dadb957b3aab4b867853bd8187886acdbb8f9de7f4802e5"
+      },
+      "sampling": {
+        "temperature": null,
+        "policy": "deterministic"
+      },
+      "evaluation": {
+        "version": "counter-oracle-v1",
+        "task_ids": [
+          "plus-one",
+          "plus-three"
+        ]
+      },
+      "task_ids": [
+        "plus-one",
+        "plus-three"
+      ],
+      "prompt": {
+        "version": "counter-prompt-v1",
+        "template_sha256": "5d42bfbbb43c9507d35f8251e3af4caa04c8691460e8082391c19e288ade90ac",
+        "enabled": [
+          "verify"
+        ],
+        "sha256": "34014dc5a5b7900863b566e10745b271f6d339bd53735bbf89f1b317ece48cf3",
+        "tokens": 125,
+        "codec": "synthetic-utf8-bytes-v1"
+      },
+      "reward": {
+        "version": "research-reward-v1",
+        "weights": {
+          "task_completion": 1.0,
+          "state_consistency": 1.0
+        }
+      },
+      "training": {
+        "method": null,
+        "optimizer_steps": 0
+      }
+    }
+  },
+  "config_sha256": "791d27c2734ace5debaf9e5a5409fd631b3dd60d0a770cd55089e3c44636f3d4",
+  "source": {
+    "project_commit": "53a733f214a63eac3ff5218670bfab7eaeb4da02",
+    "source_sha256": {
+      "contracts/__init__.py": "3ed11c1d6476cb07a15e4851a8d84e5234f0c06a0537dc24701c34277773e001",
+      "contracts/api_budget.py": "03c23f92a6452dde53e85163060725be4efaf57fb51ca374eeb2d548ec832cc7",
+      "contracts/consent.py": "2a5d10fb2103401d1100cff64f03e5b1d5ed192905f830682c1662dabda27a7f",
+      "contracts/episode.py": "0b26e354e8704df817b3af090d0f6986dc0bb1f6f02d13fae21fa3782ca37d1f",
+      "contracts/json_io.py": "d5579a3d2f84c40931804dbc28f8b6fcfed890f17004adce7d928f1f061575bc",
+      "contracts/model.py": "d253651a1153f04f05ea194eb53435a2ba27bf0333ae5987bd299a3124dac0e3",
+      "contracts/model_loading.py": "b14585634e306501efb5baf7f2eabaad779a76c7a12f754f537a6b74d35111cf",
+      "contracts/provenance.py": "76fd30351586adb27d1f1aa0de717989a6372296edf590aab4148ed43308ef9b",
+      "contracts/request_ledger.py": "952e92af30186128566dc092efefe791fe47ab18c1ec5ce3b535c3bcface2bdc",
+      "contracts/supervision.py": "29ef7efd0f0eb94a87e791556ecb877b63e494cca01e4fe56c36886af76853ee",
+      "contracts/tokenizer.py": "27b8ec4b7c8bf1f830fb65c70c8e3e5f9a5bb7664adea2af9ad5edf2184a5a13",
+      "contracts/tool_output.py": "91e195fdbdee0db9d6ae4b86c6637e3437a8217aabd675294f6cd7711496bb04",
+      "contracts/trace.py": "5fd489adac7f7f2f1ec23318eef0248f123b377bbc4befff8fe93b18895f3a4a",
+      "research_infra/__init__.py": "9fe2e254db8e430c271d459b3472517f26d2df5275f9397f150436f268e8bd70",
+      "research_infra/__main__.py": "c524efa15fcc91140c69a2889bc4a00d3546e70c738dfe0e2495ab8940a1c5fb",
+      "research_infra/_artifact_io.py": "9b0c95a8ab1abd2fe383269b38118302fdb8629a454e7e7ea27e25b6bf152eb7",
+      "research_infra/_versions.py": "ee2718264d46c7721e6cb4693f6eec5d2f60f071b9c1f8268f8863533949d0e8",
+      "research_infra/analysis.py": "1ac279429f29cc8b1ea6ac7dbd169e0c6b87f6eb64712d05e96c4089f285c772",
+      "research_infra/credit.py": "55990b6e4daf1ccdc0eb346874e5612c6f7f953c62f026c5b4f60b141a98f0aa",
+      "research_infra/datasets.py": "385cb02d50217f49851c7c8757dd36a2285415ec4d56fbf51967aa32c49a1d52",
+      "research_infra/demo.py": "9c1f36afcb8aca1f04cc7b83b7890253c4da52c26ddaac130980f54ab1a290a2",
+      "research_infra/evaluation.py": "558814d36a597900252e01bc642b93b3f6918faf1d7b87d702c1d856a3fa0cd8",
+      "research_infra/failures.py": "0f5c0e441f967ccc80055b7066c346002c927d00e1f03ffcfbbe017c4f1a5602",
+      "research_infra/prompts.py": "15a0667bb20c6e89d02520fce72faeaf1396d15c9a43ee9d26267b7bf6a9c749",
+      "research_infra/replay.py": "fdc30184c0ea99f1c1991d639a61a20ddb7ede8fdc879a3267ed509cb149a284",
+      "research_infra/rewards.py": "c9ff80636ceb4a39538f6cec7e791fe576fbf5df224f787e576251324763a9a4",
+      "research_infra/studies.py": "306d38c708270356c776e034868226f2fb96eb8223a8119fda065c89c9573566",
+      "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+      "research_infra/tracker.py": "c9b717cba1c7afad2a954f5f9ef50b373ad5b83171ba42f64777dd5d8e2a0914",
+      "research_infra/training.py": "4f56e77e7c3c70351b65a7000ddbf5c4d401eed6568863073de898dbd0c725e3",
+      "research_infra/training_demo.py": "ae3e851b725265a4dadd70ebab28decff82fb362aabfcb72f1f4811878f2523d",
+      "research_infra/trajectory.py": "e3a5a5aa55fe15acafb6b44be1e78913fe774ba59b256ba65ba5b14e32aa6646",
+      "src/evaluation/db_diff.py": "850a56f166182d252bb0eb5af22a2625fad3d03fc413b71ac40afe893d2d4e46",
+      "src/rl/profiling.py": "df1e6e3bf2f1be79ceb5cca98a835ee02c8bc4e86d8dfb23d32c36d29cdaf0d4",
+      "src/rl/user_simulator_fail_fast.py": "5cea618c5d10b6e87bb4ef384836d565c8afb2474b0fc1426b94ec5de031300f",
+      "src/training/dirhash.py": "9180ed3a4f1e6a580509eca8a1591c6f7badf86a4c766864368229175191a683",
+      "src/training/run_retail_agentic_grpo.py": "8c581a4b221504ade020285073002c28b507d806905f094d9e7be9d425bda82e"
+    },
+    "python": "3.12.10",
+    "pydantic": "2.12.4"
+  },
+  "upstream_commit": null,
+  "command": [
+    "D:\\tau2-bench\\.venv\\Scripts\\python.exe",
+    "-m",
+    "research_infra",
+    "demo",
+    "--config",
+    "configs/research_counter_v1.json",
+    "--output",
+    "experiments/20261130_research_infra_v1/counter"
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema_version": "research-run-v1",
+  "run_id": "7fbd9a4d176c4b44a3ec09c286a0318e",
+  "status": "STARTED",
+  "started_at": "2026-12-01T00:09:11.752649+00:00",
+  "config": {
+    "study": "CPU counter SFT model_size",
+    "kind": "model_size",
+    "hypothesis": "Increasing hidden width changes held-out execution at a fixed token budget.",
+    "factors": [
+      "model.width"
+    ],
+    "seed": 7,
+    "variant": "baseline_width",
+    "settings": {
+      "model": {
+        "architecture": "GPT2LMHeadModel",
+        "device": "cpu",
+        "codec": "utf8-byte-sft-v1",
+        "context_length": 48,
+        "width": 32,
+        "heads": 2,
+        "layers": 1
+      },
+      "dataset": {
+        "generator": "counter-sft-v1",
+        "train_initials": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "flipped_initials": [],
+        "held_out_sha256": "3eeb39c6174889c26bc7b7d7f445c808de714db613b9963609ab7f1458034820",
+        "clean_selections_sha256": {
+          "7": "1c610e2c07319115f4b39762bce04aa81cebe436db7c0f61baeee817ae13939f",
+          "11": "e418f9b6ee8836d42ee69890ff56df4fcb557f0e79a6b590a5ba6b0e1aa24553"
+        }
+      },
+      "prompt": "counter-sft-v1",
+      "reward": "none during training",
+      "training": {
+        "batch_size": 4,
+        "epochs": 8,
+        "learning_rate": 0.003,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0
+      },
+      "sampling": "all synthetic training prompts, balanced and ordered by the paired seed",
+      "evaluation": {
+        "decoder": "unconstrained greedy",
+        "max_new_tokens": 8,
+        "eval_initials": [
+          26,
+          27,
+          28,
+          29,
+          36,
+          37
+        ],
+        "oracle": "counter terminal state"
+      },
+      "environment": "in_memory_counter",
+      "tools": [
+        "add"
+      ],
+      "task_ids": [
+        "up-26",
+        "down-26",
+        "up-27",
+        "down-27",
+        "up-28",
+        "down-28",
+        "up-29",
+        "down-29",
+        "up-36",
+        "down-36",
+        "up-37",
+        "down-37"
+      ]
+    }
+  },
+  "config_sha256": "f3f5c4f271cc317aed1a5f408a6874d7386e3efc82f95c11883efbc7cd268d1d",
+  "source": {
+    "project_commit": "53a733f214a63eac3ff5218670bfab7eaeb4da02",
+    "source_sha256": {
+      "contracts/__init__.py": "3ed11c1d6476cb07a15e4851a8d84e5234f0c06a0537dc24701c34277773e001",
+      "contracts/api_budget.py": "03c23f92a6452dde53e85163060725be4efaf57fb51ca374eeb2d548ec832cc7",
+      "contracts/consent.py": "2a5d10fb2103401d1100cff64f03e5b1d5ed192905f830682c1662dabda27a7f",
+      "contracts/episode.py": "0b26e354e8704df817b3af090d0f6986dc0bb1f6f02d13fae21fa3782ca37d1f",
+      "contracts/json_io.py": "d5579a3d2f84c40931804dbc28f8b6fcfed890f17004adce7d928f1f061575bc",
+      "contracts/model.py": "d253651a1153f04f05ea194eb53435a2ba27bf0333ae5987bd299a3124dac0e3",
+      "contracts/model_loading.py": "b14585634e306501efb5baf7f2eabaad779a76c7a12f754f537a6b74d35111cf",
+      "contracts/provenance.py": "76fd30351586adb27d1f1aa0de717989a6372296edf590aab4148ed43308ef9b",
+      "contracts/request_ledger.py": "952e92af30186128566dc092efefe791fe47ab18c1ec5ce3b535c3bcface2bdc",
+      "contracts/supervision.py": "29ef7efd0f0eb94a87e791556ecb877b63e494cca01e4fe56c36886af76853ee",
+      "contracts/tokenizer.py": "27b8ec4b7c8bf1f830fb65c70c8e3e5f9a5bb7664adea2af9ad5edf2184a5a13",
+      "contracts/tool_output.py": "91e195fdbdee0db9d6ae4b86c6637e3437a8217aabd675294f6cd7711496bb04",
+      "contracts/trace.py": "5fd489adac7f7f2f1ec23318eef0248f123b377bbc4befff8fe93b18895f3a4a",
+      "research_infra/__init__.py": "9fe2e254db8e430c271d459b3472517f26d2df5275f9397f150436f268e8bd70",
+      "research_infra/__main__.py": "c524efa15fcc91140c69a2889bc4a00d3546e70c738dfe0e2495ab8940a1c5fb",
+      "research_infra/_artifact_io.py": "9b0c95a8ab1abd2fe383269b38118302fdb8629a454e7e7ea27e25b6bf152eb7",
+      "research_infra/_versions.py": "ee2718264d46c7721e6cb4693f6eec5d2f60f071b9c1f8268f8863533949d0e8",
+      "research_infra/analysis.py": "944ed4c412e6a72a9dde64aaad11992de786002a94a444476cc6fc7835140edf",
+      "research_infra/counter_sources.py": "3731b8c2f681b1a22fa6cb7f387d0b909594f473fd560f7f1775a6086a690319",
+      "research_infra/credit.py": "55990b6e4daf1ccdc0eb346874e5612c6f7f953c62f026c5b4f60b141a98f0aa",
+      "research_infra/credit_study.py": "53fa6aa2c2fc774ff061b7d242eea573ac9699560c087198013cd98b537d9bc1",
+      "research_infra/datasets.py": "385cb02d50217f49851c7c8757dd36a2285415ec4d56fbf51967aa32c49a1d52",
+      "research_infra/demo.py": "9c1f36afcb8aca1f04cc7b83b7890253c4da52c26ddaac130980f54ab1a290a2",
+      "research_infra/dpo_cpu.py": "c72b7546ea2d15978189241b7a82c38ed0f629cde179dbaf4a46aeb6259502d6",
+      "research_infra/evaluation.py": "558814d36a597900252e01bc642b93b3f6918faf1d7b87d702c1d856a3fa0cd8",
+      "research_infra/failures.py": "0f5c0e441f967ccc80055b7066c346002c927d00e1f03ffcfbbe017c4f1a5602",
+      "research_infra/local_teacher.py": "7ba14acd990eff4483c8336c585e6a89a6bd8d09519c869c3d5b96390e97dbaf",
+      "research_infra/opd_cpu.py": "7490909436859dc8a57eadd16a5aec5f6fe8e23a0798131516829b611ca7b572",
+      "research_infra/opd_study.py": "135bd06e717c67bd085f6f570b6e770f072b1f34225140f282df011631a150d9",
+      "research_infra/ppo_cpu.py": "077dafd1fde7b9e6c1af27bd7302ce13700422800e146239c49d8755b2b44d4a",
+      "research_infra/preference_study.py": "96c4bf0c8a57c4552d82ca1a5bd9087f8be07e4b48daccdd546a2b9107740f65",
+      "research_infra/prompts.py": "15a0667bb20c6e89d02520fce72faeaf1396d15c9a43ee9d26267b7bf6a9c749",
+      "research_infra/replay.py": "cd9bee24ceed938299092ad06f377f45cf6066be532fa0b9beec580b79eec91d",
+      "research_infra/retail_study.py": "c557dfce8a1aa57f00281748d6682e671c0a28c428fb790c586cf3c269aebc06",
+      "research_infra/rewards.py": "c9ff80636ceb4a39538f6cec7e791fe576fbf5df224f787e576251324763a9a4",
+      "research_infra/rsft_candidates.py": "9d58969351b1b723ee9b251ba29240832c1417c8365f7b7e3744b665e5f3591c",
+      "research_infra/rsft_fit.py": "5f2b60413982ee61da1ff7de81ae1756242a90d523f10f21ff3d93c57edb1988",
+      "research_infra/rsft_study.py": "952e78b3f38ab581a76936b9ba776c5991cc49caf018e294dc17f629a2045081",
+      "research_infra/sft_counter.py": "ccc0f6bcf1dce251feeae37f45099e7ca71b4536af756c34f36d0fa01b2918ba",
+      "research_infra/sft_factors.py": "9651b29c61b77104cdf676491add410a7c7682bf9fb9e9234924291cc642bb6f",
+      "research_infra/sft_lm.py": "ebed7db3617f30684cda1b85e33f5bccd6c075997e418e7b4d30257c06b753b2",
+      "research_infra/sft_mixture.py": "0505aba517cb63531f2324f4b8a577582f7fa5b34b1272b7ec21a4d401d2dcc9",
+      "research_infra/sft_token_evidence.py": "8d5d748fbe91da0cd98d7ad3144aeee86151671e95283e48f14a32647c2a9f8b",
+      "research_infra/studies.py": "306d38c708270356c776e034868226f2fb96eb8223a8119fda065c89c9573566",
+      "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+      "research_infra/tracker.py": "c9b717cba1c7afad2a954f5f9ef50b373ad5b83171ba42f64777dd5d8e2a0914",
+      "research_infra/training.py": "4f56e77e7c3c70351b65a7000ddbf5c4d401eed6568863073de898dbd0c725e3",
+      "research_infra/training_demo.py": "ae3e851b725265a4dadd70ebab28decff82fb362aabfcb72f1f4811878f2523d",
+      "research_infra/trajectory.py": "e3a5a5aa55fe15acafb6b44be1e78913fe774ba59b256ba65ba5b14e32aa6646",
+      "src/evaluation/db_diff.py": "850a56f166182d252bb0eb5af22a2625fad3d03fc413b71ac40afe893d2d4e46",
+      "src/rl/profiling.py": "df1e6e3bf2f1be79ceb5cca98a835ee02c8bc4e86d8dfb23d32c36d29cdaf0d4",
+      "src/rl/user_simulator_fail_fast.py": "5cea618c5d10b6e87bb4ef384836d565c8afb2474b0fc1426b94ec5de031300f",
+      "src/training/dirhash.py": "9180ed3a4f1e6a580509eca8a1591c6f7badf86a4c766864368229175191a683",
+      "src/training/run_retail_agentic_grpo.py": "8c581a4b221504ade020285073002c28b507d806905f094d9e7be9d425bda82e"
+    },
+    "python": "3.12.10",
+    "pydantic": "2.12.5",
+    "study_config_sha256": "e135d42a703a89db8ca7b23b92f4a61f322874b9a5f8fbd7ef76f317bfdc31d3",
+    "source_archive_sha256": "7957222eb893eb64563d42617e7b90fdcb8879c7facff32d4219707971bad3b6",
+    "packages": {
+      "torch": "2.12.1",
+      "transformers": "4.57.3",
+      "safetensors": "0.8.0"
+    },
+    "workload": {
+      "callable": "__main__.run_factors.<locals>.train",
+      "source_sha256": "9651b29c61b77104cdf676491add410a7c7682bf9fb9e9234924291cc642bb6f"
+    }
+  },
+  "upstream_commit": null,
+  "command": [
+    "C:\\Users\\xiaoy\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "research_infra.sft_factors",
+    "--config",
+    "configs/research_sft_factors_v1.json",
+    "--output",
+    "experiments/20261201_sft_factors_v1"
+  ]
+}

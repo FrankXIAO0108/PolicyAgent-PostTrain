@@ -67,3 +67,19 @@ configs/goal_tracking_protocol_20261005.json text eol=lf
 configs/historical_diagnostics_20261005_v1.json text eol=lf
 configs/qwen_checkpoint_reeval_20261006.json text eol=lf
 configs/reliability_harness_diagnostics_20261005.json text eol=lf
+
+# Retain exact artifact bytes used in the research run manifests on all platforms.
+experiments/20261130_research_infra_v1/** -text
+experiments/20261130_sft_mixture_cpu/** -text
+experiments/20261130_credit_assignment_v1/** -text
+experiments/20261130_opd_cpu_v1/** -text
+experiments/20261130_rsft_cpu_v1/** -text
+experiments/20261201_dpo_ppo_cpu_v1/** -text
+experiments/20261201_sft_factors_v1/** -text
+experiments/20261201_retail_factors_v1/** -text
+experiments/20261201_http_teacher_v1/** -text
+experiments/paper_registry/** -text
+experiments/20261201_ppo_reward_v1/** -text
+experiments/20261201_scalar_token_contract_v2/** -text
+experiments/20261201_episode_teacher_v1/** -text
+experiments/20261201_run_management_v1/** -text

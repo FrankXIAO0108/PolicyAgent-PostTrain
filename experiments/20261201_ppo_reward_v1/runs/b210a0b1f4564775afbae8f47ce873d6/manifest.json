@@ -1,0 +1,314 @@
+{
+  "schema_version": "research-run-v1",
+  "run_id": "b210a0b1f4564775afbae8f47ce873d6",
+  "status": "STARTED",
+  "started_at": "2026-12-01T01:25:00.461971+00:00",
+  "config": {
+    "study": "Counter PPO training reward",
+    "kind": "reward",
+    "hypothesis": "Adding execution feedback changes the training signal on valid wrong-direction actions.",
+    "factors": [
+      "reward.recipe"
+    ],
+    "seed": 11,
+    "variant": "terminal_and_execution",
+    "settings": {
+      "dataset": {
+        "train_tasks": [
+          {
+            "task_id": "up-56",
+            "input": "raise counter from 56",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 56,
+              "goal": 57
+            }
+          },
+          {
+            "task_id": "down-56",
+            "input": "lower counter from 56",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 56,
+              "goal": 55
+            }
+          },
+          {
+            "task_id": "up-57",
+            "input": "raise counter from 57",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 57,
+              "goal": 58
+            }
+          },
+          {
+            "task_id": "down-57",
+            "input": "lower counter from 57",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 57,
+              "goal": 56
+            }
+          },
+          {
+            "task_id": "up-58",
+            "input": "raise counter from 58",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 58,
+              "goal": 59
+            }
+          },
+          {
+            "task_id": "down-58",
+            "input": "lower counter from 58",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 58,
+              "goal": 57
+            }
+          },
+          {
+            "task_id": "up-59",
+            "input": "raise counter from 59",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 59,
+              "goal": 60
+            }
+          },
+          {
+            "task_id": "down-59",
+            "input": "lower counter from 59",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 59,
+              "goal": 58
+            }
+          },
+          {
+            "task_id": "up-60",
+            "input": "raise counter from 60",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 60,
+              "goal": 61
+            }
+          },
+          {
+            "task_id": "down-60",
+            "input": "lower counter from 60",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 60,
+              "goal": 59
+            }
+          },
+          {
+            "task_id": "up-61",
+            "input": "raise counter from 61",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 61,
+              "goal": 62
+            }
+          },
+          {
+            "task_id": "down-61",
+            "input": "lower counter from 61",
+            "split": "TRAIN",
+            "metadata": {
+              "initial": 61,
+              "goal": 60
+            }
+          }
+        ],
+        "eval_initials": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          89
+        ],
+        "held_out_sha256": "c9b36d35e9b2b9ce92954f9d3b81805a446918fb96dc4bcabe6029fc62702111",
+        "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361"
+      },
+      "model": {
+        "device": "cpu",
+        "student_by_seed": {
+          "7": {
+            "student": {
+              "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+              "variant": "balanced",
+              "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+              "weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+              "files": {
+                "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+                "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+                "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+              }
+            }
+          },
+          "11": {
+            "student": {
+              "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+              "variant": "balanced",
+              "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+              "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+              "files": {
+                "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+                "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+                "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+              }
+            }
+          }
+        },
+        "architecture": "GPT2LMHeadModel"
+      },
+      "prompt": {
+        "generator": "counter-sft-v1",
+        "codec": "utf8-byte-sft-v1"
+      },
+      "training": {
+        "method": "ppo",
+        "optimizer": "AdamW",
+        "learning_rate": 0.0005,
+        "rounds": 3,
+        "batch_size": 4,
+        "samples_per_prompt": 4,
+        "update_epochs": 2,
+        "temperature": 0.25,
+        "clip": 0.2,
+        "value_coefficient": 0.5
+      },
+      "sampling": {
+        "decoder": "fresh temperature-scaled categorical",
+        "max_new_tokens": 8
+      },
+      "evaluation": {
+        "decode": "unconstrained greedy",
+        "oracle": "counter final state"
+      },
+      "reward": {
+        "recipe": {
+          "weights": {
+            "task_completion": 1.0,
+            "executable_command": 1.0
+          }
+        },
+        "scale": "signed-unit-v1"
+      },
+      "environment": "in_memory_counter",
+      "tools": [
+        "add"
+      ],
+      "task_ids": [
+        "up-84",
+        "down-84",
+        "up-85",
+        "down-85",
+        "up-86",
+        "down-86",
+        "up-87",
+        "down-87",
+        "up-88",
+        "down-88",
+        "up-89",
+        "down-89"
+      ]
+    }
+  },
+  "config_sha256": "3ce48c9637394473f4c38482075e5f410eaa08f7d265dc55b3b68e05430380a1",
+  "source": {
+    "project_commit": "53a733f214a63eac3ff5218670bfab7eaeb4da02",
+    "source_sha256": {
+      "contracts/__init__.py": "3ed11c1d6476cb07a15e4851a8d84e5234f0c06a0537dc24701c34277773e001",
+      "contracts/api_budget.py": "03c23f92a6452dde53e85163060725be4efaf57fb51ca374eeb2d548ec832cc7",
+      "contracts/consent.py": "2a5d10fb2103401d1100cff64f03e5b1d5ed192905f830682c1662dabda27a7f",
+      "contracts/episode.py": "0b26e354e8704df817b3af090d0f6986dc0bb1f6f02d13fae21fa3782ca37d1f",
+      "contracts/json_io.py": "d5579a3d2f84c40931804dbc28f8b6fcfed890f17004adce7d928f1f061575bc",
+      "contracts/model.py": "d253651a1153f04f05ea194eb53435a2ba27bf0333ae5987bd299a3124dac0e3",
+      "contracts/model_loading.py": "b14585634e306501efb5baf7f2eabaad779a76c7a12f754f537a6b74d35111cf",
+      "contracts/provenance.py": "76fd30351586adb27d1f1aa0de717989a6372296edf590aab4148ed43308ef9b",
+      "contracts/request_ledger.py": "952e92af30186128566dc092efefe791fe47ab18c1ec5ce3b535c3bcface2bdc",
+      "contracts/supervision.py": "29ef7efd0f0eb94a87e791556ecb877b63e494cca01e4fe56c36886af76853ee",
+      "contracts/tokenizer.py": "27b8ec4b7c8bf1f830fb65c70c8e3e5f9a5bb7664adea2af9ad5edf2184a5a13",
+      "contracts/tool_output.py": "91e195fdbdee0db9d6ae4b86c6637e3437a8217aabd675294f6cd7711496bb04",
+      "contracts/trace.py": "5fd489adac7f7f2f1ec23318eef0248f123b377bbc4befff8fe93b18895f3a4a",
+      "research_infra/__init__.py": "9fe2e254db8e430c271d459b3472517f26d2df5275f9397f150436f268e8bd70",
+      "research_infra/__main__.py": "789e5bba0ffea0b116116e5eb12450fd223d98dea003770fdbc266f48163ee34",
+      "research_infra/_artifact_io.py": "9b0c95a8ab1abd2fe383269b38118302fdb8629a454e7e7ea27e25b6bf152eb7",
+      "research_infra/_versions.py": "ee2718264d46c7721e6cb4693f6eec5d2f60f071b9c1f8268f8863533949d0e8",
+      "research_infra/analysis.py": "c5ab5fd2949e830978f748dbb19b6652ef0176bdda3f3a994cd0d0af5c8c5d93",
+      "research_infra/checkpoints.py": "a800b457151b9594a92c07d27c7c0bb9d6caf02fb7005a9fe9cb11ce91d0e04c",
+      "research_infra/counter_sources.py": "3731b8c2f681b1a22fa6cb7f387d0b909594f473fd560f7f1775a6086a690319",
+      "research_infra/credit.py": "55990b6e4daf1ccdc0eb346874e5612c6f7f953c62f026c5b4f60b141a98f0aa",
+      "research_infra/credit_study.py": "53fa6aa2c2fc774ff061b7d242eea573ac9699560c087198013cd98b537d9bc1",
+      "research_infra/datasets.py": "385cb02d50217f49851c7c8757dd36a2285415ec4d56fbf51967aa32c49a1d52",
+      "research_infra/demo.py": "9c1f36afcb8aca1f04cc7b83b7890253c4da52c26ddaac130980f54ab1a290a2",
+      "research_infra/dpo_cpu.py": "c72b7546ea2d15978189241b7a82c38ed0f629cde179dbaf4a46aeb6259502d6",
+      "research_infra/episode_teacher.py": "6582f59cc9f9c0651ab266e81de0f8621b911064fefda4ee9025d9cf120942d0",
+      "research_infra/evaluation.py": "caf2445f8c83632cec226b5abb821b807329f4ce8fd94913706bb684a6b0b02c",
+      "research_infra/failures.py": "34184144ccbdedb005dabe6d2b8bbeb4ac2b4a3c127aed7a31ea70148b879e9f",
+      "research_infra/goalbench_trajectory.py": "bc4dc3ff23b1b61eb806678804a62980166b890f49a9a8ed61f43db88e67b9cc",
+      "research_infra/http_teacher.py": "8748b5a4b9f98d35c1c9174e669419ad26d66d663cea197e8ac4ecf18bd5556a",
+      "research_infra/local_teacher.py": "7ba14acd990eff4483c8336c585e6a89a6bd8d09519c869c3d5b96390e97dbaf",
+      "research_infra/opd_cpu.py": "1f664a057171872ef1f33d10fb0ea534867711815b36cb7adae6e45ce21c6899",
+      "research_infra/opd_study.py": "135bd06e717c67bd085f6f570b6e770f072b1f34225140f282df011631a150d9",
+      "research_infra/ppo_cpu.py": "0a913c599f0ad6c432762ad4eb4e469f94f61a3a37dc675fff0467dabe66f6b4",
+      "research_infra/ppo_reward_study.py": "4b30e3c428e38daa47b0060ff405aa38c9dfbcd09e4a9ba7d3d466b2f5fac548",
+      "research_infra/preference_study.py": "96c4bf0c8a57c4552d82ca1a5bd9087f8be07e4b48daccdd546a2b9107740f65",
+      "research_infra/prompts.py": "15a0667bb20c6e89d02520fce72faeaf1396d15c9a43ee9d26267b7bf6a9c749",
+      "research_infra/replay.py": "1e06c329a298d882bad1fde3e176f8eb88f8f4f2ad43432aa8a1aadf65ad5d17",
+      "research_infra/resources.py": "4a29cd26fbcf76f340a10815d8846ebfcb2684f8f5ec885b7a4bf615345f1865",
+      "research_infra/retail_ablation.py": "346062e13bf797a4d3e6f9da3439a687f12953abb6dd8903618f48058595644f",
+      "research_infra/retail_study.py": "3323954c9b849c24bc6249c6e3586456532d4795eb49cd927512b1c981cd2d63",
+      "research_infra/rewards.py": "c9ff80636ceb4a39538f6cec7e791fe576fbf5df224f787e576251324763a9a4",
+      "research_infra/rsft_candidates.py": "9d58969351b1b723ee9b251ba29240832c1417c8365f7b7e3744b665e5f3591c",
+      "research_infra/rsft_fit.py": "5f2b60413982ee61da1ff7de81ae1756242a90d523f10f21ff3d93c57edb1988",
+      "research_infra/rsft_study.py": "952e78b3f38ab581a76936b9ba776c5991cc49caf018e294dc17f629a2045081",
+      "research_infra/sft_counter.py": "ccc0f6bcf1dce251feeae37f45099e7ca71b4536af756c34f36d0fa01b2918ba",
+      "research_infra/sft_factors.py": "9651b29c61b77104cdf676491add410a7c7682bf9fb9e9234924291cc642bb6f",
+      "research_infra/sft_lm.py": "ebed7db3617f30684cda1b85e33f5bccd6c075997e418e7b4d30257c06b753b2",
+      "research_infra/sft_mixture.py": "0505aba517cb63531f2324f4b8a577582f7fa5b34b1272b7ec21a4d401d2dcc9",
+      "research_infra/sft_token_evidence.py": "8d5d748fbe91da0cd98d7ad3144aeee86151671e95283e48f14a32647c2a9f8b",
+      "research_infra/studies.py": "306d38c708270356c776e034868226f2fb96eb8223a8119fda065c89c9573566",
+      "research_infra/tau2_accounting.py": "29aae24acc510a4d9a9444972ada76ec693bbbf38c456506e1590f8d9632c9f4",
+      "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+      "research_infra/tracker.py": "31e458ca005cd44d58eab59f29c5a07303080f0352e1c7afb5b558ef19dbe374",
+      "research_infra/training.py": "4f56e77e7c3c70351b65a7000ddbf5c4d401eed6568863073de898dbd0c725e3",
+      "research_infra/training_demo.py": "dc7ff522ac34df042c00333ad6c41679c3fca930200527a38ef9c2cbde8a5bc0",
+      "research_infra/trajectory.py": "957e9a714160e6fb54755c960c956fd10352e077b0892be5dd126a9edcf0fd87",
+      "src/evaluation/db_diff.py": "850a56f166182d252bb0eb5af22a2625fad3d03fc413b71ac40afe893d2d4e46",
+      "src/rl/profiling.py": "df1e6e3bf2f1be79ceb5cca98a835ee02c8bc4e86d8dfb23d32c36d29cdaf0d4",
+      "src/rl/user_simulator_fail_fast.py": "5cea618c5d10b6e87bb4ef384836d565c8afb2474b0fc1426b94ec5de031300f",
+      "src/training/dirhash.py": "9180ed3a4f1e6a580509eca8a1591c6f7badf86a4c766864368229175191a683",
+      "src/training/run_retail_agentic_grpo.py": "8c581a4b221504ade020285073002c28b507d806905f094d9e7be9d425bda82e"
+    },
+    "python": "3.12.10",
+    "pydantic": "2.12.5",
+    "packages": {
+      "torch": "2.12.1",
+      "transformers": "4.57.3",
+      "safetensors": "0.8.0"
+    },
+    "study_config_sha256": "868da8186375e9aa197b9e3029aa82b057e088fc4e2d88c2e31b1202688bc6f9",
+    "source_archive_sha256": "7d28a31bd47f907034d6bfaaa801504db3fa949a90cb1716c5093b4c94ea42a5",
+    "workload": {
+      "callable": "__main__.run_reward_study.<locals>.workload",
+      "source_sha256": "4b30e3c428e38daa47b0060ff405aa38c9dfbcd09e4a9ba7d3d466b2f5fac548"
+    }
+  },
+  "upstream_commit": null,
+  "command": [
+    "C:\\Users\\xiaoy\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "research_infra.ppo_reward_study",
+    "--config",
+    "configs/research_ppo_reward_v1.json",
+    "--output",
+    "experiments/20261201_ppo_reward_v1"
+  ]
+}

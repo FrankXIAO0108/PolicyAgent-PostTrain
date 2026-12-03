@@ -1,0 +1,32 @@
+{
+  "config": {
+    "backend": "toy_scalar",
+    "seed": 0,
+    "updates": 1,
+    "group_size": 4,
+    "buffer_capacity_groups": 1,
+    "max_steps": 3,
+    "max_completion_tokens": 32,
+    "learning_rate": 0.5,
+    "clip_epsilon": 0.2,
+    "beta": 0.02,
+    "initial_logit": 0.0
+  },
+  "task": {
+    "task_id": "arithmetic",
+    "seed": 0,
+    "prompt": "lookup, add, submit"
+  },
+  "candidate_seeds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "scalar_snapshot": {
+    "version": 0,
+    "backend": "toy_scalar",
+    "state_json": "{\"logit\":0.0}"
+  },
+  "codec": "arithmetic symbolic token IDs"
+}

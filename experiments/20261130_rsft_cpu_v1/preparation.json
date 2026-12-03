@@ -1,0 +1,58 @@
+{
+  "bindings": {
+    "7": {
+      "file": "pools/seed-7.jsonl",
+      "sha256": "edaa4ee07ce93c186c0eac9f3bb9b4aad22363ff22cab23dde5b85c8d4b33097",
+      "selected_sha256": "12e534c3e6c5c4b176532df95a2256a97f5d2f49a52954c825e2971daf6f9681",
+      "source_run_id": "2b7c178fd89e42e48094bd95fea43e77",
+      "source_weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3"
+    },
+    "11": {
+      "file": "pools/seed-11.jsonl",
+      "sha256": "48f7173739a0d6b3dedc68540ae97aa65b9c81d28fb3326ada8054b14bcbbdb3",
+      "selected_sha256": "6fb167d79cef85cc85f0851cd02ab022eb80fac53cb0eb6aa0aacd92b921602b",
+      "source_run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+      "source_weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178"
+    }
+  },
+  "summary": {
+    "7": {
+      "candidates": 192,
+      "passed": 49,
+      "direction_counts": {
+        "up": {
+          "candidates": 96,
+          "passed": 24,
+          "prompts": 6,
+          "prompts_with_success": 6
+        },
+        "down": {
+          "candidates": 96,
+          "passed": 25,
+          "prompts": 6,
+          "prompts_with_success": 6
+        }
+      },
+      "sampling_and_selection_seconds": 5.844296999996004
+    },
+    "11": {
+      "candidates": 192,
+      "passed": 44,
+      "direction_counts": {
+        "up": {
+          "candidates": 96,
+          "passed": 28,
+          "prompts": 6,
+          "prompts_with_success": 6
+        },
+        "down": {
+          "candidates": 96,
+          "passed": 16,
+          "prompts": 6,
+          "prompts_with_success": 6
+        }
+      },
+      "sampling_and_selection_seconds": 0.599572499995702
+    }
+  }
+}

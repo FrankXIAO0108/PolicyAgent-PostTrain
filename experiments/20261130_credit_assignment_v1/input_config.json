@@ -1,0 +1,7 @@
+{
+  "schema_version": "sft-credit-ablation-v1",
+  "source_study": "../experiments/20261130_sft_mixture_cpu",
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "methods": ["episode", "action"],
+  "reward": "signed_outcome_v1"
+}

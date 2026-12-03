@@ -1,0 +1,253 @@
+{
+  "files_or_node_groups": 35,
+  "selected": 133,
+  "all_exit_zero": true,
+  "space_parameter_extra": {
+    "node": "tests/test_policy_mcp.py::test_signed_but_stale_or_wrong_scope_grant_is_rejected[user_text-yes if the refund goes elsewhere-INVALID_CONSENT]",
+    "exit": 0,
+    "summary": "1 passed, 1 warning in 4.81s"
+  },
+  "patch_dict_probe": {
+    "git_before": 0,
+    "git_after": 128,
+    "git_after_stderr": "error: missing config value GIT_CONFIG_VALUE_0\nfatal: unable to parse command-line config"
+  },
+  "source": "research_infra_legacy_core_20261130.txt",
+  "excluded_optional_failure_nodes": 61,
+  "rerun_log": "research_infra_legacy_retry_20261130.jsonl",
+  "clean_processes": [
+    {
+      "file": "tests/test_api_chat.py",
+      "selected": 13,
+      "exit": 0,
+      "summary": "13 passed, 1 warning in 16.71s"
+    },
+    {
+      "file": "tests/test_api_smoke.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 2.78s"
+    },
+    {
+      "file": "tests/test_baseline_lineage_verification.py",
+      "selected": 4,
+      "exit": 0,
+      "summary": "4 passed in 0.86s"
+    },
+    {
+      "file": "tests/test_checkpoint_protocol.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed, 1 warning in 7.23s"
+    },
+    {
+      "file": "tests/test_completion_budget_terminal_failure.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.28s"
+    },
+    {
+      "file": "tests/test_confirmation_revision.py",
+      "selected": 7,
+      "exit": 0,
+      "summary": "7 passed, 1 warning in 12.30s"
+    },
+    {
+      "file": "tests/test_fault_schedule.py",
+      "selected": 12,
+      "exit": 0,
+      "summary": "12 passed, 1 warning in 13.12s"
+    },
+    {
+      "file": "tests/test_historical_diagnostics.py",
+      "selected": 2,
+      "exit": 0,
+      "summary": "2 passed, 1 warning in 7.09s"
+    },
+    {
+      "file": "tests/test_local_aftersales.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed, 1 warning in 7.12s"
+    },
+    {
+      "file": "tests/test_package_boundaries.py",
+      "selected": 4,
+      "exit": 0,
+      "summary": "4 passed, 1 warning in 27.16s"
+    },
+    {
+      "file": "tests/test_policy_integration.py",
+      "selected": 7,
+      "exit": 0,
+      "summary": "7 passed, 1 warning in 9.28s"
+    },
+    {
+      "file": "tests/test_posttrain_adversarial_evaluation.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.28s"
+    },
+    {
+      "file": "tests/test_posttrain_engineering_smoke.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.24s"
+    },
+    {
+      "file": "tests/test_reliability_harness.py",
+      "selected": 2,
+      "exit": 0,
+      "summary": "2 passed, 1 warning in 7.77s"
+    },
+    {
+      "file": "tests/test_reliability_scenarios.py",
+      "selected": 8,
+      "exit": 0,
+      "summary": "8 passed, 1 warning in 9.42s"
+    },
+    {
+      "file": "tests/test_resumable_api.py",
+      "selected": 11,
+      "exit": 0,
+      "summary": "11 passed, 1 warning in 25.96s"
+    },
+    {
+      "file": "tests/test_resumable_store.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed, 1 warning in 6.97s"
+    },
+    {
+      "file": "tests/test_retail_agentic_rl.py::RetailAgenticSplitTests::test_git_upstream_accepts_crlf_for_bound_lf_text",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.84s"
+    },
+    {
+      "file": "tests/test_retail_agentic_rl.py::RetailAgenticSplitTests::test_staged_prescreen_changes_only_the_reward_configuration",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.14s"
+    },
+    {
+      "file": "tests/test_retail_agentic_rl.py::RetailAgenticSplitTests::test_task44_reward_ab_10step_configs_change_only_reward",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.24s"
+    },
+    {
+      "file": "tests/test_retail_agentic_rl.py::RetailAgenticSplitTests::test_task44_reward_ab_configs_change_only_reward",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.23s"
+    },
+    {
+      "file": "tests/test_retail_agentic_rl.py::RetailAgenticSplitTests::test_task44_reward_ab_post_eval_changes_only_model_binding",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.26s"
+    },
+    {
+      "file": "tests/test_retail_agentic_rl.py::RetailAgenticSplitTests::test_task44_reward_ab_presample_configs_change_only_reward",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.22s"
+    },
+    {
+      "file": "tests/test_retail_agentic_rl.py::RetailAgenticSplitTests::test_write_coverage_diagnostic_changes_only_sampling_count",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.15s"
+    },
+    {
+      "file": "tests/test_semantic_shadow_judge.py",
+      "selected": 2,
+      "exit": 0,
+      "summary": "2 passed in 0.44s"
+    },
+    {
+      "file": "tests/test_task113_prescreen_configs.py",
+      "selected": 3,
+      "exit": 0,
+      "summary": "3 passed in 0.41s"
+    },
+    {
+      "file": "tests/test_task113_staged_accumulation.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.14s"
+    },
+    {
+      "file": "tests/test_task44_hybrid_reward.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.16s"
+    },
+    {
+      "file": "tests/test_task44_reward_evidence.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.14s"
+    },
+    {
+      "file": "tests/test_task44_rule_only_return.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.13s"
+    },
+    {
+      "file": "tests/test_task44_staged_50step_config.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.15s"
+    },
+    {
+      "file": "tests/test_task44_terminal_50step_config.py",
+      "selected": 1,
+      "exit": 0,
+      "summary": "1 passed in 0.23s"
+    },
+    {
+      "file": "tests/test_turn_shadow_integration.py",
+      "selected": 3,
+      "exit": 0,
+      "summary": "3 passed, 1 warning in 7.54s"
+    },
+    {
+      "file": "tests/test_policy_mcp.py",
+      "selected": 13,
+      "exit": 0,
+      "summary": "13 passed, 1 warning in 16.93s"
+    },
+    {
+      "file": "tests/test_rescore.py",
+      "selected": 22,
+      "exit": 0,
+      "summary": "22 passed, 1 warning in 17.14s"
+    }
+  ],
+  "optional_file_reruns": {
+    "test_rollout_diagnostics.py": "86 passed in 4.85s",
+    "test_accumulation_contract.py": "15 passed in 6.35s",
+    "test_plot_grpo_training_curves.py": "4 passed in 1.10s",
+    "test_retail_agentic_rl.py": "85 passed, 1 warning in 8.35s",
+    "test_completion_budget_terminal_failure.py": "15 passed, 1 warning in 5.57s",
+    "test_task113_prescreen_configs.py": "5 passed in 0.33s",
+    "test_task113_staged_accumulation.py": "27 passed in 0.14s",
+    "test_task44_hybrid_reward.py": "49 passed, 1 warning in 7.60s",
+    "test_task44_reward_evidence.py": "32 passed in 0.14s",
+    "test_task44_rule_only_return.py": "3 passed in 0.13s",
+    "test_task44_staged_50step_config.py": "4 passed in 0.12s",
+    "test_task44_terminal_50step_config.py": "7 passed in 0.16s",
+    "test_posttrain_engineering_smoke.py": "6 passed in 0.30s",
+    "test_sft_tokenizer_compat.py": "4 passed in 4.09s"
+  },
+  "raw_log_sha256": {
+    "research_infra_legacy_retry_20261130.jsonl": "54f4b46b3429e4a0fd97d27c5d788d9948dd7c8e3634b837c6f5e7c372e46ed1",
+    "research_infra_legacy_core_20261130.txt": "ed804db7169bcc0537b821def7836db79f3ca702701e6ca5ce1f97b0a704efd7",
+    "research_infra_legacy_optional_20261130.txt": "404aa55ed82774f44dc1e56fd3d305550d23e5ad57590184785efb485f9353c8",
+    "research_infra_legacy_audited_loop_20261130.txt": "bffd3112d8d968b697c2574dc284d4e971a418fdd7745a50b32947ae537b51ac",
+    "research_infra_legacy_tokenizer_20261130.txt": "85c6eef986c00b5702c1869688325cc55639cce47c64edb377a678a9061a05f4"
+  }
+}

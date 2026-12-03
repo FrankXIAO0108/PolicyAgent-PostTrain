@@ -1,0 +1,81 @@
+{
+  "schema_version": "token-nll-diagnostic-v1",
+  "source": "tokens.json/logprob",
+  "source_sha256": "176b1f3fc14e9ef5e0dfdeeb6790940e04c8654dedaa89af05fbfd3fcfd57064",
+  "rule": "negative LM logprob on action tokens",
+  "used_for_update": false,
+  "measurements": [
+    {
+      "episode_id": "g0/c0",
+      "token_position": 0,
+      "token_id": 1,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c0",
+      "token_position": 4,
+      "token_id": 2,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c0",
+      "token_position": 7,
+      "token_id": 3,
+      "diagnostic_sft_nll": 0.6931471805599453
+    },
+    {
+      "episode_id": "g0/c1",
+      "token_position": 0,
+      "token_id": 1,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c1",
+      "token_position": 4,
+      "token_id": 2,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c1",
+      "token_position": 7,
+      "token_id": 4,
+      "diagnostic_sft_nll": 0.6931471805599453
+    },
+    {
+      "episode_id": "g0/c2",
+      "token_position": 0,
+      "token_id": 1,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c2",
+      "token_position": 4,
+      "token_id": 2,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c2",
+      "token_position": 7,
+      "token_id": 3,
+      "diagnostic_sft_nll": 0.6931471805599453
+    },
+    {
+      "episode_id": "g0/c3",
+      "token_position": 0,
+      "token_id": 1,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c3",
+      "token_position": 4,
+      "token_id": 2,
+      "diagnostic_sft_nll": -0.0
+    },
+    {
+      "episode_id": "g0/c3",
+      "token_position": 7,
+      "token_id": 3,
+      "diagnostic_sft_nll": 0.6931471805599453
+    }
+  ]
+}

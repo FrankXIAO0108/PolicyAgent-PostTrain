@@ -1,0 +1,17 @@
+{
+  "schema_version": "retail-tool-role-study-v1",
+  "suite": "../benchmark_release/modular_data/tasks.v2.json",
+  "suite_sha256": "517150c0159ba4e68066b70f06590ffd595a7833a9fbaa0106af273c8a26aa23",
+  "upstream_commit": "58e5e1ace69302e6982d27014569c03e0ffccdd2",
+  "seed": 0,
+  "limits": {"steps": 24, "tools": 64, "user_turns": 10, "same_read": 4},
+  "tool_levels": ["all", "without_product_details"],
+  "role_levels": ["proposer_only", "proposer_with_controller"],
+  "task_ids": [
+    "side_question", "delayed_details", "swap_item", "shrink_scope", "change_destination",
+    "post_confirm_destination", "withdraw_request", "non_delivered", "unavailable_exchange",
+    "missing_identity", "deny_confirmation", "conditional_confirmation", "empty_read",
+    "read_timeout", "parameter_error", "write_unknown_before", "write_unknown_after",
+    "duplicate_request", "request_not_refund", "feasible_exchange"
+  ]
+}

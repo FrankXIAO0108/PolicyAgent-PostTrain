@@ -1,0 +1,138 @@
+{
+  "study": "CPU SFT data mixture",
+  "kind": "data_mixture",
+  "hypothesis": "Changing the up/down action mix affects greedy execution on balanced unseen counters.",
+  "settings": {
+    "model": {
+      "architecture": "GPT2LMHeadModel",
+      "device": "cpu",
+      "dtype": "float32",
+      "initialization": "random per paired seed",
+      "dropout": 0,
+      "width": 32,
+      "heads": 2,
+      "layers": 1,
+      "context_length": 48
+    },
+    "dataset": {
+      "sources": {
+        "down@v1": {
+          "source": "down@v1",
+          "kind": "synthetic",
+          "version_sha256": "6e78e48147d7f38be094a2aeeeea5beab5076d065ff42205d1bd87afd235a9cf",
+          "manifest_sha256": null,
+          "dataset_sha256": null,
+          "origin": null
+        },
+        "eval@v1": {
+          "source": "eval@v1",
+          "kind": "synthetic",
+          "version_sha256": "eee06d0726708537b496c037c239a669676fb1b1c73602071bdb11c417c2491b",
+          "manifest_sha256": null,
+          "dataset_sha256": null,
+          "origin": null
+        },
+        "up@v1": {
+          "source": "up@v1",
+          "kind": "synthetic",
+          "version_sha256": "e8de4d1e913c072ad18eea2957c445d4380196f0ac7d759d00b977501ad43d51",
+          "manifest_sha256": null,
+          "dataset_sha256": null,
+          "origin": null
+        }
+      },
+      "train_initials": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "eval_initials": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "held_out_sha256": "3b953c04286f2a0a6ac1c22a3c9cff0876e0bb3457bece56e4bd9ebd004aaa92"
+    },
+    "prompt": {
+      "generator": "counter-sft-v1",
+      "codec": "utf8-byte-sft-v1"
+    },
+    "training": {
+      "batch_size": 4,
+      "epochs": 10,
+      "learning_rate": 0.003,
+      "optimizer": "AdamW",
+      "weight_decay": 0.0,
+      "loss": "causal_target_cross_entropy",
+      "epoch_order": "repeat initial sample order"
+    },
+    "evaluation": {
+      "decoder": "unconstrained_greedy",
+      "max_new_tokens": 8,
+      "protocol": "before and reloaded final checkpoint",
+      "task_oracle": "counter terminal state"
+    },
+    "sampling": {
+      "mode": "manual",
+      "size": 12,
+      "weights": {},
+      "seed": "run.seed"
+    },
+    "reward": "none during training",
+    "tools": [
+      "add"
+    ],
+    "environment": "in_memory_counter",
+    "task_ids": [
+      "up-20",
+      "down-20",
+      "up-21",
+      "down-21",
+      "up-22",
+      "down-22",
+      "up-23",
+      "down-23",
+      "up-24",
+      "down-24",
+      "up-25",
+      "down-25"
+    ]
+  },
+  "factors": [
+    "sampling.weights"
+  ],
+  "seeds": [
+    7,
+    11
+  ],
+  "variants": {
+    "up_heavy": {
+      "sampling.weights": {
+        "up@v1": 3,
+        "down@v1": 1
+      }
+    },
+    "balanced": {
+      "sampling.weights": {
+        "up@v1": 1,
+        "down@v1": 1
+      }
+    }
+  }
+}

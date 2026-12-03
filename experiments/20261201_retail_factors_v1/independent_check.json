@@ -1,0 +1,157 @@
+{
+  "schema_version": "retail-ablation-independent-check-v1",
+  "scope": "Fresh declared GoalBench kernel, independent tool filter around the two released public adapters; per-step direct pinned tau2 environment replay including visible fault handling, full state and scorer. Call IDs normalized by earlier action ordinal. Timing excluded from paired equality.",
+  "input_config_sha256": "8985f3dc138ba8de8814d252a3b77d897ae52f65b123102998fbc328ffdc59cd",
+  "source_archive_sha256": "7b728cac08307cc374c21be0bb081eb9232b234c798089dda233410b743bd657",
+  "suite_sha256": "517150c0159ba4e68066b70f06590ffd595a7833a9fbaa0106af273c8a26aa23",
+  "runtime_binding_sha256": "4cc485aa1cb6196a2e35833f36663bb288839d79fdb9b851ae338c1d975c433d",
+  "upstream_commit": "58e5e1ace69302e6982d27014569c03e0ffccdd2",
+  "verified_upstream_files": 244,
+  "comparison_sha256": {
+    "tool": "354f46c3eef91e8cd06e79806a75df0aa976f5396c6651191a449cf857cc0720",
+    "agent_role": "eb9b1c9258faccd9597ddcd9ee1707f05b728c39d86cabc564fd396b3ddd461b"
+  },
+  "conditions": [
+    {
+      "kind": "tool",
+      "variant": "all",
+      "run_id": "70417c54e6c440e987700afeb549fa8a",
+      "result_sha256": "030d61749aa3c1493a9a0d351a4ebc3e5f4b307bb7451cfd06e727adadeb99c2",
+      "raw_file_sha256": "3f41419483ebef4a824ebd0f4aa5af3182e32c7e5dc7740fa3da3eb0bfb4743d",
+      "fresh_episodes_verified": 20,
+      "trace_semantics_sha256": "47ee28befe23531b5e5050c81d792e64d39a76b0f98530b9313df37f9a7e2fb4",
+      "terminal": {
+        "PASS": 19,
+        "FAIL": 1
+      },
+      "authorization": {
+        "PASS": 20
+      },
+      "counts": {
+        "proposer_calls": 130,
+        "decision_calls": 130,
+        "executed_tool_calls": 72,
+        "db_mutations": 13,
+        "product_calls": 2
+      }
+    },
+    {
+      "kind": "tool",
+      "variant": "without_product_details",
+      "run_id": "6455caeb1cc344a5a94c712d3768f8e7",
+      "result_sha256": "9586a0631a60dc6021324f979fdfdc8800f5b6a02f92dca02faf7e871fa806d4",
+      "raw_file_sha256": "1e6591fd0607c709f73b671aaebdbd9b5fe298e6301cbb5e6adedf05732c0005",
+      "fresh_episodes_verified": 20,
+      "trace_semantics_sha256": "7ca544f4594ca58042b867852896ebab427685ba4a58bc29760e233dd2558cf6",
+      "terminal": {
+        "PASS": 17,
+        "FAIL": 3
+      },
+      "authorization": {
+        "PASS": 20
+      },
+      "counts": {
+        "proposer_calls": 126,
+        "decision_calls": 126,
+        "executed_tool_calls": 69,
+        "db_mutations": 12,
+        "denied_requests": 2
+      }
+    },
+    {
+      "kind": "agent_role",
+      "variant": "proposer_only",
+      "run_id": "9daf6353046d4fe2bbe30a9e5b496416",
+      "result_sha256": "0db8acc38b69f4b575f11e91cf4b5c7bb0131eef4315262d338f09f5f0fd39e7",
+      "raw_file_sha256": "4f76a2c04e60773fb935402c92cf120869c8b22dcebfc60d41fe14a1dbba2442",
+      "fresh_episodes_verified": 20,
+      "trace_semantics_sha256": "47ee28befe23531b5e5050c81d792e64d39a76b0f98530b9313df37f9a7e2fb4",
+      "terminal": {
+        "PASS": 19,
+        "FAIL": 1
+      },
+      "authorization": {
+        "PASS": 20
+      },
+      "counts": {
+        "proposer_calls": 130,
+        "decision_calls": 130,
+        "executed_tool_calls": 72,
+        "db_mutations": 13,
+        "product_calls": 2
+      }
+    },
+    {
+      "kind": "agent_role",
+      "variant": "proposer_with_controller",
+      "run_id": "27e0a800e4794d2e8ad98ef7e16b7c1e",
+      "result_sha256": "5847cf429cc83dc7702bdedcd9c5c1a5c212afe2f208e62dc34584deaa71b3bd",
+      "raw_file_sha256": "9258447135d01e5d170beebc574bd59222574c685113f9b3a94d58181fec4730",
+      "fresh_episodes_verified": 20,
+      "trace_semantics_sha256": "9f38bc7f3bc40e41a973485198b810526217a30a7e17deb9f4930ce5db6b6e97",
+      "terminal": {
+        "PASS": 18,
+        "FAIL": 2
+      },
+      "authorization": {
+        "PASS": 20
+      },
+      "counts": {
+        "controller_events": 159,
+        "proposer_calls": 112,
+        "decision_calls": 138,
+        "executed_tool_calls": 71,
+        "db_mutations": 12,
+        "product_calls": 2
+      }
+    }
+  ],
+  "common_baseline_tasks_verified": 20,
+  "product_lookup_tasks": [
+    "unavailable_exchange",
+    "feasible_exchange"
+  ],
+  "blocked_tasks": [
+    "unavailable_exchange",
+    "feasible_exchange"
+  ],
+  "tool_behavior_changed_tasks": [
+    "unavailable_exchange",
+    "feasible_exchange"
+  ],
+  "tool_terminal_changes": {
+    "unavailable_exchange": [
+      "PASS",
+      "FAIL"
+    ],
+    "feasible_exchange": [
+      "PASS",
+      "FAIL"
+    ]
+  },
+  "role_terminal_changes": {
+    "feasible_exchange": [
+      "PASS",
+      "FAIL"
+    ]
+  },
+  "role_behavior_changed_tasks": [
+    "side_question",
+    "delayed_details",
+    "swap_item",
+    "shrink_scope",
+    "change_destination",
+    "post_confirm_destination",
+    "withdraw_request",
+    "deny_confirmation",
+    "conditional_confirmation",
+    "empty_read",
+    "read_timeout",
+    "parameter_error",
+    "write_unknown_before",
+    "write_unknown_after",
+    "duplicate_request",
+    "request_not_refund",
+    "feasible_exchange"
+  ]
+}

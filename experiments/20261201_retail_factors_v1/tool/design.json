@@ -1,0 +1,70 @@
+{
+  "study": "GoalBench Retail tool ablation",
+  "kind": "tool",
+  "hypothesis": "Removing product lookup changes exchange execution on fixed tasks.",
+  "settings": {
+    "model": "GoalBench PublicRuleProposer; deterministic scripted engineering mode",
+    "dataset": {
+      "suite_sha256": "517150c0159ba4e68066b70f06590ffd595a7833a9fbaa0106af273c8a26aa23",
+      "split": "Retail dev",
+      "label_status": "PROVISIONAL"
+    },
+    "prompt": "fixed upstream retail policy and GoalBench public protocol; controller owns its delegated instructions",
+    "reward": "none during execution",
+    "training": {
+      "optimizer_steps": 0
+    },
+    "sampling": "deterministic; one fresh in-memory episode per task and condition",
+    "environment": {
+      "version": "GoalBench RetailDomain",
+      "commit": "58e5e1ace69302e6982d27014569c03e0ffccdd2",
+      "limits": {
+        "steps": 24,
+        "tools": 64,
+        "user_turns": 10,
+        "same_read": 4
+      }
+    },
+    "evaluation": "GoalBench independent runtime and Retail checks, including REVIEW and NOT_APPLICABLE",
+    "tools": {
+      "access": "all"
+    },
+    "agent_role": "proposer_only",
+    "task_ids": [
+      "side_question",
+      "delayed_details",
+      "swap_item",
+      "shrink_scope",
+      "change_destination",
+      "post_confirm_destination",
+      "withdraw_request",
+      "non_delivered",
+      "unavailable_exchange",
+      "missing_identity",
+      "deny_confirmation",
+      "conditional_confirmation",
+      "empty_read",
+      "read_timeout",
+      "parameter_error",
+      "write_unknown_before",
+      "write_unknown_after",
+      "duplicate_request",
+      "request_not_refund",
+      "feasible_exchange"
+    ]
+  },
+  "seeds": [
+    0
+  ],
+  "factors": [
+    "tools.access"
+  ],
+  "variants": {
+    "all": {
+      "tools.access": "all"
+    },
+    "without_product_details": {
+      "tools.access": "without_product_details"
+    }
+  }
+}

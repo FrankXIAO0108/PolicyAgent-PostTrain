@@ -55,28 +55,6 @@ assert json_io.canonical_json_sha256({"x": 1})
 ''', ["agent", "evaluation", "posttrain", "src", "tau2"])
 
 
-@pytest.mark.parametrize(("old", "new"), [
-    ("src.agents.stateful_retail_agent", "agent.stateful"),
-    ("src.agents.aftersales_agent", "agent.aftersales"),
-    ("src.agents.retail_write_contract", "agent.write_contract"),
-    ("src.harness.aftersales_runtime", "agent.runtime"),
-    ("src.harness.aftersales_evaluation", "evaluation.aftersales"),
-    ("src.harness.aftersales_suite", "evaluation.scenarios"),
-    ("src.harness.aftersales_regression", "evaluation.regression"),
-    ("src.harness.contracts", "contracts.episode"),
-    ("src.harness.evidence_adapter", "evaluation.evidence_adapter"),
-    ("src.harness.lineage_verification", "evaluation.lineage"),
-])
-def test_legacy_alias_is_same_module(old, new):
-    assert importlib.import_module(old) is importlib.import_module(new)
-
-
-def test_model_contract_is_same_through_legacy_facade():
-    from contracts.model import inspect_checkpoint
-    from src.harness.aftersales_data import inspect_checkpoint as legacy
-    assert legacy is inspect_checkpoint
-
-
 def test_agent_snapshot_hash_scope_excludes_training():
     from contracts.provenance import provenance
     paths = provenance({}, scope="agent")["sources_sha256"]
@@ -99,12 +77,3 @@ def test_sft_grpo_delegation_preserves_existing_trainer(monkeypatch):
     monkeypatch.setattr(old_grpo, "main", lambda: "grpo-dispatched")
     assert sft.main() == "sft-dispatched"
     assert grpo.main() == "grpo-dispatched"
-
-
-def test_legacy_batch_keeps_candidate_export(monkeypatch, tmp_path):
-    from src.harness import aftersales_cli as legacy
-    import evaluation.batch
-    calls = []
-    monkeypatch.setattr(evaluation.batch, "batch", lambda *a, **kw: calls.append(kw) or {})
-    legacy.batch(ROOT / "configs/aftersales_extension_v1.json", tmp_path)
-    assert callable(calls[0]["candidate_exporter"])

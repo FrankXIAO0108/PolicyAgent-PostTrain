@@ -1,0 +1,237 @@
+{
+  "schema_version": "independent-counter-opd-cpu-v1",
+  "scope": "Using raw torch/Transformers only, regenerate each on-policy greedy rollout, recompute 260-way forward KL on actual student prefixes, replay reference AdamW, and decode/execute both evaluation stages including KL on fixed original prefixes. Timing excluded.",
+  "input_config_sha256": "f0d3b4ac3b7632c305e42385aed0dd513cf664ffdf683689da37c6d37cc8ac5e",
+  "comparison_sha256": "cc014da86c1fc7c008d637ae24d0a6374635da121bc60b9dc69eec1be5a54059",
+  "source_sft_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "source_archive_sha256": "15e6e4ec92c68604c7d81be0eff3b96020eac5c6c7b90d5feb7ced45d0d31f08",
+  "packages": {
+    "torch": "2.12.1",
+    "transformers": "4.57.3",
+    "safetensors": "0.8.0"
+  },
+  "tolerances": {
+    "model_weight_sha256": "exact",
+    "generated_ids_and_terminal_state": "exact",
+    "per_token_kl_abs": 1e-09,
+    "selected_model_logprob_abs": 1e-09,
+    "gradient_l2_abs": 1e-08,
+    "per_episode_nll_sum_abs": 1e-05
+  },
+  "runs": [
+    {
+      "run_id": "398a2fbdf02e45558a09e8abcb395057",
+      "result_sha256": "fc8ff9563d83f63954a00206b6c7e6b927fc2a5001a0a8a6607fbedaba71a402",
+      "seed": 7,
+      "variant": "frozen_student",
+      "artifact_hash_count": 7,
+      "training": {
+        "original_student_sha256": "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b",
+        "retrained_student_sha256": "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b",
+        "frozen_teacher_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+        "rounds": 6,
+        "optimizer_updates": 0,
+        "rollouts": 24,
+        "target_tokens": 168,
+        "eos": 24,
+        "distinct_sampling_policy_weights": 1,
+        "max_abs_per_token_kl_error": 0.0,
+        "max_abs_selected_token_logprob_error": 0.0,
+        "max_abs_step_loss_error": 0.0,
+        "max_abs_gradient_l2_error": 0.0
+      },
+      "before": {
+        "tasks": 12,
+        "successes": 6,
+        "generated_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.021606139677217646,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.2391198589688255,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "tasks": 12,
+        "successes": 6,
+        "generated_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.021606139677217646,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.2391198589688255,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      }
+    },
+    {
+      "run_id": "1f5220b3cbaa4784acd4c1ca11b1e171",
+      "result_sha256": "4ea350f47b0bdea1fdf34d142287388de7706478b1e27bb067b6ef25c33fd74b",
+      "seed": 7,
+      "variant": "on_policy_forward_kl",
+      "artifact_hash_count": 10,
+      "training": {
+        "original_student_sha256": "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b",
+        "retrained_student_sha256": "5e2e21a08d8ead1b6bbba124563fa2d863a7472ed09cabafc7beb4f5dcac43a0",
+        "frozen_teacher_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+        "rounds": 6,
+        "optimizer_updates": 6,
+        "rollouts": 24,
+        "target_tokens": 168,
+        "eos": 24,
+        "distinct_sampling_policy_weights": 6,
+        "max_abs_per_token_kl_error": 0.0,
+        "max_abs_selected_token_logprob_error": 0.0,
+        "max_abs_step_loss_error": 0.0,
+        "max_abs_gradient_l2_error": 2.220446049250313e-16
+      },
+      "before": {
+        "tasks": 12,
+        "successes": 6,
+        "generated_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.021606139677217646,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.2391198589688255,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "tasks": 12,
+        "successes": 6,
+        "generated_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.01115019842868796,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.23519500096639,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      }
+    },
+    {
+      "run_id": "8a8348ed18a042b5b962f6f5c275aeda",
+      "result_sha256": "1ff76c1e225173d74bfe17700af5964e4bc9e5fd4435158f95fa1704a48675c9",
+      "seed": 11,
+      "variant": "frozen_student",
+      "artifact_hash_count": 7,
+      "training": {
+        "original_student_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+        "retrained_student_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+        "frozen_teacher_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+        "rounds": 6,
+        "optimizer_updates": 0,
+        "rollouts": 24,
+        "target_tokens": 168,
+        "eos": 24,
+        "distinct_sampling_policy_weights": 1,
+        "max_abs_per_token_kl_error": 0.0,
+        "max_abs_selected_token_logprob_error": 0.0,
+        "max_abs_step_loss_error": 0.0,
+        "max_abs_gradient_l2_error": 0.0
+      },
+      "before": {
+        "tasks": 12,
+        "successes": 0,
+        "generated_counts": {
+          "ddd +1": 12
+        },
+        "termination_counts": {
+          "WRONG_TOOL": 12
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.03495948230726556,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.3251867294311523,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "tasks": 12,
+        "successes": 0,
+        "generated_counts": {
+          "ddd +1": 12
+        },
+        "termination_counts": {
+          "WRONG_TOOL": 12
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.03495948230726556,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.3251867294311523,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      }
+    },
+    {
+      "run_id": "4eac1024092c4b469d91266fcf11d901",
+      "result_sha256": "dd78e93905ca5a56515cdcffd838fab34d5b3b61f1a9e670cfef3314ac116f95",
+      "seed": 11,
+      "variant": "on_policy_forward_kl",
+      "artifact_hash_count": 10,
+      "training": {
+        "original_student_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+        "retrained_student_sha256": "85873cae93ec2dd9c715d905291dc1051ab1ddef3c920764aaad31ae0c5627c0",
+        "frozen_teacher_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+        "rounds": 6,
+        "optimizer_updates": 6,
+        "rollouts": 24,
+        "target_tokens": 168,
+        "eos": 24,
+        "distinct_sampling_policy_weights": 6,
+        "max_abs_per_token_kl_error": 0.0,
+        "max_abs_selected_token_logprob_error": 0.0,
+        "max_abs_step_loss_error": 0.0,
+        "max_abs_gradient_l2_error": 1.1102230246251565e-16
+      },
+      "before": {
+        "tasks": 12,
+        "successes": 0,
+        "generated_counts": {
+          "ddd +1": 12
+        },
+        "termination_counts": {
+          "WRONG_TOOL": 12
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.03495948230726556,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.3251867294311523,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "tasks": 12,
+        "successes": 6,
+        "generated_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "fixed_prefix_positions": 84,
+        "fixed_mean_teacher_student_kl": 0.016805285486859767,
+        "max_abs_fixed_position_kl_error": 0.0,
+        "target_nll": 1.3466407344454812,
+        "max_abs_target_nll_sum_error": 1.9073486328125e-06
+      }
+    }
+  ],
+  "snapshot_file_count": 45
+}

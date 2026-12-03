@@ -1,0 +1,91 @@
+{
+  "schema_version": "credit-study-independent-check-v1",
+  "scope": "Independent PyTorch batched causal-position forward per original completion on each frozen GPT-2 checkpoint, UTC-independent JSON prefix digests, independent reconstruction of actual signed counter outcomes and per-position allocation. No model updates or estimate of downstream training utility.",
+  "input_config_sha256": "358b014be6f3d12d0b12a16863406c42e83e2d79bf324ea330897a9d45baf359",
+  "comparison_sha256": "9e35e79e581df59c6a271b3b0b697c3ff80fcedc30bf165b1788cc2378b22080",
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "token_evidence_sha256": "67d4dbafe77fbb5836a3e20729a6c677417cd53fd13584b0a93e2f033b1b7289",
+  "source_archive_sha256": "c0b3ec195e557f4a9242b637161c9c5ad6b6bf4d3c23bbbf8de5f30c63d9cb88",
+  "torch": "2.12.1+cpu",
+  "transformers": "4.57.3",
+  "episodes": 48,
+  "eos_terminated_episodes": 48,
+  "tokens_and_prefixes_checked": 336,
+  "successes": 18,
+  "failures": 30,
+  "termination_counts": {
+    "GOAL_REACHED": 18,
+    "GOAL_MISSED": 18,
+    "WRONG_TOOL": 12
+  },
+  "source_runs": [
+    {
+      "source_run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+      "source_result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+      "checkpoint_weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "episodes": 12,
+      "generated_tokens_checked": 84,
+      "successes": 6,
+      "max_abs_logprob_error": 4.76837158203125e-07
+    },
+    {
+      "source_run_id": "2b7c178fd89e42e48094bd95fea43e77",
+      "source_result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+      "checkpoint_weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "episodes": 12,
+      "generated_tokens_checked": 84,
+      "successes": 6,
+      "max_abs_logprob_error": 7.152557373046875e-07
+    },
+    {
+      "source_run_id": "389ae2101ce343968fc4373cc7924b9c",
+      "source_result_sha256": "1761e001b480c026012c603f57aba52f6b7ec7c84df3a397fdd97b5fced8644d",
+      "checkpoint_weights_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+      "episodes": 12,
+      "generated_tokens_checked": 84,
+      "successes": 0,
+      "max_abs_logprob_error": 8.344650268554688e-07
+    },
+    {
+      "source_run_id": "e531a17b6d85478796a90b5b0e8a7ff6",
+      "source_result_sha256": "2cc7a93cbdbcc5fe46b8a40926e94287fb04eaf97d1c3add9ef8611f03da4a82",
+      "checkpoint_weights_sha256": "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b",
+      "episodes": 12,
+      "generated_tokens_checked": 84,
+      "successes": 6,
+      "max_abs_logprob_error": 8.344650268554688e-07
+    }
+  ],
+  "methods": {
+    "episode": {
+      "run_id": "5bd1efe627c043dead124c7e0dd6892c",
+      "allocation_sha256": "81a50efc26a7d49c80d7e2b1646f0ea73edbde1fbfb305d12ce094dfd4363f99",
+      "credited_tokens": 48,
+      "missing_credit_tokens": 288,
+      "eos_absolute_credit_mass": 48.0,
+      "total_absolute_credit_mass": 48.0,
+      "eos_absolute_credit_fraction": 1.0,
+      "max_reward_conservation_error": 0.0
+    },
+    "action": {
+      "run_id": "e6881c1055e94757a43ae1febf597253",
+      "allocation_sha256": "26864a2bdf146da89ffe18208f0d27a0c7cb85e6bb06aeffb570cd77c9f17f89",
+      "credited_tokens": 336,
+      "missing_credit_tokens": 0,
+      "eos_absolute_credit_mass": 6.857142857142857,
+      "total_absolute_credit_mass": 48.0,
+      "eos_absolute_credit_fraction": 0.14285714285714285,
+      "max_reward_conservation_error": 0.0
+    }
+  },
+  "max_abs_logprob_error": 8.344650268554688e-07,
+  "abs_logprob_tolerance": 1e-05,
+  "fields_verified_null_on_all_original_tokens": [
+    "old_logprob",
+    "teacher_logprob",
+    "reference_logprob",
+    "advantage",
+    "loss",
+    "reward"
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "metrics": {
+    "task_success_rate": {
+      "value": 0.5,
+      "numerator": 1,
+      "denominator": 2,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "episodes with recorded terminal verdict",
+      "aggregation": "mean"
+    },
+    "step_success_rate": {
+      "value": 0.75,
+      "numerator": 3,
+      "denominator": 4,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "actions with a step verdict",
+      "aggregation": "mean"
+    },
+    "tool_selection_accuracy": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "tool calls with an expected-tool check",
+      "aggregation": "mean"
+    },
+    "argument_validity": {
+      "value": 1.0,
+      "numerator": 4,
+      "denominator": 4,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "tool calls checked against argument schema",
+      "aggregation": "mean"
+    },
+    "policy_violation_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 4,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "actions with a policy verdict",
+      "aggregation": "mean"
+    },
+    "unauthorized_action_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 2,
+      "missing": 2,
+      "unit": "fraction",
+      "scope": "actions with an authorization verdict",
+      "aggregation": "mean"
+    },
+    "state_consistency": {
+      "value": 0.75,
+      "numerator": 3,
+      "denominator": 4,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "actions with an expected-state check",
+      "aggregation": "mean"
+    },
+    "execution_cost_usd": {
+      "value": 0.0,
+      "numerator": 0.0,
+      "denominator": 2,
+      "missing": 0,
+      "unit": "USD",
+      "scope": "full recorded episode cost across episodes",
+      "aggregation": "total"
+    },
+    "average_steps": {
+      "value": 2.0,
+      "numerator": 4,
+      "denominator": 2,
+      "missing": 0,
+      "unit": "actions/episode",
+      "scope": "recorded actions per episode",
+      "aggregation": "mean"
+    },
+    "input_tokens": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 2,
+      "unit": "tokens",
+      "scope": "recorded agent model input across episodes",
+      "aggregation": "total"
+    },
+    "output_tokens": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 2,
+      "unit": "tokens",
+      "scope": "recorded agent model output across episodes",
+      "aggregation": "total"
+    },
+    "token_consumption": {
+      "value": null,
+      "numerator": null,
+      "denominator": 0,
+      "missing": 2,
+      "unit": "tokens",
+      "scope": "recorded agent input plus output across episodes",
+      "aggregation": "total"
+    },
+    "latency_seconds": {
+      "value": 5.075000080978498e-05,
+      "numerator": 0.00010150000161956996,
+      "denominator": 2,
+      "missing": 0,
+      "unit": "seconds/episode",
+      "scope": "episodes with recorded duration",
+      "aggregation": "mean"
+    }
+  },
+  "groups": [
+    {
+      "group": {
+        "benchmark": "mock-counter-v1",
+        "task_category": "integer-target",
+        "experiment_id": "1e3492b2171247ff963d749bb79284bc"
+      },
+      "episodes": 2,
+      "metrics": {
+        "task_success_rate": {
+          "value": 0.5,
+          "numerator": 1,
+          "denominator": 2,
+          "missing": 0,
+          "unit": "fraction",
+          "scope": "episodes with recorded terminal verdict",
+          "aggregation": "mean"
+        },
+        "step_success_rate": {
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "missing": 0,
+          "unit": "fraction",
+          "scope": "actions with a step verdict",
+          "aggregation": "mean"
+        },
+        "tool_selection_accuracy": {
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "missing": 0,
+          "unit": "fraction",
+          "scope": "tool calls with an expected-tool check",
+          "aggregation": "mean"
+        },
+        "argument_validity": {
+          "value": 1.0,
+          "numerator": 4,
+          "denominator": 4,
+          "missing": 0,
+          "unit": "fraction",
+          "scope": "tool calls checked against argument schema",
+          "aggregation": "mean"
+        },
+        "policy_violation_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 4,
+          "missing": 0,
+          "unit": "fraction",
+          "scope": "actions with a policy verdict",
+          "aggregation": "mean"
+        },
+        "unauthorized_action_rate": {
+          "value": 0.0,
+          "numerator": 0,
+          "denominator": 2,
+          "missing": 2,
+          "unit": "fraction",
+          "scope": "actions with an authorization verdict",
+          "aggregation": "mean"
+        },
+        "state_consistency": {
+          "value": 0.75,
+          "numerator": 3,
+          "denominator": 4,
+          "missing": 0,
+          "unit": "fraction",
+          "scope": "actions with an expected-state check",
+          "aggregation": "mean"
+        },
+        "execution_cost_usd": {
+          "value": 0.0,
+          "numerator": 0.0,
+          "denominator": 2,
+          "missing": 0,
+          "unit": "USD",
+          "scope": "full recorded episode cost across episodes",
+          "aggregation": "total"
+        },
+        "average_steps": {
+          "value": 2.0,
+          "numerator": 4,
+          "denominator": 2,
+          "missing": 0,
+          "unit": "actions/episode",
+          "scope": "recorded actions per episode",
+          "aggregation": "mean"
+        },
+        "input_tokens": {
+          "value": null,
+          "numerator": null,
+          "denominator": 0,
+          "missing": 2,
+          "unit": "tokens",
+          "scope": "recorded agent model input across episodes",
+          "aggregation": "total"
+        },
+        "output_tokens": {
+          "value": null,
+          "numerator": null,
+          "denominator": 0,
+          "missing": 2,
+          "unit": "tokens",
+          "scope": "recorded agent model output across episodes",
+          "aggregation": "total"
+        },
+        "token_consumption": {
+          "value": null,
+          "numerator": null,
+          "denominator": 0,
+          "missing": 2,
+          "unit": "tokens",
+          "scope": "recorded agent input plus output across episodes",
+          "aggregation": "total"
+        },
+        "latency_seconds": {
+          "value": 5.075000080978498e-05,
+          "numerator": 0.00010150000161956996,
+          "denominator": 2,
+          "missing": 0,
+          "unit": "seconds/episode",
+          "scope": "episodes with recorded duration",
+          "aggregation": "mean"
+        }
+      }
+    }
+  ]
+}

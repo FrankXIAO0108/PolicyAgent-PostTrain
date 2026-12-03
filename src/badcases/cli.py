@@ -13,7 +13,7 @@ from pydantic import ValidationError
 
 from src.badcases.store import CaseStore
 from src.badcases.presentation import render_case
-from src.harness.evidence_adapter import adapt_source
+from evaluation.evidence_adapter import adapt_source
 
 
 def main(argv=None):

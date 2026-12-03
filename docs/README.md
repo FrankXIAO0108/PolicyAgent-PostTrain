@@ -51,6 +51,8 @@
 | Guard 离线审计 | [审计结果](../experiments/20260726_pre_action_guard_v1/guard_audit.json) |
 | SFT / GRPO 参数、日志和轨迹索引 | [技术报告及附录](../TECHNICAL_REPORT.md) |
 
+早期 Verifier 原型直接回显输入标签，因此其 [20/20 历史输出](../reports/verifier/verifier_eval.json)不能衡量预测能力。原有 16 条成功和 4 条失败样本完整保存在[同一份 JSONL](../data/verifier/verifier_dataset.jsonl)，按 `label` 可取出两个子集。
+
 部分完整轨迹与模型仅存于本地实验目录，技术报告中的本地路径不代表公开下载地址。离线示例只依赖随仓库提交的证据。
 
 ## 专题资料

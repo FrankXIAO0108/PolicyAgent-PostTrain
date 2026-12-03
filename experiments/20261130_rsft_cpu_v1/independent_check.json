@@ -1,0 +1,320 @@
+{
+  "schema_version": "counter-rsft-independent-check-v1",
+  "scope": "Independent raw torch and Transformers sampling with per-candidate RNG reconstruction, counter-state verification, deduplication and subset selection, replayed CE/AdamW, and before/after held-out model re-evaluation. Primary control is the frozen student. Phase timing excluded.",
+  "config_sha256": "ce80375b86a06ff100ebb83f2f1c05c61d2657901497cb14e2c5cff281540e36",
+  "comparison_sha256": "d809ecee25f99474d2f51766cd7c96698dc9026d3a56c23165d792209d2b45e2",
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "source_archive_sha256": "054795e2aaf2878ca526fa2211e0a9ae19d4362547165372d15fb3071ebaac98",
+  "verified_source_files": 49,
+  "packages": {
+    "torch": "2.12.1",
+    "transformers": "4.57.3",
+    "safetensors": "0.8.0"
+  },
+  "tolerance": {
+    "sampled_ids_and_rng_seeds": "exact",
+    "raw_and_tempered_logprobs_abs": 1e-09,
+    "selected_ids_and_weight_hashes": "exact",
+    "optim_step_losses_abs": 0,
+    "per_example_target_nll_sum_abs": 1e-05,
+    "pooled_mean_target_nll_abs": 1e-06
+  },
+  "pools": [
+    {
+      "candidates": 192,
+      "unique_rng_streams": 192,
+      "drawn_token_positions": 1337,
+      "successful_draws": 49,
+      "unique_successful_prompt_completion_pairs": 12,
+      "accepted_draws_by_direction": {
+        "up": 24,
+        "down": 25
+      },
+      "raw_termination_counts": {
+        "GOAL_MISSED": 64,
+        "INVALID_ARGUMENTS": 54,
+        "GOAL_REACHED": 49,
+        "MISSING_EOS": 21,
+        "INVALID_COMMAND": 2,
+        "WRONG_TOOL": 2
+      },
+      "max_abs_model_and_tempered_policy_logprob_error": 0.0,
+      "seed": 7,
+      "file_sha256": "edaa4ee07ce93c186c0eac9f3bb9b4aad22363ff22cab23dde5b85c8d4b33097",
+      "source_run_id": "2b7c178fd89e42e48094bd95fea43e77",
+      "selected_ids": [
+        "down-55/sample-0",
+        "down-52/sample-1",
+        "up-50/sample-7",
+        "down-50/sample-2",
+        "down-51/sample-3",
+        "up-53/sample-4"
+      ],
+      "selected_counts_by_direction": {
+        "down": 4,
+        "up": 2
+      },
+      "eligible_prompts_by_direction": {
+        "up": 6,
+        "down": 6
+      }
+    },
+    {
+      "candidates": 192,
+      "unique_rng_streams": 192,
+      "drawn_token_positions": 1408,
+      "successful_draws": 44,
+      "unique_successful_prompt_completion_pairs": 12,
+      "accepted_draws_by_direction": {
+        "up": 28,
+        "down": 16
+      },
+      "raw_termination_counts": {
+        "GOAL_MISSED": 47,
+        "GOAL_REACHED": 44,
+        "WRONG_TOOL": 17,
+        "INVALID_ARGUMENTS": 15,
+        "MISSING_EOS": 67,
+        "INVALID_COMMAND": 2
+      },
+      "max_abs_model_and_tempered_policy_logprob_error": 0.0,
+      "seed": 11,
+      "file_sha256": "48f7173739a0d6b3dedc68540ae97aa65b9c81d28fb3326ada8054b14bcbbdb3",
+      "source_run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+      "selected_ids": [
+        "up-51/sample-0",
+        "up-52/sample-4",
+        "up-55/sample-0",
+        "up-53/sample-0",
+        "down-53/sample-0",
+        "down-51/sample-2"
+      ],
+      "selected_counts_by_direction": {
+        "up": 4,
+        "down": 2
+      },
+      "eligible_prompts_by_direction": {
+        "up": 6,
+        "down": 6
+      }
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "1c7d21f3881e47eab75290eaaf68265a",
+      "variant": "execution_rsft",
+      "seed": 7,
+      "result_sha256": "25e78208a520aed0ceb7ccda4568b7e661513cc9a035fdfec12af3f811ce0e16",
+      "pool_sha256": "edaa4ee07ce93c186c0eac9f3bb9b4aad22363ff22cab23dde5b85c8d4b33097",
+      "selection_sha256": "12e534c3e6c5c4b176532df95a2256a97f5d2f49a52954c825e2971daf6f9681",
+      "selected_examples": 6,
+      "updates": 9,
+      "max_abs_training_loss_error": 0,
+      "actual_sequence_tokens": 540,
+      "actual_supervised_tokens": 126,
+      "status": "UPDATED",
+      "initial_weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "retrained_and_reloaded_weights_sha256": "c5bfe9f2a72ac41e81826f1ff56a89d7744704e27a048bcf2803718329d58d73",
+      "before": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 0,
+          "down": 6
+        },
+        "decoded_counts": {
+          "add -1": 12
+        },
+        "termination_counts": {
+          "GOAL_MISSED": 6,
+          "GOAL_REACHED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.2129003888084775,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 0,
+          "down": 6
+        },
+        "decoded_counts": {
+          "add -1": 12
+        },
+        "termination_counts": {
+          "GOAL_MISSED": 6,
+          "GOAL_REACHED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.0934725829533167,
+        "max_abs_target_nll_sum_error": 4.76837158203125e-07
+      }
+    },
+    {
+      "run_id": "75a6504721ba49c3be7b28103cae4163",
+      "variant": "frozen_student",
+      "seed": 7,
+      "result_sha256": "6221b026f81f641b3a127c3c89ec41a9bf6abfabdc73735bcf9a05771acf9aba",
+      "pool_sha256": "edaa4ee07ce93c186c0eac9f3bb9b4aad22363ff22cab23dde5b85c8d4b33097",
+      "selection_sha256": "12e534c3e6c5c4b176532df95a2256a97f5d2f49a52954c825e2971daf6f9681",
+      "selected_examples": 6,
+      "updates": 0,
+      "max_abs_training_loss_error": 0,
+      "actual_sequence_tokens": 0,
+      "actual_supervised_tokens": 0,
+      "status": "FROZEN_CONTROL",
+      "initial_weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "retrained_and_reloaded_weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "before": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 0,
+          "down": 6
+        },
+        "decoded_counts": {
+          "add -1": 12
+        },
+        "termination_counts": {
+          "GOAL_MISSED": 6,
+          "GOAL_REACHED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.2129003888084775,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 0,
+          "down": 6
+        },
+        "decoded_counts": {
+          "add -1": 12
+        },
+        "termination_counts": {
+          "GOAL_MISSED": 6,
+          "GOAL_REACHED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.2129003888084775,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      }
+    },
+    {
+      "run_id": "22a4dc01ec654ebda5f0966b118da102",
+      "variant": "execution_rsft",
+      "seed": 11,
+      "result_sha256": "78eeb583f9bacbec544c96e14d39c64cbc5f065308606be360b900615af94df0",
+      "pool_sha256": "48f7173739a0d6b3dedc68540ae97aa65b9c81d28fb3326ada8054b14bcbbdb3",
+      "selection_sha256": "6fb167d79cef85cc85f0851cd02ab022eb80fac53cb0eb6aa0aacd92b921602b",
+      "selected_examples": 6,
+      "updates": 9,
+      "max_abs_training_loss_error": 0,
+      "actual_sequence_tokens": 540,
+      "actual_supervised_tokens": 126,
+      "status": "UPDATED",
+      "initial_weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "retrained_and_reloaded_weights_sha256": "a84a637c0ad13c4529502dbb5150a3cb52a0601f56cca9be314cf1a205663849",
+      "before": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 6,
+          "down": 0
+        },
+        "decoded_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.2843812079656691,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 6,
+          "down": 0
+        },
+        "decoded_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.173106000536964,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      }
+    },
+    {
+      "run_id": "c4fd200627214e498b8f09bafe5c1609",
+      "variant": "frozen_student",
+      "seed": 11,
+      "result_sha256": "15d6428ecb5cc22175e914e7183102ccad067a616bc1400fc64dbb26f8b83859",
+      "pool_sha256": "48f7173739a0d6b3dedc68540ae97aa65b9c81d28fb3326ada8054b14bcbbdb3",
+      "selection_sha256": "6fb167d79cef85cc85f0851cd02ab022eb80fac53cb0eb6aa0aacd92b921602b",
+      "selected_examples": 6,
+      "updates": 0,
+      "max_abs_training_loss_error": 0,
+      "actual_sequence_tokens": 0,
+      "actual_supervised_tokens": 0,
+      "status": "FROZEN_CONTROL",
+      "initial_weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "retrained_and_reloaded_weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "before": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 6,
+          "down": 0
+        },
+        "decoded_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.2843812079656691,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      },
+      "after": {
+        "task_count": 12,
+        "task_successes": 6,
+        "success_by_direction": {
+          "up": 6,
+          "down": 0
+        },
+        "decoded_counts": {
+          "add +1": 12
+        },
+        "termination_counts": {
+          "GOAL_REACHED": 6,
+          "GOAL_MISSED": 6
+        },
+        "generated_tokens_checked": 84,
+        "target_tokens_checked": 84,
+        "recomputed_target_nll": 1.2843812079656691,
+        "max_abs_target_nll_sum_error": 9.5367431640625e-07
+      }
+    }
+  ]
+}

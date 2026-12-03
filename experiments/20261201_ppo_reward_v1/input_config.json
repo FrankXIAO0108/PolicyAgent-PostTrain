@@ -1,0 +1,16 @@
+{
+  "schema_version": "counter-ppo-reward-study-v1",
+  "source_study": "../experiments/20261130_sft_mixture_cpu",
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "student_variant": "balanced",
+  "seeds": [7, 11],
+  "rollout_initials": [56, 57, 58, 59, 60, 61],
+  "eval_initials": [84, 85, 86, 87, 88, 89],
+  "max_new_tokens": 8,
+  "learning_rate": 0.0005,
+  "ppo": {"rounds": 3, "batch_size": 4, "samples_per_prompt": 4, "update_epochs": 2, "temperature": 0.25, "clip": 0.2, "value_coefficient": 0.5},
+  "recipes": {
+    "terminal": {"weights": {"task_completion": 1.0}},
+    "terminal_and_execution": {"weights": {"task_completion": 1.0, "executable_command": 1.0}}
+  }
+}

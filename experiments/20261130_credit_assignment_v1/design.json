@@ -1,0 +1,146 @@
+{
+  "study": "Token credit on frozen SFT counter actions",
+  "kind": "credit_assignment",
+  "hypothesis": "Terminal-only and action-uniform credit allocate different shares of the same reward to EOS.",
+  "factors": [
+    "credit.method"
+  ],
+  "seeds": [
+    0
+  ],
+  "variants": {
+    "episode": {
+      "credit.method": "episode"
+    },
+    "action": {
+      "credit.method": "action"
+    }
+  },
+  "settings": {
+    "dataset": {
+      "version": "sft-credit-ablation-v1",
+      "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+      "token_evidence_sha256": "67d4dbafe77fbb5836a3e20729a6c677417cd53fd13584b0a93e2f033b1b7289",
+      "source_runs": [
+        {
+          "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+          "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+          "manifest_sha256": "028efe2217b9668ef6bae9a25902b0021edbc5a3c028464c5d6a1bdd7494689d",
+          "model_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+          "codec": "utf8-byte-sft-v1",
+          "tokenizer_sha256": "B529EC38DC40BF6CF44900ACE7E33A366B8462E1695251CA664C5C1272F54E69",
+          "artifacts": {
+            "selected.json": "581fcb9461c40ec47792f70b128111627e26c5a964ca82461b04407d8f7f6dfc",
+            "consumption.json": "616b4993a3e595900ce2b3d64c8f0da29eb616a08edefe1543de903736e737b9",
+            "training.json": "e7f831fc5b2481db5731c1072f932d439152c9e79597974176dddb8dae403376",
+            "before.json": "fc063611d7093e5d556489da6e31fb9278722e0d89e62dfaa594a47daf21f82e",
+            "after.json": "f87c9b05754d47a9e9f46226efb7bb6435ce97ae5358267f03c16bfbc865851e",
+            "before.jsonl": "0d785736c693c75fdc910e6a956be46cbe22af8be993fea000ef863febd305d2",
+            "after.jsonl": "f82f2a63e21cbe5fa11bb5789282bf9a67743ae8400177178f4528e887e0f5cc",
+            "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+            "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+            "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+          }
+        },
+        {
+          "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+          "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+          "manifest_sha256": "7a79c907e27da2cb2a0dcf9d53800397fab105f07b932f146c21e09d65091fc6",
+          "model_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+          "codec": "utf8-byte-sft-v1",
+          "tokenizer_sha256": "B529EC38DC40BF6CF44900ACE7E33A366B8462E1695251CA664C5C1272F54E69",
+          "artifacts": {
+            "selected.json": "ca034f78c8978f1a47e03dc09521364625c545f80fb73d6f48342fa33ed889d6",
+            "consumption.json": "cfad94d61daf53bda90f1e34fe76cfe65b51b6fcb1c7d3212264c92a8b08b1c1",
+            "training.json": "7c7d40f8d025b271d639ecf572aa9c368f293bf82511ceb9105c11841051d034",
+            "before.json": "7f77a5393a6430d01dea07621430feabb54a302f7533b18b7efc004da5e1a5e7",
+            "after.json": "a64462f6eeee0014d21abadb828bf730e580d7d8e561ed002c312dbcd51d5a98",
+            "before.jsonl": "79963314c0745aa3489a175d3fe077c8c77e29d1489771872f63bf4e5e4e8bee",
+            "after.jsonl": "7468e16493d441d84437c34f85b74e5ae36b1f74bdfdc36dda61f607848d2231",
+            "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+            "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+            "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+          }
+        },
+        {
+          "run_id": "389ae2101ce343968fc4373cc7924b9c",
+          "result_sha256": "1761e001b480c026012c603f57aba52f6b7ec7c84df3a397fdd97b5fced8644d",
+          "manifest_sha256": "368c0f5b3b102c992604a74e1d275ad8f83268e6070a80801911d36ab0fc4160",
+          "model_sha256": "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+          "codec": "utf8-byte-sft-v1",
+          "tokenizer_sha256": "B529EC38DC40BF6CF44900ACE7E33A366B8462E1695251CA664C5C1272F54E69",
+          "artifacts": {
+            "selected.json": "17c7c1d0599ba4fcfd04a33f84bf93f651c8f0f07e64b9f4f9388d94cd1dc3d9",
+            "consumption.json": "7d33e630e3d012cdf5f590adc98bcb727670b846472ca219ffc1fe8a93e361b8",
+            "training.json": "5d2935607818ab126503f41e59953617a2872b7849251a32ca7862e95ee3b849",
+            "before.json": "3abd5c2bffc680ae72a89c2010bd9ee76bfb180c65284b3cca654df83e3ce879",
+            "after.json": "aafb86ec9b49efd4b2f47459cc474286d237098f73183ac851696a6c8081bf89",
+            "before.jsonl": "6cd864d659d509087ee314969f7e190efb9a812180faac8d5d4141a4d8f72891",
+            "after.jsonl": "0443b4df2412604287cbbb85d8ea3c19c6896bb495dbb95ce5d7911cfce5a69a",
+            "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+            "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+            "checkpoint/model.safetensors": "eea34a07215d741421afe9ae55b9118a6a4d7f0bf002acce0aaf42ae3db68e33"
+          }
+        },
+        {
+          "run_id": "e531a17b6d85478796a90b5b0e8a7ff6",
+          "result_sha256": "2cc7a93cbdbcc5fe46b8a40926e94287fb04eaf97d1c3add9ef8611f03da4a82",
+          "manifest_sha256": "65c50c7a7ae1b8f9d59fc17c425f6314172dbc947841d496cd4be04e32e40540",
+          "model_sha256": "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b",
+          "codec": "utf8-byte-sft-v1",
+          "tokenizer_sha256": "B529EC38DC40BF6CF44900ACE7E33A366B8462E1695251CA664C5C1272F54E69",
+          "artifacts": {
+            "selected.json": "87897146ec487c4ce5ba4b3009adfe955ebb0a20346a42b4eaae5179667cad47",
+            "consumption.json": "1d71465f39c620cb72ce79c0a68463c288688760f5f0688d72579637100b761d",
+            "training.json": "40d78dd40cf6f6613e01b7529dc9abb6aebf2d0a6cf2acdcbe46972a2b652659",
+            "before.json": "bffbbb5b85b787440da0c725631f59ddfe46c53c088379ac1e82234a7cedd92b",
+            "after.json": "b2abd07d266773eb1491dde1d5d34dd5e131270d2af898dec445ce9957fa3b8d",
+            "before.jsonl": "ac22f197ce2c5b8df0babdce3825c0f70c63e90f0677c8a804d72612fdf1baaf",
+            "after.jsonl": "98f62a9cc791965d3b3b742d23e6cbe7e7755edecee185b5b91656c2f811822b",
+            "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+            "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+            "checkpoint/model.safetensors": "66a4fcefe898977d46b94844480c1accbe8acd1b491df3413400c459d9bd517b"
+          }
+        }
+      ]
+    },
+    "model": [
+      "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "924df928e91efebb363b23af75eb0c4e828a96a8e295de44161e403a234995bc",
+      "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b"
+    ],
+    "prompt": "as-recorded",
+    "sampling": "recorded greedy actions; deterministic offline comparison",
+    "reward": {
+      "version": "signed_outcome_v1",
+      "success": 1,
+      "failure": -1
+    },
+    "training": {
+      "updates": 0
+    },
+    "credit": {
+      "method": "episode"
+    },
+    "environment": "sft-counter-v1",
+    "tools": [
+      "add"
+    ],
+    "evaluation": "mass conservation and EOS absolute mass / total absolute mass, including failures",
+    "task_ids": [
+      "down-20",
+      "down-21",
+      "down-22",
+      "down-23",
+      "down-24",
+      "down-25",
+      "up-20",
+      "up-21",
+      "up-22",
+      "up-23",
+      "up-24",
+      "up-25"
+    ]
+  }
+}

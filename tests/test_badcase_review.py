@@ -7,7 +7,7 @@ import pytest
 
 from src.badcases.review import export_review, submit_review
 from src.badcases.store import CaseStore
-from src.harness.evidence_adapter import adapt_source
+from evaluation.evidence_adapter import adapt_source
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -193,7 +193,7 @@ def test_concurrent_reviews_have_one_winner_and_one_conflict(reviewed_case):
 
 
 def test_new_automatic_finding_requires_fresh_review_packet(reviewed_case):
-    from src.harness.contracts import CandidateFinding, EpisodeEvidence
+    from contracts.episode import CandidateFinding, EpisodeEvidence
 
     store, key, packet, _ = reviewed_case
     evidence = EpisodeEvidence.model_validate(store.get_case(key)["evidence"])
@@ -207,7 +207,7 @@ def test_new_automatic_finding_requires_fresh_review_packet(reviewed_case):
 
 
 def test_lineage_uncertainty_blocks_correction_but_not_issue_review(reviewed_case):
-    from src.harness.contracts import CandidateFinding, EpisodeEvidence
+    from contracts.episode import CandidateFinding, EpisodeEvidence
 
     store, key, packet, _ = reviewed_case
     evidence = EpisodeEvidence.model_validate(store.get_case(key)["evidence"])

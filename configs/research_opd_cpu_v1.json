@@ -1,0 +1,14 @@
+{
+  "schema_version": "counter-opd-study-v1",
+  "source_study": "../experiments/20261130_sft_mixture_cpu",
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "seeds": [7, 11],
+  "teacher_variant": "balanced",
+  "student_variant": "up_heavy",
+  "rollout_initials": [30, 31, 32, 33, 34, 35],
+  "eval_initials": [40, 41, 42, 43, 44, 45],
+  "steps": 6,
+  "batch_size": 4,
+  "learning_rate": 0.0005,
+  "max_new_tokens": 8
+}

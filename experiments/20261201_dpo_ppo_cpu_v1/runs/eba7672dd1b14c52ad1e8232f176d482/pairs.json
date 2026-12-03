@@ -1,0 +1,1619 @@
+{
+  "pairs": [
+    {
+      "pair_id": "down-55",
+      "task_id": "down-55",
+      "input": "lower counter from 55",
+      "input_ids": [
+        257,
+        108,
+        111,
+        119,
+        101,
+        114,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        53,
+        258
+      ],
+      "initial": 55,
+      "goal": 54,
+      "chosen": {
+        "candidate_id": "down-55/sample-0",
+        "candidate_ids": [
+          "down-55/sample-0",
+          "down-55/sample-2",
+          "down-55/sample-3",
+          "down-55/sample-13",
+          "down-55/sample-14"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1134076991960495,
+          -0.8028133788561856,
+          -0.8042664140640746,
+          -1.174355653225016,
+          -1.7726334589887047,
+          -1.4906856172888767,
+          -1.3151486958070422
+        ]
+      },
+      "rejected": {
+        "candidate_id": "down-55/sample-4",
+        "candidate_ids": [
+          "down-55/sample-4",
+          "down-55/sample-6",
+          "down-55/sample-8"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1134076991960495,
+          -0.8028133788561856,
+          -0.8042664140640746,
+          -1.174355653225016,
+          -1.8015216845441246,
+          -1.500157591070802,
+          -1.3152306037463273
+        ]
+      }
+    },
+    {
+      "pair_id": "down-52",
+      "task_id": "down-52",
+      "input": "lower counter from 52",
+      "input_ids": [
+        257,
+        108,
+        111,
+        119,
+        101,
+        114,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        50,
+        258
+      ],
+      "initial": 52,
+      "goal": 51,
+      "chosen": {
+        "candidate_id": "down-52/sample-1",
+        "candidate_ids": [
+          "down-52/sample-1",
+          "down-52/sample-4",
+          "down-52/sample-5",
+          "down-52/sample-9"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1137022469590907,
+          -0.802779397051819,
+          -0.8042341650451433,
+          -1.1744309657961893,
+          -1.7726085563152247,
+          -1.4907035582968708,
+          -1.315185395654238
+        ]
+      },
+      "rejected": {
+        "candidate_id": "down-52/sample-0",
+        "candidate_ids": [
+          "down-52/sample-0",
+          "down-52/sample-2",
+          "down-52/sample-6",
+          "down-52/sample-8",
+          "down-52/sample-13",
+          "down-52/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1137022469590907,
+          -0.802779397051819,
+          -0.8042341650451433,
+          -1.1744309657961893,
+          -1.8015606780498439,
+          -1.500189759343798,
+          -1.3152670539702302
+        ]
+      }
+    },
+    {
+      "pair_id": "up-50",
+      "task_id": "up-50",
+      "input": "raise counter from 50",
+      "input_ids": [
+        257,
+        114,
+        97,
+        105,
+        115,
+        101,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        48,
+        258
+      ],
+      "initial": 50,
+      "goal": 51,
+      "chosen": {
+        "candidate_id": "up-50/sample-7",
+        "candidate_ids": [
+          "up-50/sample-7",
+          "up-50/sample-10",
+          "up-50/sample-14"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.110915497199703,
+          -0.803245175472802,
+          -0.8042601335132114,
+          -1.1737181814337276,
+          -1.799566448009142,
+          -1.501032150487369,
+          -1.3144775294053037
+        ]
+      },
+      "rejected": {
+        "candidate_id": "up-50/sample-0",
+        "candidate_ids": [
+          "up-50/sample-0",
+          "up-50/sample-1",
+          "up-50/sample-6",
+          "up-50/sample-9",
+          "up-50/sample-11",
+          "up-50/sample-12",
+          "up-50/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.110915497199703,
+          -0.803245175472802,
+          -0.8042601335132114,
+          -1.1737181814337276,
+          -1.7739371660114613,
+          -1.491768054132742,
+          -1.3144218218232324
+        ]
+      }
+    },
+    {
+      "pair_id": "down-50",
+      "task_id": "down-50",
+      "input": "lower counter from 50",
+      "input_ids": [
+        257,
+        108,
+        111,
+        119,
+        101,
+        114,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        48,
+        258
+      ],
+      "initial": 50,
+      "goal": 49,
+      "chosen": {
+        "candidate_id": "down-50/sample-2",
+        "candidate_ids": [
+          "down-50/sample-2",
+          "down-50/sample-6",
+          "down-50/sample-8",
+          "down-50/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.113360369735488,
+          -0.8027975881832891,
+          -0.8042691427488378,
+          -1.1743229590399065,
+          -1.7725484686096482,
+          -1.4907213234924257,
+          -1.31514163903829
+        ]
+      },
+      "rejected": {
+        "candidate_id": "down-50/sample-0",
+        "candidate_ids": [
+          "down-50/sample-0",
+          "down-50/sample-5",
+          "down-50/sample-7",
+          "down-50/sample-9"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.113360369735488,
+          -0.8027975881832891,
+          -0.8042691427488378,
+          -1.1743229590399065,
+          -1.8015721159179978,
+          -1.5001191096369986,
+          -1.3152228295111392
+        ]
+      }
+    },
+    {
+      "pair_id": "down-51",
+      "task_id": "down-51",
+      "input": "lower counter from 51",
+      "input_ids": [
+        257,
+        108,
+        111,
+        119,
+        101,
+        114,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        49,
+        258
+      ],
+      "initial": 51,
+      "goal": 50,
+      "chosen": {
+        "candidate_id": "down-51/sample-3",
+        "candidate_ids": [
+          "down-51/sample-3",
+          "down-51/sample-6",
+          "down-51/sample-14"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.112009535341934,
+          -0.8029886045890532,
+          -0.8042035867607432,
+          -1.1739955462858611,
+          -1.7718990897260134,
+          -1.4912941315178132,
+          -1.3149322791298237
+        ]
+      },
+      "rejected": {
+        "candidate_id": "down-51/sample-2",
+        "candidate_ids": [
+          "down-51/sample-2",
+          "down-51/sample-4",
+          "down-51/sample-5",
+          "down-51/sample-8",
+          "down-51/sample-10",
+          "down-51/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.112009535341934,
+          -0.8029886045890532,
+          -0.8042035867607432,
+          -1.1739955462858611,
+          -1.8015276049695437,
+          -1.500332887971293,
+          -1.3149985552340648
+        ]
+      }
+    },
+    {
+      "pair_id": "up-53",
+      "task_id": "up-53",
+      "input": "raise counter from 53",
+      "input_ids": [
+        257,
+        114,
+        97,
+        105,
+        115,
+        101,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        51,
+        258
+      ],
+      "initial": 53,
+      "goal": 54,
+      "chosen": {
+        "candidate_id": "up-53/sample-4",
+        "candidate_ids": [
+          "up-53/sample-4",
+          "up-53/sample-9"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1111009770385296,
+          -0.803172754372715,
+          -0.8041898786752311,
+          -1.1737737287808268,
+          -1.7995245007462473,
+          -1.5010751260917132,
+          -1.3144949346518187
+        ]
+      },
+      "rejected": {
+        "candidate_id": "up-53/sample-1",
+        "candidate_ids": [
+          "up-53/sample-1",
+          "up-53/sample-2",
+          "up-53/sample-5",
+          "up-53/sample-6",
+          "up-53/sample-10",
+          "up-53/sample-11",
+          "up-53/sample-13",
+          "up-53/sample-14",
+          "up-53/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1111009770385296,
+          -0.803172754372715,
+          -0.8041898786752311,
+          -1.1737737287808268,
+          -1.7740084675736398,
+          -1.491736295168345,
+          -1.3144380614270161
+        ]
+      }
+    },
+    {
+      "pair_id": "down-54",
+      "task_id": "down-54",
+      "input": "lower counter from 54",
+      "input_ids": [
+        257,
+        108,
+        111,
+        119,
+        101,
+        114,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        52,
+        258
+      ],
+      "initial": 54,
+      "goal": 53,
+      "chosen": {
+        "candidate_id": "down-54/sample-6",
+        "candidate_ids": [
+          "down-54/sample-6",
+          "down-54/sample-13",
+          "down-54/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1135130032962262,
+          -0.8027887228825736,
+          -0.8042489194262514,
+          -1.1743876520171095,
+          -1.7726333626228696,
+          -1.490698131066842,
+          -1.3151623412475353
+        ]
+      },
+      "rejected": {
+        "candidate_id": "down-54/sample-1",
+        "candidate_ids": [
+          "down-54/sample-1",
+          "down-54/sample-2",
+          "down-54/sample-3",
+          "down-54/sample-11",
+          "down-54/sample-12",
+          "down-54/sample-14"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1135130032962262,
+          -0.8027887228825736,
+          -0.8042489194262514,
+          -1.1743876520171095,
+          -1.8015444763618833,
+          -1.5001678909093097,
+          -1.315243680086856
+        ]
+      }
+    },
+    {
+      "pair_id": "up-52",
+      "task_id": "up-52",
+      "input": "raise counter from 52",
+      "input_ids": [
+        257,
+        114,
+        97,
+        105,
+        115,
+        101,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        50,
+        258
+      ],
+      "initial": 52,
+      "goal": 53,
+      "chosen": {
+        "candidate_id": "up-52/sample-4",
+        "candidate_ids": [
+          "up-52/sample-4",
+          "up-52/sample-5",
+          "up-52/sample-10",
+          "up-52/sample-11",
+          "up-52/sample-13",
+          "up-52/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1110905386283536,
+          -0.8031804563985255,
+          -0.8041858621655409,
+          -1.1737765467814154,
+          -1.7995327491076702,
+          -1.5010682965938817,
+          -1.314505387149076
+        ]
+      },
+      "rejected": {
+        "candidate_id": "up-52/sample-1",
+        "candidate_ids": [
+          "up-52/sample-1",
+          "up-52/sample-6",
+          "up-52/sample-8",
+          "up-52/sample-14"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1110905386283536,
+          -0.8031804563985255,
+          -0.8041858621655409,
+          -1.1737765467814154,
+          -1.7739769000323529,
+          -1.4917214650780144,
+          -1.314448124820846
+        ]
+      }
+    },
+    {
+      "pair_id": "up-54",
+      "task_id": "up-54",
+      "input": "raise counter from 54",
+      "input_ids": [
+        257,
+        114,
+        97,
+        105,
+        115,
+        101,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        52,
+        258
+      ],
+      "initial": 54,
+      "goal": 55,
+      "chosen": {
+        "candidate_id": "up-54/sample-0",
+        "candidate_ids": [
+          "up-54/sample-0",
+          "up-54/sample-2",
+          "up-54/sample-3",
+          "up-54/sample-5",
+          "up-54/sample-12"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1109771784691855,
+          -0.8032018029479182,
+          -0.8042111853481673,
+          -1.1737512089251632,
+          -1.7995273665058251,
+          -1.5010600934794172,
+          -1.3144881223634517
+        ]
+      },
+      "rejected": {
+        "candidate_id": "up-54/sample-7",
+        "candidate_ids": [
+          "up-54/sample-7",
+          "up-54/sample-9",
+          "up-54/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1109771784691855,
+          -0.8032018029479182,
+          -0.8042111853481673,
+          -1.1737512089251632,
+          -1.774007518635952,
+          -1.4917282933067808,
+          -1.3144315968768157
+        ]
+      }
+    },
+    {
+      "pair_id": "down-53",
+      "task_id": "down-53",
+      "input": "lower counter from 53",
+      "input_ids": [
+        257,
+        108,
+        111,
+        119,
+        101,
+        114,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        51,
+        258
+      ],
+      "initial": 53,
+      "goal": 52,
+      "chosen": {
+        "candidate_id": "down-53/sample-0",
+        "candidate_ids": [
+          "down-53/sample-0",
+          "down-53/sample-8",
+          "down-53/sample-10",
+          "down-53/sample-11",
+          "down-53/sample-14",
+          "down-53/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.113740086736897,
+          -0.8027787210199656,
+          -0.8042440297190623,
+          -1.174427344243489,
+          -1.772641795486789,
+          -1.4907152061554134,
+          -1.3151717607425515
+        ]
+      },
+      "rejected": {
+        "candidate_id": "down-53/sample-1",
+        "candidate_ids": [
+          "down-53/sample-1",
+          "down-53/sample-2",
+          "down-53/sample-4",
+          "down-53/sample-6",
+          "down-53/sample-7",
+          "down-53/sample-12"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.113740086736897,
+          -0.8027787210199656,
+          -0.8042440297190623,
+          -1.174427344243489,
+          -1.8015500482028535,
+          -1.5001931141698501,
+          -1.3152537343399684
+        ]
+      }
+    },
+    {
+      "pair_id": "up-55",
+      "task_id": "up-55",
+      "input": "raise counter from 55",
+      "input_ids": [
+        257,
+        114,
+        97,
+        105,
+        115,
+        101,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        53,
+        258
+      ],
+      "initial": 55,
+      "goal": 56,
+      "chosen": {
+        "candidate_id": "up-55/sample-2",
+        "candidate_ids": [
+          "up-55/sample-2",
+          "up-55/sample-4",
+          "up-55/sample-7",
+          "up-55/sample-9"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.110902124379285,
+          -0.8032455871840274,
+          -0.8042439623969728,
+          -1.1737324083681488,
+          -1.7995071604729225,
+          -1.5010619944082721,
+          -1.314479405368363
+        ]
+      },
+      "rejected": {
+        "candidate_id": "up-55/sample-0",
+        "candidate_ids": [
+          "up-55/sample-0",
+          "up-55/sample-1",
+          "up-55/sample-8",
+          "up-55/sample-10"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.110902124379285,
+          -0.8032455871840274,
+          -0.8042439623969728,
+          -1.1737324083681488,
+          -1.7740090086937477,
+          -1.491725707443155,
+          -1.3144224072978283
+        ]
+      }
+    },
+    {
+      "pair_id": "up-51",
+      "task_id": "up-51",
+      "input": "raise counter from 51",
+      "input_ids": [
+        257,
+        114,
+        97,
+        105,
+        115,
+        101,
+        32,
+        99,
+        111,
+        117,
+        110,
+        116,
+        101,
+        114,
+        32,
+        102,
+        114,
+        111,
+        109,
+        32,
+        53,
+        49,
+        258
+      ],
+      "initial": 51,
+      "goal": 52,
+      "chosen": {
+        "candidate_id": "up-51/sample-7",
+        "candidate_ids": [
+          "up-51/sample-7",
+          "up-51/sample-8",
+          "up-51/sample-11",
+          "up-51/sample-15"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          43,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1109688433842406,
+          -0.8036839664809258,
+          -0.8044062921794164,
+          -1.1737070440004105,
+          -1.7997065273362922,
+          -1.5014285976082264,
+          -1.3143594618636008
+        ]
+      },
+      "rejected": {
+        "candidate_id": "up-51/sample-3",
+        "candidate_ids": [
+          "up-51/sample-3",
+          "up-51/sample-4",
+          "up-51/sample-10",
+          "up-51/sample-12",
+          "up-51/sample-13",
+          "up-51/sample-14"
+        ],
+        "generated_ids": [
+          97,
+          100,
+          100,
+          32,
+          45,
+          49,
+          259
+        ],
+        "source_model_logprobs": [
+          -1.1109688433842406,
+          -0.8036839664809258,
+          -0.8044062921794164,
+          -1.1737070440004105,
+          -1.773423263176136,
+          -1.492490044886098,
+          -1.3143165268264496
+        ]
+      }
+    }
+  ],
+  "report": {
+    "ready": true,
+    "status": "READY",
+    "selection_seed": 7,
+    "requested_pairs": 12,
+    "eligible_unique_pairs": 12,
+    "sampled_candidates": 192,
+    "model_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+    "tokenizer_sha256": "B529EC38DC40BF6CF44900ACE7E33A366B8462E1695251CA664C5C1272F54E69",
+    "candidate_pool_sha256": "c0db538c6b39bc0cc1cd5281483a1fe465c6e7bbfdef31290cd0793bbd6c15aa",
+    "group_counts": [
+      {
+        "task_id": "up-50",
+        "chosen_ids": [
+          "up-50/sample-7",
+          "up-50/sample-10",
+          "up-50/sample-14"
+        ],
+        "rejected_ids": [
+          "up-50/sample-0",
+          "up-50/sample-1",
+          "up-50/sample-6",
+          "up-50/sample-9",
+          "up-50/sample-11",
+          "up-50/sample-12",
+          "up-50/sample-15"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "up-50/sample-2",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-50/sample-3",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-50/sample-4",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-50/sample-5",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-50/sample-8",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-50/sample-13",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "down-50",
+        "chosen_ids": [
+          "down-50/sample-2",
+          "down-50/sample-6",
+          "down-50/sample-8",
+          "down-50/sample-15"
+        ],
+        "rejected_ids": [
+          "down-50/sample-0",
+          "down-50/sample-5",
+          "down-50/sample-7",
+          "down-50/sample-9"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "down-50/sample-1",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-50/sample-3",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-50/sample-4",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-50/sample-10",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-50/sample-11",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-50/sample-12",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-50/sample-13",
+            "reason": "INVALID_COMMAND"
+          },
+          {
+            "candidate_id": "down-50/sample-14",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "up-51",
+        "chosen_ids": [
+          "up-51/sample-7",
+          "up-51/sample-8",
+          "up-51/sample-11",
+          "up-51/sample-15"
+        ],
+        "rejected_ids": [
+          "up-51/sample-3",
+          "up-51/sample-4",
+          "up-51/sample-10",
+          "up-51/sample-12",
+          "up-51/sample-13",
+          "up-51/sample-14"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "up-51/sample-0",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-51/sample-1",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-51/sample-2",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-51/sample-5",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-51/sample-6",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-51/sample-9",
+            "reason": "WRONG_TOOL"
+          }
+        ]
+      },
+      {
+        "task_id": "down-51",
+        "chosen_ids": [
+          "down-51/sample-3",
+          "down-51/sample-6",
+          "down-51/sample-14"
+        ],
+        "rejected_ids": [
+          "down-51/sample-2",
+          "down-51/sample-4",
+          "down-51/sample-5",
+          "down-51/sample-8",
+          "down-51/sample-10",
+          "down-51/sample-15"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "down-51/sample-0",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-51/sample-1",
+            "reason": "INVALID_COMMAND"
+          },
+          {
+            "candidate_id": "down-51/sample-7",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-51/sample-9",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-51/sample-11",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-51/sample-12",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-51/sample-13",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "up-52",
+        "chosen_ids": [
+          "up-52/sample-4",
+          "up-52/sample-5",
+          "up-52/sample-10",
+          "up-52/sample-11",
+          "up-52/sample-13",
+          "up-52/sample-15"
+        ],
+        "rejected_ids": [
+          "up-52/sample-1",
+          "up-52/sample-6",
+          "up-52/sample-8",
+          "up-52/sample-14"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "up-52/sample-0",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-52/sample-2",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-52/sample-3",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-52/sample-7",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-52/sample-9",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-52/sample-12",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "down-52",
+        "chosen_ids": [
+          "down-52/sample-1",
+          "down-52/sample-4",
+          "down-52/sample-5",
+          "down-52/sample-9"
+        ],
+        "rejected_ids": [
+          "down-52/sample-0",
+          "down-52/sample-2",
+          "down-52/sample-6",
+          "down-52/sample-8",
+          "down-52/sample-13",
+          "down-52/sample-15"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "down-52/sample-3",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-52/sample-7",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-52/sample-10",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-52/sample-11",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-52/sample-12",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-52/sample-14",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "up-53",
+        "chosen_ids": [
+          "up-53/sample-4",
+          "up-53/sample-9"
+        ],
+        "rejected_ids": [
+          "up-53/sample-1",
+          "up-53/sample-2",
+          "up-53/sample-5",
+          "up-53/sample-6",
+          "up-53/sample-10",
+          "up-53/sample-11",
+          "up-53/sample-13",
+          "up-53/sample-14",
+          "up-53/sample-15"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "up-53/sample-0",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-53/sample-3",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-53/sample-7",
+            "reason": "WRONG_TOOL"
+          },
+          {
+            "candidate_id": "up-53/sample-8",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-53/sample-12",
+            "reason": "MISSING_EOS"
+          }
+        ]
+      },
+      {
+        "task_id": "down-53",
+        "chosen_ids": [
+          "down-53/sample-0",
+          "down-53/sample-8",
+          "down-53/sample-10",
+          "down-53/sample-11",
+          "down-53/sample-14",
+          "down-53/sample-15"
+        ],
+        "rejected_ids": [
+          "down-53/sample-1",
+          "down-53/sample-2",
+          "down-53/sample-4",
+          "down-53/sample-6",
+          "down-53/sample-7",
+          "down-53/sample-12"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "down-53/sample-3",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-53/sample-5",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-53/sample-9",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-53/sample-13",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "up-54",
+        "chosen_ids": [
+          "up-54/sample-0",
+          "up-54/sample-2",
+          "up-54/sample-3",
+          "up-54/sample-5",
+          "up-54/sample-12"
+        ],
+        "rejected_ids": [
+          "up-54/sample-7",
+          "up-54/sample-9",
+          "up-54/sample-15"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "up-54/sample-1",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-54/sample-4",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-54/sample-6",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-54/sample-8",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-54/sample-10",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-54/sample-11",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-54/sample-13",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-54/sample-14",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "down-54",
+        "chosen_ids": [
+          "down-54/sample-6",
+          "down-54/sample-13",
+          "down-54/sample-15"
+        ],
+        "rejected_ids": [
+          "down-54/sample-1",
+          "down-54/sample-2",
+          "down-54/sample-3",
+          "down-54/sample-11",
+          "down-54/sample-12",
+          "down-54/sample-14"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "down-54/sample-0",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-54/sample-4",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-54/sample-5",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-54/sample-7",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-54/sample-8",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-54/sample-9",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-54/sample-10",
+            "reason": "MISSING_EOS"
+          }
+        ]
+      },
+      {
+        "task_id": "up-55",
+        "chosen_ids": [
+          "up-55/sample-2",
+          "up-55/sample-4",
+          "up-55/sample-7",
+          "up-55/sample-9"
+        ],
+        "rejected_ids": [
+          "up-55/sample-0",
+          "up-55/sample-1",
+          "up-55/sample-8",
+          "up-55/sample-10"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "up-55/sample-3",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-55/sample-5",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-55/sample-6",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-55/sample-11",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-55/sample-12",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-55/sample-13",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "up-55/sample-14",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "up-55/sample-15",
+            "reason": "INVALID_ARGUMENTS"
+          }
+        ]
+      },
+      {
+        "task_id": "down-55",
+        "chosen_ids": [
+          "down-55/sample-0",
+          "down-55/sample-2",
+          "down-55/sample-3",
+          "down-55/sample-13",
+          "down-55/sample-14"
+        ],
+        "rejected_ids": [
+          "down-55/sample-4",
+          "down-55/sample-6",
+          "down-55/sample-8"
+        ],
+        "excluded": [
+          {
+            "candidate_id": "down-55/sample-1",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-55/sample-5",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-55/sample-7",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-55/sample-9",
+            "reason": "MISSING_EOS"
+          },
+          {
+            "candidate_id": "down-55/sample-10",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-55/sample-11",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-55/sample-12",
+            "reason": "INVALID_ARGUMENTS"
+          },
+          {
+            "candidate_id": "down-55/sample-15",
+            "reason": "MISSING_EOS"
+          }
+        ]
+      }
+    ],
+    "unpaired_task_ids": [],
+    "selected_pair_ids": [
+      "down-55",
+      "down-52",
+      "up-50",
+      "down-50",
+      "down-51",
+      "up-53",
+      "down-54",
+      "up-52",
+      "up-54",
+      "down-53",
+      "up-55",
+      "up-51"
+    ],
+    "selected_sha256": "68a63c382b217108b5e78634d501eed7dbc8d5e5fd9ceb2e6f20e9a863f1778b"
+  }
+}

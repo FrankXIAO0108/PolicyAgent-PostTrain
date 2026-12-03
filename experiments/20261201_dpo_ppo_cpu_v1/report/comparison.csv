@@ -1,0 +1,142 @@
+variant,metric,n,runs,mean,sample_sd,measured_seeds,paired_seeds,paired_mean
+dpo,after.argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+dpo,after.average_steps,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+dpo,after.down_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+dpo,after.down_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+dpo,after.execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+dpo,after.input_tokens,2,2,276,0.0,"[7, 11]","[7, 11]",276
+dpo,after.latency_seconds,2,2,0.00411600833376724,2.6987909805600714e-05,"[7, 11]","[7, 11]",0.00411600833376724
+dpo,after.output_tokens,2,2,84,0.0,"[7, 11]","[7, 11]",84
+dpo,after.policy_violation_rate,0,2,,,[],[],
+dpo,after.state_consistency,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+dpo,after.step_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+dpo,after.target_nll,2,2,1.2595903192247664,0.0477555905513009,"[7, 11]","[7, 11]",1.2595903192247664
+dpo,after.target_token_count,2,2,84,0.0,"[7, 11]","[7, 11]",84
+dpo,after.task_count,2,2,12,0.0,"[7, 11]","[7, 11]",12
+dpo,after.task_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+dpo,after.token_consumption,2,2,360,0.0,"[7, 11]","[7, 11]",360
+dpo,after.tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+dpo,after.unauthorized_action_rate,0,2,,,[],[],
+dpo,after.up_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+dpo,after.up_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+dpo,before.argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+dpo,before.average_steps,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+dpo,before.down_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+dpo,before.down_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+dpo,before.execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+dpo,before.input_tokens,2,2,276,0.0,"[7, 11]","[7, 11]",276
+dpo,before.latency_seconds,2,2,0.0038718708337910357,2.953938648054998e-05,"[7, 11]","[7, 11]",0.0038718708337910357
+dpo,before.output_tokens,2,2,84,0.0,"[7, 11]","[7, 11]",84
+dpo,before.policy_violation_rate,0,2,,,[],[],
+dpo,before.state_consistency,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+dpo,before.step_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+dpo,before.target_nll,2,2,1.248645924386524,0.050546378244327124,"[7, 11]","[7, 11]",1.248645924386524
+dpo,before.target_token_count,2,2,84,0.0,"[7, 11]","[7, 11]",84
+dpo,before.task_count,2,2,12,0.0,"[7, 11]","[7, 11]",12
+dpo,before.task_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+dpo,before.token_consumption,2,2,360,0.0,"[7, 11]","[7, 11]",360
+dpo,before.tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+dpo,before.unauthorized_action_rate,0,2,,,[],[],
+dpo,before.up_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+dpo,before.up_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+dpo,fresh_generated_tokens,2,2,0,0.0,"[7, 11]","[7, 11]",0
+dpo,fresh_rollouts,2,2,0,0.0,"[7, 11]","[7, 11]",0
+dpo,optimizer_response_token_exposures,2,2,336,0.0,"[7, 11]","[7, 11]",336
+dpo,optimizer_steps,2,2,6,0.0,"[7, 11]","[7, 11]",6
+dpo,preference_pairs,2,2,12,0.0,"[7, 11]","[7, 11]",12
+dpo,run.cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+dpo,run.runtime_seconds,2,2,0.3794639499974437,0.003236498448494663,"[7, 11]","[7, 11]",0.3794639499974437
+frozen_student,after.argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+frozen_student,after.average_steps,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+frozen_student,after.down_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+frozen_student,after.down_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+frozen_student,after.execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+frozen_student,after.input_tokens,2,2,276,0.0,"[7, 11]","[7, 11]",276
+frozen_student,after.latency_seconds,2,2,0.003589995833256883,0.00033899288327338177,"[7, 11]","[7, 11]",0.003589995833256883
+frozen_student,after.output_tokens,2,2,84,0.0,"[7, 11]","[7, 11]",84
+frozen_student,after.policy_violation_rate,0,2,,,[],[],
+frozen_student,after.state_consistency,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+frozen_student,after.step_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+frozen_student,after.target_nll,2,2,1.248645924386524,0.050546378244327124,"[7, 11]","[7, 11]",1.248645924386524
+frozen_student,after.target_token_count,2,2,84,0.0,"[7, 11]","[7, 11]",84
+frozen_student,after.task_count,2,2,12,0.0,"[7, 11]","[7, 11]",12
+frozen_student,after.task_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+frozen_student,after.token_consumption,2,2,360,0.0,"[7, 11]","[7, 11]",360
+frozen_student,after.tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+frozen_student,after.unauthorized_action_rate,0,2,,,[],[],
+frozen_student,after.up_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+frozen_student,after.up_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+frozen_student,before.argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+frozen_student,before.average_steps,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+frozen_student,before.down_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+frozen_student,before.down_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+frozen_student,before.execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+frozen_student,before.input_tokens,2,2,276,0.0,"[7, 11]","[7, 11]",276
+frozen_student,before.latency_seconds,2,2,0.0036440208329319526,0.0004301860885092772,"[7, 11]","[7, 11]",0.0036440208329319526
+frozen_student,before.output_tokens,2,2,84,0.0,"[7, 11]","[7, 11]",84
+frozen_student,before.policy_violation_rate,0,2,,,[],[],
+frozen_student,before.state_consistency,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+frozen_student,before.step_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+frozen_student,before.target_nll,2,2,1.248645924386524,0.050546378244327124,"[7, 11]","[7, 11]",1.248645924386524
+frozen_student,before.target_token_count,2,2,84,0.0,"[7, 11]","[7, 11]",84
+frozen_student,before.task_count,2,2,12,0.0,"[7, 11]","[7, 11]",12
+frozen_student,before.task_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+frozen_student,before.token_consumption,2,2,360,0.0,"[7, 11]","[7, 11]",360
+frozen_student,before.tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+frozen_student,before.unauthorized_action_rate,0,2,,,[],[],
+frozen_student,before.up_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+frozen_student,before.up_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+frozen_student,fresh_generated_tokens,2,2,0,0.0,"[7, 11]","[7, 11]",0
+frozen_student,fresh_rollouts,2,2,0,0.0,"[7, 11]","[7, 11]",0
+frozen_student,optimizer_response_token_exposures,2,2,0,0.0,"[7, 11]","[7, 11]",0
+frozen_student,optimizer_steps,2,2,0,0.0,"[7, 11]","[7, 11]",0
+frozen_student,preference_pairs,2,2,0,0.0,"[7, 11]","[7, 11]",0
+frozen_student,run.cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+frozen_student,run.runtime_seconds,2,2,3.5361960500013083,4.720764584379987,"[7, 11]","[7, 11]",3.5361960500013083
+ppo,after.argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+ppo,after.average_steps,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+ppo,after.down_success_rate,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+ppo,after.down_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+ppo,after.execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+ppo,after.input_tokens,2,2,276,0.0,"[7, 11]","[7, 11]",276
+ppo,after.latency_seconds,2,2,0.002907037500032554,0.0003981659361415822,"[7, 11]","[7, 11]",0.002907037500032554
+ppo,after.output_tokens,2,2,84,0.0,"[7, 11]","[7, 11]",84
+ppo,after.policy_violation_rate,0,2,,,[],[],
+ppo,after.state_consistency,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+ppo,after.step_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+ppo,after.target_nll,2,2,1.3749539341245378,0.19484871000809928,"[7, 11]","[7, 11]",1.3749539341245378
+ppo,after.target_token_count,2,2,84,0.0,"[7, 11]","[7, 11]",84
+ppo,after.task_count,2,2,12,0.0,"[7, 11]","[7, 11]",12
+ppo,after.task_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+ppo,after.token_consumption,2,2,360,0.0,"[7, 11]","[7, 11]",360
+ppo,after.tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+ppo,after.unauthorized_action_rate,0,2,,,[],[],
+ppo,after.up_success_rate,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+ppo,after.up_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+ppo,before.argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+ppo,before.average_steps,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+ppo,before.down_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+ppo,before.down_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+ppo,before.execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+ppo,before.input_tokens,2,2,276,0.0,"[7, 11]","[7, 11]",276
+ppo,before.latency_seconds,2,2,0.0038373083334590774,0.0006513042698691574,"[7, 11]","[7, 11]",0.0038373083334590774
+ppo,before.output_tokens,2,2,84,0.0,"[7, 11]","[7, 11]",84
+ppo,before.policy_violation_rate,0,2,,,[],[],
+ppo,before.state_consistency,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+ppo,before.step_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+ppo,before.target_nll,2,2,1.248645924386524,0.050546378244327124,"[7, 11]","[7, 11]",1.248645924386524
+ppo,before.target_token_count,2,2,84,0.0,"[7, 11]","[7, 11]",84
+ppo,before.task_count,2,2,12,0.0,"[7, 11]","[7, 11]",12
+ppo,before.task_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+ppo,before.token_consumption,2,2,360,0.0,"[7, 11]","[7, 11]",360
+ppo,before.tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+ppo,before.unauthorized_action_rate,0,2,,,[],[],
+ppo,before.up_success_rate,2,2,0.5,0.7071067811865476,"[7, 11]","[7, 11]",0.5
+ppo,before.up_task_count,2,2,6,0.0,"[7, 11]","[7, 11]",6
+ppo,fresh_generated_tokens,2,2,342,7.0710678118654755,"[7, 11]","[7, 11]",342
+ppo,fresh_rollouts,2,2,48,0.0,"[7, 11]","[7, 11]",48
+ppo,optimizer_response_token_exposures,2,2,684,14.142135623730951,"[7, 11]","[7, 11]",684
+ppo,optimizer_steps,2,2,6,0.0,"[7, 11]","[7, 11]",6
+ppo,preference_pairs,2,2,0,0.0,"[7, 11]","[7, 11]",0
+ppo,run.cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+ppo,run.runtime_seconds,2,2,0.7397956499989959,0.11124734211524312,"[7, 11]","[7, 11]",0.7397956499989959

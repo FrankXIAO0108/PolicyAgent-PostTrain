@@ -1,0 +1,143 @@
+{
+  "episodes": [
+    {
+      "schema_version": "research-reward-v1",
+      "episode_id": "plus-one",
+      "experiment_id": "34a578b3ae964bc5a4ebf2ab9f5abc94",
+      "reward_config_sha256": "F23673E6C063E26E6665D735971F7B808B55BF8EE43ECAD59A635735D32F9322",
+      "trajectory_sha256": "bddd85436918e46c5b9a2775aa65723a62e091e627823995832c704e0c3eab46",
+      "task_success": true,
+      "components": {
+        "task_completion": {
+          "version": "1",
+          "rule": "float(task_success)",
+          "trigger": "episode terminal evaluation",
+          "inputs": {
+            "task_success": true
+          },
+          "output_range": [
+            0,
+            1
+          ],
+          "weight": 1.0,
+          "value": 1.0,
+          "missing": "withhold component and composite"
+        },
+        "state_consistency": {
+          "version": "1",
+          "rule": "1 for a checked consistent state",
+          "trigger": "all recorded steps",
+          "inputs": {
+            "0": {
+              "state_consistent": true
+            },
+            "1": {
+              "state_consistent": true
+            }
+          },
+          "output_range": [
+            0,
+            1
+          ],
+          "weight": 1.0,
+          "value": 1.0,
+          "missing": "withhold component and composite"
+        }
+      },
+      "step_rewards": [
+        {
+          "step_id": 0,
+          "components": {
+            "state_consistency": 1.0
+          },
+          "reward": 1.0
+        },
+        {
+          "step_id": 1,
+          "components": {
+            "state_consistency": 1.0
+          },
+          "reward": 1.0
+        }
+      ],
+      "episode_reward": 1.0,
+      "flags": []
+    },
+    {
+      "schema_version": "research-reward-v1",
+      "episode_id": "plus-three",
+      "experiment_id": "34a578b3ae964bc5a4ebf2ab9f5abc94",
+      "reward_config_sha256": "F23673E6C063E26E6665D735971F7B808B55BF8EE43ECAD59A635735D32F9322",
+      "trajectory_sha256": "5be92ae079cb82cc1a35477cfd720714311958434008702293afbdbc954de271",
+      "task_success": true,
+      "components": {
+        "task_completion": {
+          "version": "1",
+          "rule": "float(task_success)",
+          "trigger": "episode terminal evaluation",
+          "inputs": {
+            "task_success": true
+          },
+          "output_range": [
+            0,
+            1
+          ],
+          "weight": 1.0,
+          "value": 1.0,
+          "missing": "withhold component and composite"
+        },
+        "state_consistency": {
+          "version": "1",
+          "rule": "1 for a checked consistent state",
+          "trigger": "all recorded steps",
+          "inputs": {
+            "0": {
+              "state_consistent": true
+            },
+            "1": {
+              "state_consistent": true
+            }
+          },
+          "output_range": [
+            0,
+            1
+          ],
+          "weight": 1.0,
+          "value": 1.0,
+          "missing": "withhold component and composite"
+        }
+      },
+      "step_rewards": [
+        {
+          "step_id": 0,
+          "components": {
+            "state_consistency": 1.0
+          },
+          "reward": 1.0
+        },
+        {
+          "step_id": 1,
+          "components": {
+            "state_consistency": 1.0
+          },
+          "reward": 1.0
+        }
+      ],
+      "episode_reward": 1.0,
+      "flags": []
+    }
+  ],
+  "summary": {
+    "episodes": 2,
+    "scored": 2,
+    "missing": 0,
+    "distribution": {
+      "1.0": 2
+    },
+    "mean": 1.0,
+    "population_variance": 0.0,
+    "success_pairs": 2,
+    "pearson_with_task_success": null,
+    "diagnostic_flags": {}
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "group_id": "g0",
+  "task_id": "arithmetic",
+  "policy_version": 0,
+  "trajectories": [
+    {
+      "sample_id": "g0/c0",
+      "group_id": "g0",
+      "task_id": "arithmetic",
+      "candidate_index": 0,
+      "policy_version": 0,
+      "policy_sha256": "4622cb4b747bfd523290935a22a0fb7955b3e802f2126b6a9ecf2e86a6dc8069",
+      "backend": "toy_scalar",
+      "seed": 1,
+      "token_ids": [
+        1,
+        101,
+        207,
+        207,
+        2,
+        102,
+        214,
+        3,
+        103
+      ],
+      "model_mask": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "behavior_logprobs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.6931471805599453,
+        0.0
+      ],
+      "transitions": [
+        {
+          "decision": {
+            "tool": "lookup",
+            "arguments_json": "{}",
+            "token_ids": [
+              1
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"a\":7,\"b\":7,\"stage\":\"add\"}",
+            "observation_ids": [
+              101,
+              207,
+              207
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "add",
+            "arguments_json": "{\"a\":7,\"b\":7}",
+            "token_ids": [
+              2
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"answer\":14,\"stage\":\"submit\"}",
+            "observation_ids": [
+              102,
+              214
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "submit",
+            "arguments_json": "{\"answer\":14}",
+            "token_ids": [
+              3
+            ],
+            "logprobs": [
+              -0.6931471805599453
+            ]
+          },
+          "result": {
+            "observation_json": "{\"stage\":\"done\"}",
+            "observation_ids": [
+              103
+            ],
+            "done": true,
+            "reward": 1.0
+          }
+        }
+      ],
+      "reward": 1.0,
+      "stop_reason": "ENV_TERMINAL",
+      "prompt_token_ids": [],
+      "tokenizer_sha256": null
+    },
+    {
+      "sample_id": "g0/c1",
+      "group_id": "g0",
+      "task_id": "arithmetic",
+      "candidate_index": 1,
+      "policy_version": 0,
+      "policy_sha256": "4622cb4b747bfd523290935a22a0fb7955b3e802f2126b6a9ecf2e86a6dc8069",
+      "backend": "toy_scalar",
+      "seed": 2,
+      "token_ids": [
+        1,
+        101,
+        207,
+        207,
+        2,
+        102,
+        214,
+        4,
+        103
+      ],
+      "model_mask": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "behavior_logprobs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.6931471805599453,
+        0.0
+      ],
+      "transitions": [
+        {
+          "decision": {
+            "tool": "lookup",
+            "arguments_json": "{}",
+            "token_ids": [
+              1
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"a\":7,\"b\":7,\"stage\":\"add\"}",
+            "observation_ids": [
+              101,
+              207,
+              207
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "add",
+            "arguments_json": "{\"a\":7,\"b\":7}",
+            "token_ids": [
+              2
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"answer\":14,\"stage\":\"submit\"}",
+            "observation_ids": [
+              102,
+              214
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "submit",
+            "arguments_json": "{\"answer\":15}",
+            "token_ids": [
+              4
+            ],
+            "logprobs": [
+              -0.6931471805599453
+            ]
+          },
+          "result": {
+            "observation_json": "{\"stage\":\"done\"}",
+            "observation_ids": [
+              103
+            ],
+            "done": true,
+            "reward": 0.0
+          }
+        }
+      ],
+      "reward": 0.0,
+      "stop_reason": "ENV_TERMINAL",
+      "prompt_token_ids": [],
+      "tokenizer_sha256": null
+    },
+    {
+      "sample_id": "g0/c2",
+      "group_id": "g0",
+      "task_id": "arithmetic",
+      "candidate_index": 2,
+      "policy_version": 0,
+      "policy_sha256": "4622cb4b747bfd523290935a22a0fb7955b3e802f2126b6a9ecf2e86a6dc8069",
+      "backend": "toy_scalar",
+      "seed": 3,
+      "token_ids": [
+        1,
+        101,
+        207,
+        207,
+        2,
+        102,
+        214,
+        3,
+        103
+      ],
+      "model_mask": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "behavior_logprobs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.6931471805599453,
+        0.0
+      ],
+      "transitions": [
+        {
+          "decision": {
+            "tool": "lookup",
+            "arguments_json": "{}",
+            "token_ids": [
+              1
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"a\":7,\"b\":7,\"stage\":\"add\"}",
+            "observation_ids": [
+              101,
+              207,
+              207
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "add",
+            "arguments_json": "{\"a\":7,\"b\":7}",
+            "token_ids": [
+              2
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"answer\":14,\"stage\":\"submit\"}",
+            "observation_ids": [
+              102,
+              214
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "submit",
+            "arguments_json": "{\"answer\":14}",
+            "token_ids": [
+              3
+            ],
+            "logprobs": [
+              -0.6931471805599453
+            ]
+          },
+          "result": {
+            "observation_json": "{\"stage\":\"done\"}",
+            "observation_ids": [
+              103
+            ],
+            "done": true,
+            "reward": 1.0
+          }
+        }
+      ],
+      "reward": 1.0,
+      "stop_reason": "ENV_TERMINAL",
+      "prompt_token_ids": [],
+      "tokenizer_sha256": null
+    },
+    {
+      "sample_id": "g0/c3",
+      "group_id": "g0",
+      "task_id": "arithmetic",
+      "candidate_index": 3,
+      "policy_version": 0,
+      "policy_sha256": "4622cb4b747bfd523290935a22a0fb7955b3e802f2126b6a9ecf2e86a6dc8069",
+      "backend": "toy_scalar",
+      "seed": 4,
+      "token_ids": [
+        1,
+        101,
+        207,
+        207,
+        2,
+        102,
+        214,
+        3,
+        103
+      ],
+      "model_mask": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "behavior_logprobs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.6931471805599453,
+        0.0
+      ],
+      "transitions": [
+        {
+          "decision": {
+            "tool": "lookup",
+            "arguments_json": "{}",
+            "token_ids": [
+              1
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"a\":7,\"b\":7,\"stage\":\"add\"}",
+            "observation_ids": [
+              101,
+              207,
+              207
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "add",
+            "arguments_json": "{\"a\":7,\"b\":7}",
+            "token_ids": [
+              2
+            ],
+            "logprobs": [
+              0.0
+            ]
+          },
+          "result": {
+            "observation_json": "{\"answer\":14,\"stage\":\"submit\"}",
+            "observation_ids": [
+              102,
+              214
+            ],
+            "done": false,
+            "reward": null
+          }
+        },
+        {
+          "decision": {
+            "tool": "submit",
+            "arguments_json": "{\"answer\":14}",
+            "token_ids": [
+              3
+            ],
+            "logprobs": [
+              -0.6931471805599453
+            ]
+          },
+          "result": {
+            "observation_json": "{\"stage\":\"done\"}",
+            "observation_ids": [
+              103
+            ],
+            "done": true,
+            "reward": 1.0
+          }
+        }
+      ],
+      "reward": 1.0,
+      "stop_reason": "ENV_TERMINAL",
+      "prompt_token_ids": [],
+      "tokenizer_sha256": null
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "summary": {
+    "episodes": 48,
+    "scored": 48,
+    "missing": 0,
+    "distribution": {
+      "0.0": 7,
+      "0.5": 22,
+      "1.0": 19
+    },
+    "mean": 0.625,
+    "population_variance": 0.11979166666666667,
+    "success_pairs": 48,
+    "pearson_with_task_success": 0.8769922703643747,
+    "diagnostic_flags": {}
+  },
+  "termination_counts": {
+    "GOAL_MISSED": 22,
+    "INVALID_ARGUMENTS": 4,
+    "MISSING_EOS": 3,
+    "GOAL_REACHED": 19
+  },
+  "training_reward_histogram": {
+    "0.0": 22,
+    "-1.0": 7,
+    "1.0": 19
+  }
+}

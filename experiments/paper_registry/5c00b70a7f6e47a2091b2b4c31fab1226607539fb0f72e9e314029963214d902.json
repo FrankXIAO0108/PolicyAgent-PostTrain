@@ -1,0 +1,171 @@
+{
+  "schema_version": "paper-reproduction-v1",
+  "record": {
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/file/a85b405ed65c6477a4fe8302b5e06ce7-Paper-Conference.pdf",
+    "method": "DPO，NeurIPS 2023 正文第 4 节公式 (7)，方法级数值复现",
+    "original_hypothesis": "使用冻结参考策略的响应对数概率比，可以直接对成对偏好进行分类优化，省去显式奖励模型训练。",
+    "original_setting": "作者在 IMDb 评论续写、Reddit TL;DR 摘要和单轮对话上研究偏好优化。情感任务使用情感分类器构造成对偏好，摘要和对话使用偏好数据。",
+    "original_reported_results": [
+      "原文第 6 节报告了情感奖励与参考策略 KL 的权衡，以及摘要和单轮对话的回应质量比较。作者在这些实验中观察到 DPO 可与包括 PPO 在内的基线竞争。"
+    ],
+    "reproduction_configuration": {
+      "scope": "retrospective_equation_and_update_check",
+      "source_location": "paper equations (6)-(7), section 6",
+      "study": "experiments/20261201_dpo_ppo_cpu_v1",
+      "config_sha256": "c1af003f478662a95661b136d86d5d9172ba74b7f4ce369081587a550bc3440f",
+      "independent_check_sha256": "69e7fcfb0b989f5836b31c070f8b443883c371c86689d77ca1205387c611aea1",
+      "beta": 0.1,
+      "per_seed_checks": [
+        {
+          "run_id": "eba7672dd1b14c52ad1e8232f176d482",
+          "seed": 7,
+          "updates_file_sha256": "2a2441d93faf9fd6aa0030ef23e9a1d0816af335a56558d03741ced9cec0194e",
+          "max_abs_equation_7_error": 1.1102230246251565e-16,
+          "pair_exposures": 24
+        },
+        {
+          "run_id": "de8b557832e0497a9b735b661a905324",
+          "seed": 11,
+          "updates_file_sha256": "4bf417f20e9d8948d933b9028589f97eabfea52b061d9e41c8188d7ed15e91f3",
+          "max_abs_equation_7_error": 2.220446049250313e-16,
+          "pair_exposures": 24
+        }
+      ]
+    },
+    "differences": [
+      "使用合成计数器的微型 GPT-2。chosen/rejected 由同提示下两个合法动作产生的终态确定；模型、语料、偏好来源、训练预算、评测均与论文不同。",
+      "这是对已封存运行的追溯登记。本地任务成功率是项目自己的工程观测。"
+    ],
+    "reproduction_results": [
+      {
+        "run_id": "eba7672dd1b14c52ad1e8232f176d482",
+        "metric": "optimizer_steps"
+      },
+      {
+        "run_id": "eba7672dd1b14c52ad1e8232f176d482",
+        "metric": "after.task_success_rate"
+      },
+      {
+        "run_id": "de8b557832e0497a9b735b661a905324",
+        "metric": "optimizer_steps"
+      },
+      {
+        "run_id": "de8b557832e0497a9b735b661a905324",
+        "metric": "after.task_success_rate"
+      }
+    ],
+    "our_extensions": [],
+    "unverified_claims": [
+      "原论文报告的 IMDb、摘要、对话基准数值及 DPO/PPO 的质量或效率排序未在本仓库重跑。"
+    ],
+    "our_conclusions": [
+      "已用保存的策略/参考 logprob 逐对重算公式 (7)，两种子各 24 次偏好对曝光和各 6 次优化的损失均在 1e-12 容差内；独立 AdamW 重放与归档最终权重一致。",
+      "本地两个种子训练后仍各成功 6/12，无法由此推断原论文任务表现。"
+    ]
+  },
+  "evidence": {
+    "eba7672dd1b14c52ad1e8232f176d482": {
+      "result_sha256": "1243ef8bd416ee44414f231b5e49846f0f9d15da4876fe1f2fe91ed890ba39fa",
+      "metrics": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.0038509833332985486,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.21290423756554,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 1.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.004135091667800832,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2258220173063732,
+        "after.up_success_rate": 0.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 0,
+        "fresh_generated_tokens": 0,
+        "preference_pairs": 12,
+        "optimizer_response_token_exposures": 336
+      },
+      "config_sha256": "04caec9416efe01139d09792706738a950da7bc5d86c2bd8d569b944e56227a7"
+    },
+    "de8b557832e0497a9b735b661a905324": {
+      "result_sha256": "de7edce19876995e8ec40dacfa6852935dd1fa4b20873035dcc33040fa38fdda",
+      "metrics": {
+        "before.task_success_rate": 0.5,
+        "before.step_success_rate": 0.5,
+        "before.tool_selection_accuracy": 1.0,
+        "before.argument_validity": 1.0,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.5,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 84,
+        "before.token_consumption": 360,
+        "before.latency_seconds": 0.003892758334283523,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 1.2843876112075079,
+        "before.up_success_rate": 1.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.004096924999733649,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.2933586211431594,
+        "after.up_success_rate": 1.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 0.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 6,
+        "fresh_rollouts": 0,
+        "fresh_generated_tokens": 0,
+        "preference_pairs": 12,
+        "optimizer_response_token_exposures": 336
+      },
+      "config_sha256": "93fb13cbd7c00a91fda3db4d1a075f40a6726f1523e943534e7d93847ba3125a"
+    }
+  }
+}

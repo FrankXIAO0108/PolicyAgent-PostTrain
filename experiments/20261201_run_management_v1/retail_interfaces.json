@@ -1,0 +1,135 @@
+{
+  "schema_version": "retail-unified-evidence-acceptance-v1",
+  "upstream_commit": "58e5e1ace69302e6982d27014569c03e0ffccdd2",
+  "test_file": "tests/test_retail_evidence_acceptance.py",
+  "test_sha256": "f91515b46f6a820d776df89fb7d784dac2fe3b555a35568d3556cb5e946d04fa",
+  "scope": "Public synthetic GoalBench and frozen Trial-1 receipts. Counts and hashes only. No model calls.",
+  "goalbench": [
+    {
+      "condition": "agent_role/runs/27e0a800e4794d2e8ad98ef7e16b7c1e",
+      "source_sha256": "9258447135d01e5d170beebc574bd59222574c685113f9b3a94d58181fec4730",
+      "terminal_verdicts": {
+        "PASS": 18,
+        "FAIL": 2
+      },
+      "episodes": 20,
+      "step_count": 138,
+      "replay_status_counts": {
+        "MATCH": 71,
+        "RECORDED_ONLY": 63,
+        "NOT_EXECUTED": 4
+      },
+      "tool_reexecuted": 71,
+      "pending_review_candidates": 2,
+      "query_digest": "7376bea1f472eef0493c02d8814391eb8c84159abfdfb8553fccc27fb4ec0c2f",
+      "evaluate_digest": "ca86e610df2431f64e089b0241d8a45fdf324bc748b4ff8e1be9332169d421b5",
+      "failures_digest": "f5a34a28bbe1648c7e4c1e5fe556d4f6da36d15db895afe1ca6328c9961c2b6a",
+      "replay_digest": "fe33c2b0b4f5c0d39276ceb794e29bcd1b426cec25dab1ade8958c57668b68c8"
+    },
+    {
+      "condition": "agent_role/runs/9daf6353046d4fe2bbe30a9e5b496416",
+      "source_sha256": "4f76a2c04e60773fb935402c92cf120869c8b22dcebfc60d41fe14a1dbba2442",
+      "terminal_verdicts": {
+        "PASS": 19,
+        "FAIL": 1
+      },
+      "episodes": 20,
+      "step_count": 130,
+      "replay_status_counts": {
+        "MATCH": 72,
+        "RECORDED_ONLY": 54,
+        "NOT_EXECUTED": 4
+      },
+      "tool_reexecuted": 72,
+      "pending_review_candidates": 1,
+      "query_digest": "c3dbb133b6b40ecc67f15c9027c016ae2143f909de3fa6e9a5c97ddf69d121c8",
+      "evaluate_digest": "4beb6c13f8521969ccd2b3c2e87d87997bf67418e79b198ff35fa5d5ae69df90",
+      "failures_digest": "27f1c7673fd77e77dd4be566a80b1e85559314ea536f339a04609c78cffe6097",
+      "replay_digest": "211e442c6285d0edf7b6897436d671c244c0ab775a1875d41042079671ef5041"
+    },
+    {
+      "condition": "tool/runs/6455caeb1cc344a5a94c712d3768f8e7",
+      "source_sha256": "1e6591fd0607c709f73b671aaebdbd9b5fe298e6301cbb5e6adedf05732c0005",
+      "terminal_verdicts": {
+        "PASS": 17,
+        "FAIL": 3
+      },
+      "episodes": 20,
+      "step_count": 126,
+      "replay_status_counts": {
+        "MATCH": 69,
+        "RECORDED_ONLY": 51,
+        "NOT_EXECUTED": 6
+      },
+      "tool_reexecuted": 69,
+      "pending_review_candidates": 3,
+      "query_digest": "df22797571dc93f122fbe30c662e1e5ebf8774a2e9d3ff82808a7ba6e9296351",
+      "evaluate_digest": "1a9ec1d6c8e0c9cab9b23c0cd85b6c1c7d69240d98b652676ce4229e17fb2cbb",
+      "failures_digest": "ee3e1a8022e63c86e783a6070d76926f1921334e98a21bff3bc6322c7f2df0d9",
+      "replay_digest": "6583a1d4c8921639588cbd9bd91f3a7708494989bf681d951d0fd32176cb8597"
+    },
+    {
+      "condition": "tool/runs/70417c54e6c440e987700afeb549fa8a",
+      "source_sha256": "3f41419483ebef4a824ebd0f4aa5af3182e32c7e5dc7740fa3da3eb0bfb4743d",
+      "terminal_verdicts": {
+        "PASS": 19,
+        "FAIL": 1
+      },
+      "episodes": 20,
+      "step_count": 130,
+      "replay_status_counts": {
+        "MATCH": 72,
+        "RECORDED_ONLY": 54,
+        "NOT_EXECUTED": 4
+      },
+      "tool_reexecuted": 72,
+      "pending_review_candidates": 1,
+      "query_digest": "79d52b51afe2c9eb447fb503f3f1ea275c0c0498771dead7f605993d711fd25a",
+      "evaluate_digest": "105859120e8ad820671fba017c0271468fc8dff63730f1a783e866a127d7b18a",
+      "failures_digest": "fb0fcd24fa0c4fa92847acb63dfbf9a8c46a27b6a4a4f127a83f2e6e6660fc9f",
+      "replay_digest": "1aa0235217825fb9f45bf159249460d48491d03165294b7a369534ae71d25b2b"
+    }
+  ],
+  "replay_status_counts": {
+    "MATCH": 284,
+    "RECORDED_ONLY": 222,
+    "NOT_EXECUTED": 18
+  },
+  "trial1": {
+    "episodes": 20,
+    "baseline_summary_sha256": "ec30a2cdaa37a74850621db5f447fd57c891697f6db44afdfdc914c9af3cedfd",
+    "terminal": {
+      "value": 0.8,
+      "numerator": 16,
+      "denominator": 20,
+      "missing": 0,
+      "unit": "fraction",
+      "scope": "episodes with recorded terminal verdict",
+      "aggregation": "mean"
+    },
+    "role_costs_usd": {
+      "agent": 0.0272102712,
+      "user": 0.0063117992,
+      "judge": 0.011188660000000001
+    },
+    "total_cost_usd": 0.0447107304,
+    "input_tokens": 1540185,
+    "output_tokens": 35384,
+    "agent_input_coverage": {
+      "scope": "tau2 agent messages with role accounting",
+      "eligible_calls": 210,
+      "measured_calls": 210,
+      "observed_subtotal": 1540185,
+      "excluded_fixed_openers": 20
+    },
+    "agent_output_coverage": {
+      "scope": "tau2 agent messages with role accounting",
+      "eligible_calls": 210,
+      "measured_calls": 210,
+      "observed_subtotal": 35384,
+      "excluded_fixed_openers": 20
+    },
+    "judge_calls": 15,
+    "source_receipts_digest": "3d70d0373041d88098ae2437f88b87e371ab8c38769e67e37aa42576bd5d7693"
+  }
+}

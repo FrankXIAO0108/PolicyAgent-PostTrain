@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Counter study results</title>
+<style>body{font:18px system-ui,sans-serif;color:#172d37;background:#fafbf9;max-width:940px;margin:40px auto}
+h1{font-size:36px;margin:0}h2{font-size:21px;margin:25px 0 8px}p,li{line-height:1.45}
+table{width:100%;border-collapse:collapse;background:white}th,td{padding:9px 16px;border-bottom:1px solid #cad7d6}
+th{text-align:left}td{font-variant-numeric:tabular-nums}thead{background:#dceae7}code{font-size:15px}</style>
+<h1>Counter prompt ablation</h1><p>The scripted policy reaches a wider range of integer targets when it reads the verify-delta instruction.</p>
+<h2>Measured means across configured seeds</h2><table><thead><tr><th>Metric</th><th>baseline</th><th>verify</th></tr></thead>
+<tbody><tr><th>candidate_failures</th><td>1</td><td>0</td></tr><tr><th>execution_cost_usd</th><td>0</td><td>0</td></tr><tr><th>mean_reward</th><td>0.625</td><td>1</td></tr><tr><th>prompt_codec_tokens</th><td>62</td><td>125</td></tr><tr><th>step_success_rate</th><td>0.75</td><td>1</td></tr><tr><th>task_success_rate</th><td>0.5</td><td>1</td></tr></tbody></table><p>Scripted CPU runs. Prompt length uses the fixture byte codec.
+The policy produced no model token usage. Cost is in USD.</p><h2>Verified runs</h2><ul><li>baseline · seed 11 · <code>1e3492b2171247ff963d749bb79284bc</code></li><li>verify · seed 11 · <code>34a578b3ae964bc5a4ebf2ab9f5abc94</code></li><li>baseline · seed 7 · <code>ec5268c0f99d43949cda88da135d2447</code></li><li>verify · seed 7 · <code>f1ae725f1bce4710b08e66e6aeba007c</code></li></ul></html>

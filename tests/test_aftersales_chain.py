@@ -4,12 +4,12 @@ from copy import deepcopy
 import pytest
 from tau2.data_model.message import AssistantMessage as A, UserMessage as U
 
-from src.agents.aftersales_agent import RETURN, preview_aftersales
-from src.agents.retail_write_contract import WriteRejected
-from src.harness.aftersales_runtime import ROOT, Session, ScriptedProposer, action, extension_environment, save
-from src.harness.aftersales_suite import run_case
-from src.harness.aftersales_evaluation import evaluate
-from src.harness.aftersales_data import export_candidate
+from agent.aftersales import RETURN, preview_aftersales
+from agent.write_contract import WriteRejected
+from agent.runtime import ROOT, Session, ScriptedProposer, action, extension_environment, save
+from evaluation.scenarios import run_case
+from evaluation.aftersales import evaluate
+from posttrain.data import export_candidate
 
 
 @pytest.fixture
@@ -169,7 +169,7 @@ def test_record_does_not_expose_hidden_answers(config):
 
 
 def test_model_batch_executes_same_runner_without_gold(tmp_path):
-    from src.harness.aftersales_regression import model_batch
+    from evaluation.regression import model_batch
     protocol = json.loads((ROOT / "configs/aftersales_model_protocol_v1.json").read_text())
     protocol["episodes"] = protocol["episodes"][:1]
     protocol["episodes"][0]["replies"] = ["yes", "/stop"]
@@ -199,7 +199,7 @@ def test_runtime_error_after_success_cannot_strict_pass(config):
 
 def test_checkpoint_stream_hash_matches_training_and_rejects_truncation(tmp_path):
     import struct
-    from src.harness.aftersales_data import inspect_checkpoint
+    from contracts.model import inspect_checkpoint
     from src.training.dirhash import directory_sha256
     header = json.dumps({"test": {"dtype": "F32", "shape": [1], "data_offsets": [0, 4]}}).encode()
     weights = tmp_path / "model.safetensors"
@@ -224,7 +224,7 @@ def test_candidate_mask_uses_existing_sft_tokenizer(config):
 
 
 def test_seal_rejects_modified_protocol(tmp_path):
-    from src.harness.aftersales_regression import freeze, verify_seal
+    from evaluation.regression import freeze, verify_seal
     protocol = tmp_path / "protocol.json"
     protocol.write_text('{"scope": "test"}')
     seal = tmp_path / "seal.json"
@@ -277,7 +277,7 @@ def test_resume_preserves_confirmation_and_duplicate_lock(tmp_path):
 
 
 def test_training_preflight_does_not_launch_optimizer(monkeypatch, tmp_path):
-    from src.harness.aftersales_data import training_preflight
+    from posttrain.data import training_preflight
     import subprocess
     seen = []
     monkeypatch.setattr(subprocess, "call", lambda args: seen.append(args) or 0)

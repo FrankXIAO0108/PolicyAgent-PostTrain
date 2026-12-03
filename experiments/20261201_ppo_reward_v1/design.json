@@ -1,0 +1,231 @@
+{
+  "study": "Counter PPO training reward",
+  "kind": "reward",
+  "hypothesis": "Adding execution feedback changes the training signal on valid wrong-direction actions.",
+  "settings": {
+    "dataset": {
+      "train_tasks": [
+        {
+          "task_id": "up-56",
+          "input": "raise counter from 56",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 56,
+            "goal": 57
+          }
+        },
+        {
+          "task_id": "down-56",
+          "input": "lower counter from 56",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 56,
+            "goal": 55
+          }
+        },
+        {
+          "task_id": "up-57",
+          "input": "raise counter from 57",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 57,
+            "goal": 58
+          }
+        },
+        {
+          "task_id": "down-57",
+          "input": "lower counter from 57",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 57,
+            "goal": 56
+          }
+        },
+        {
+          "task_id": "up-58",
+          "input": "raise counter from 58",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 58,
+            "goal": 59
+          }
+        },
+        {
+          "task_id": "down-58",
+          "input": "lower counter from 58",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 58,
+            "goal": 57
+          }
+        },
+        {
+          "task_id": "up-59",
+          "input": "raise counter from 59",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 59,
+            "goal": 60
+          }
+        },
+        {
+          "task_id": "down-59",
+          "input": "lower counter from 59",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 59,
+            "goal": 58
+          }
+        },
+        {
+          "task_id": "up-60",
+          "input": "raise counter from 60",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 60,
+            "goal": 61
+          }
+        },
+        {
+          "task_id": "down-60",
+          "input": "lower counter from 60",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 60,
+            "goal": 59
+          }
+        },
+        {
+          "task_id": "up-61",
+          "input": "raise counter from 61",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 61,
+            "goal": 62
+          }
+        },
+        {
+          "task_id": "down-61",
+          "input": "lower counter from 61",
+          "split": "TRAIN",
+          "metadata": {
+            "initial": 61,
+            "goal": 60
+          }
+        }
+      ],
+      "eval_initials": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ],
+      "held_out_sha256": "c9b36d35e9b2b9ce92954f9d3b81805a446918fb96dc4bcabe6029fc62702111",
+      "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361"
+    },
+    "model": {
+      "device": "cpu",
+      "student_by_seed": {
+        "7": {
+          "student": {
+            "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+            "variant": "balanced",
+            "result_sha256": "4746a9c68d69885f536458474de000db47b55698a92855a32c9fac2c953d86a5",
+            "weights_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "a63487fd1251aaef25ec200be17fa50a37e76ab1da583885848e7d2bafffcfc6"
+            }
+          }
+        },
+        "11": {
+          "student": {
+            "run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+            "variant": "balanced",
+            "result_sha256": "8d769ac2851d48ddddd95108e867bbc6a0a3a572446387ba61f33316d45faf12",
+            "weights_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+            "files": {
+              "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+              "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+              "checkpoint/model.safetensors": "71d37234895dfb33b5298110640f29c50f98ead26e44696dce1e96216b09866f"
+            }
+          }
+        }
+      },
+      "architecture": "GPT2LMHeadModel"
+    },
+    "prompt": {
+      "generator": "counter-sft-v1",
+      "codec": "utf8-byte-sft-v1"
+    },
+    "training": {
+      "method": "ppo",
+      "optimizer": "AdamW",
+      "learning_rate": 0.0005,
+      "rounds": 3,
+      "batch_size": 4,
+      "samples_per_prompt": 4,
+      "update_epochs": 2,
+      "temperature": 0.25,
+      "clip": 0.2,
+      "value_coefficient": 0.5
+    },
+    "sampling": {
+      "decoder": "fresh temperature-scaled categorical",
+      "max_new_tokens": 8
+    },
+    "evaluation": {
+      "decode": "unconstrained greedy",
+      "oracle": "counter final state"
+    },
+    "reward": {
+      "recipe": {},
+      "scale": "signed-unit-v1"
+    },
+    "environment": "in_memory_counter",
+    "tools": [
+      "add"
+    ],
+    "task_ids": [
+      "up-84",
+      "down-84",
+      "up-85",
+      "down-85",
+      "up-86",
+      "down-86",
+      "up-87",
+      "down-87",
+      "up-88",
+      "down-88",
+      "up-89",
+      "down-89"
+    ]
+  },
+  "seeds": [
+    7,
+    11
+  ],
+  "factors": [
+    "reward.recipe"
+  ],
+  "variants": {
+    "terminal": {
+      "reward.recipe": {
+        "weights": {
+          "task_completion": 1.0
+        }
+      }
+    },
+    "terminal_and_execution": {
+      "reward.recipe": {
+        "weights": {
+          "task_completion": 1.0,
+          "executable_command": 1.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "study": "Offline reward ablation",
+  "kind": "reward",
+  "hypothesis": "Reward composition changes the training signal on identical recorded actions.",
+  "factors": [
+    "reward.weights"
+  ],
+  "seeds": [
+    0
+  ],
+  "variants": {
+    "terminal": {
+      "reward.weights": {
+        "task_completion": 1.0
+      }
+    },
+    "terminal_and_state": {
+      "reward.weights": {
+        "task_completion": 1.0,
+        "state_consistency": 1.0
+      }
+    }
+  },
+  "settings": {
+    "dataset": {
+      "source_file": "episodes.jsonl",
+      "sha256": "96757cc85c87ad30dd7235f019c4ff8679cb6787655f685b45cca9dadbfd3be7"
+    },
+    "model": [
+      "scripted-counter-v1"
+    ],
+    "prompt": "as-recorded",
+    "environment": [
+      "mock-counter-v1"
+    ],
+    "tools": "as-recorded",
+    "sampling": "no-resampling",
+    "training": "offline-signal-only",
+    "evaluation": "frozen-episode-binary-success",
+    "task_ids": [
+      "plus-one",
+      "plus-three"
+    ],
+    "reward": {
+      "version": "research-reward-v1",
+      "weights": {},
+      "step_budget": 2
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "counter-dpo-ppo-study-v1",
+  "source_study": "../experiments/20261130_sft_mixture_cpu",
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "pool_study": "../experiments/20261130_rsft_cpu_v1",
+  "pool_comparison_sha256": "d809ecee25f99474d2f51766cd7c96698dc9026d3a56c23165d792209d2b45e2",
+  "seeds": [7, 11],
+  "student_variant": "balanced",
+  "rollout_initials": [50, 51, 52, 53, 54, 55],
+  "eval_initials": [90, 91, 92, 93, 94, 95],
+  "max_new_tokens": 8,
+  "learning_rate": 0.0005,
+  "dpo": {"pair_budget": 12, "batch_size": 4, "epochs": 2, "beta": 0.1},
+  "ppo": {"rounds": 3, "batch_size": 4, "samples_per_prompt": 4, "update_epochs": 2, "temperature": 0.25, "clip": 0.2, "value_coefficient": 0.5}
+}

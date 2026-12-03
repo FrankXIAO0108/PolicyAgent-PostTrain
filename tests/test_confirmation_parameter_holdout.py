@@ -1,19 +1,27 @@
 from __future__ import annotations
 
 import json
-import tempfile
-import unittest
 from pathlib import Path
+import unittest
 
-from src.evaluation.confirmation_parameter_holdout import evaluate_holdout
 from src.rl.retail_agentic_env import confirmation_parameter_binding
 
 
-PROJECT = Path(__file__).resolve().parents[1]
-CONFIG = PROJECT / "configs" / "confirmation_parameter_holdout_v1.json"
-
-
 class ConfirmationParameterBindingTests(unittest.TestCase):
+    def test_frozen_confirmation_cases(self) -> None:
+        source = Path(__file__).resolve().parents[1] / "configs" / "confirmation_parameter_holdout_v1.json"
+        cases = json.loads(source.read_text(encoding="utf-8"))["cases"]
+        self.assertEqual(len(cases), 18)
+        self.assertEqual(len({case["case_id"] for case in cases}), len(cases))
+        for case in cases:
+            with self.subTest(case=case["case_id"]):
+                result = confirmation_parameter_binding(
+                    case["tool"], case["arguments"], case["confirmation_text"],
+                    value_aliases=case.get("value_aliases", {}),
+                )
+                self.assertEqual(result["verdict"], case["expected_verdict"])
+                self.assertFalse(result["used_as_reward"])
+
     def test_complete_cancel_binding_passes(self) -> None:
         result = confirmation_parameter_binding(
             "cancel_pending_order",
@@ -68,25 +76,6 @@ class ConfirmationParameterBindingTests(unittest.TestCase):
         )
 
         self.assertEqual(result["verdict"], "NOT_EVALUABLE")
-
-
-class ConfirmationParameterHoldoutTests(unittest.TestCase):
-    def test_frozen_holdout_matches_all_authored_expectations(self) -> None:
-        report = evaluate_holdout(CONFIG)
-
-        self.assertEqual(report["scope"], "SYNTHETIC_CONTRACT_HOLDOUT")
-        self.assertEqual(report["summary"]["case_count"], 18)
-        self.assertEqual(report["summary"]["mismatch_count"], 0)
-        self.assertFalse(report["summary"]["reward_integration_allowed"])
-
-    def test_duplicate_case_id_is_rejected(self) -> None:
-        payload = json.loads(CONFIG.read_text(encoding="utf-8"))
-        payload["cases"][1]["case_id"] = payload["cases"][0]["case_id"]
-        with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory) / "bad.json"
-            path.write_text(json.dumps(payload), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "duplicate case_id"):
-                evaluate_holdout(path)
 
 
 if __name__ == "__main__":

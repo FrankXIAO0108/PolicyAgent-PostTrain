@@ -1,0 +1,2044 @@
+{
+  "schema_version": "research-comparison-v1",
+  "design": {
+    "study": "CPU counter SFT model_size",
+    "kind": "model_size",
+    "hypothesis": "Increasing hidden width changes held-out execution at a fixed token budget.",
+    "factors": [
+      "model.width"
+    ],
+    "controls": {
+      "model": {
+        "architecture": "GPT2LMHeadModel",
+        "device": "cpu",
+        "codec": "utf8-byte-sft-v1",
+        "context_length": 48,
+        "heads": 2,
+        "layers": 1
+      },
+      "dataset": {
+        "generator": "counter-sft-v1",
+        "train_initials": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "flipped_initials": [],
+        "held_out_sha256": "3eeb39c6174889c26bc7b7d7f445c808de714db613b9963609ab7f1458034820",
+        "clean_selections_sha256": {
+          "7": "1c610e2c07319115f4b39762bce04aa81cebe436db7c0f61baeee817ae13939f",
+          "11": "e418f9b6ee8836d42ee69890ff56df4fcb557f0e79a6b590a5ba6b0e1aa24553"
+        }
+      },
+      "prompt": "counter-sft-v1",
+      "reward": "none during training",
+      "training": {
+        "batch_size": 4,
+        "epochs": 8,
+        "learning_rate": 0.003,
+        "optimizer": "AdamW",
+        "weight_decay": 0.0
+      },
+      "sampling": "all synthetic training prompts, balanced and ordered by the paired seed",
+      "evaluation": {
+        "decoder": "unconstrained greedy",
+        "max_new_tokens": 8,
+        "eval_initials": [
+          26,
+          27,
+          28,
+          29,
+          36,
+          37
+        ],
+        "oracle": "counter terminal state"
+      },
+      "environment": "in_memory_counter",
+      "tools": [
+        "add"
+      ],
+      "task_ids": [
+        "up-26",
+        "down-26",
+        "up-27",
+        "down-27",
+        "up-28",
+        "down-28",
+        "up-29",
+        "down-29",
+        "up-36",
+        "down-36",
+        "up-37",
+        "down-37"
+      ]
+    },
+    "source": {
+      "project_commit": "53a733f214a63eac3ff5218670bfab7eaeb4da02",
+      "source_sha256": {
+        "contracts/__init__.py": "3ed11c1d6476cb07a15e4851a8d84e5234f0c06a0537dc24701c34277773e001",
+        "contracts/api_budget.py": "03c23f92a6452dde53e85163060725be4efaf57fb51ca374eeb2d548ec832cc7",
+        "contracts/consent.py": "2a5d10fb2103401d1100cff64f03e5b1d5ed192905f830682c1662dabda27a7f",
+        "contracts/episode.py": "0b26e354e8704df817b3af090d0f6986dc0bb1f6f02d13fae21fa3782ca37d1f",
+        "contracts/json_io.py": "d5579a3d2f84c40931804dbc28f8b6fcfed890f17004adce7d928f1f061575bc",
+        "contracts/model.py": "d253651a1153f04f05ea194eb53435a2ba27bf0333ae5987bd299a3124dac0e3",
+        "contracts/model_loading.py": "b14585634e306501efb5baf7f2eabaad779a76c7a12f754f537a6b74d35111cf",
+        "contracts/provenance.py": "76fd30351586adb27d1f1aa0de717989a6372296edf590aab4148ed43308ef9b",
+        "contracts/request_ledger.py": "952e92af30186128566dc092efefe791fe47ab18c1ec5ce3b535c3bcface2bdc",
+        "contracts/supervision.py": "29ef7efd0f0eb94a87e791556ecb877b63e494cca01e4fe56c36886af76853ee",
+        "contracts/tokenizer.py": "27b8ec4b7c8bf1f830fb65c70c8e3e5f9a5bb7664adea2af9ad5edf2184a5a13",
+        "contracts/tool_output.py": "91e195fdbdee0db9d6ae4b86c6637e3437a8217aabd675294f6cd7711496bb04",
+        "contracts/trace.py": "5fd489adac7f7f2f1ec23318eef0248f123b377bbc4befff8fe93b18895f3a4a",
+        "research_infra/__init__.py": "9fe2e254db8e430c271d459b3472517f26d2df5275f9397f150436f268e8bd70",
+        "research_infra/__main__.py": "c524efa15fcc91140c69a2889bc4a00d3546e70c738dfe0e2495ab8940a1c5fb",
+        "research_infra/_artifact_io.py": "9b0c95a8ab1abd2fe383269b38118302fdb8629a454e7e7ea27e25b6bf152eb7",
+        "research_infra/_versions.py": "ee2718264d46c7721e6cb4693f6eec5d2f60f071b9c1f8268f8863533949d0e8",
+        "research_infra/analysis.py": "944ed4c412e6a72a9dde64aaad11992de786002a94a444476cc6fc7835140edf",
+        "research_infra/counter_sources.py": "3731b8c2f681b1a22fa6cb7f387d0b909594f473fd560f7f1775a6086a690319",
+        "research_infra/credit.py": "55990b6e4daf1ccdc0eb346874e5612c6f7f953c62f026c5b4f60b141a98f0aa",
+        "research_infra/credit_study.py": "53fa6aa2c2fc774ff061b7d242eea573ac9699560c087198013cd98b537d9bc1",
+        "research_infra/datasets.py": "385cb02d50217f49851c7c8757dd36a2285415ec4d56fbf51967aa32c49a1d52",
+        "research_infra/demo.py": "9c1f36afcb8aca1f04cc7b83b7890253c4da52c26ddaac130980f54ab1a290a2",
+        "research_infra/dpo_cpu.py": "c72b7546ea2d15978189241b7a82c38ed0f629cde179dbaf4a46aeb6259502d6",
+        "research_infra/evaluation.py": "558814d36a597900252e01bc642b93b3f6918faf1d7b87d702c1d856a3fa0cd8",
+        "research_infra/failures.py": "0f5c0e441f967ccc80055b7066c346002c927d00e1f03ffcfbbe017c4f1a5602",
+        "research_infra/local_teacher.py": "7ba14acd990eff4483c8336c585e6a89a6bd8d09519c869c3d5b96390e97dbaf",
+        "research_infra/opd_cpu.py": "7490909436859dc8a57eadd16a5aec5f6fe8e23a0798131516829b611ca7b572",
+        "research_infra/opd_study.py": "135bd06e717c67bd085f6f570b6e770f072b1f34225140f282df011631a150d9",
+        "research_infra/ppo_cpu.py": "077dafd1fde7b9e6c1af27bd7302ce13700422800e146239c49d8755b2b44d4a",
+        "research_infra/preference_study.py": "96c4bf0c8a57c4552d82ca1a5bd9087f8be07e4b48daccdd546a2b9107740f65",
+        "research_infra/prompts.py": "15a0667bb20c6e89d02520fce72faeaf1396d15c9a43ee9d26267b7bf6a9c749",
+        "research_infra/replay.py": "cd9bee24ceed938299092ad06f377f45cf6066be532fa0b9beec580b79eec91d",
+        "research_infra/retail_study.py": "c557dfce8a1aa57f00281748d6682e671c0a28c428fb790c586cf3c269aebc06",
+        "research_infra/rewards.py": "c9ff80636ceb4a39538f6cec7e791fe576fbf5df224f787e576251324763a9a4",
+        "research_infra/rsft_candidates.py": "9d58969351b1b723ee9b251ba29240832c1417c8365f7b7e3744b665e5f3591c",
+        "research_infra/rsft_fit.py": "5f2b60413982ee61da1ff7de81ae1756242a90d523f10f21ff3d93c57edb1988",
+        "research_infra/rsft_study.py": "952e78b3f38ab581a76936b9ba776c5991cc49caf018e294dc17f629a2045081",
+        "research_infra/sft_counter.py": "ccc0f6bcf1dce251feeae37f45099e7ca71b4536af756c34f36d0fa01b2918ba",
+        "research_infra/sft_factors.py": "9651b29c61b77104cdf676491add410a7c7682bf9fb9e9234924291cc642bb6f",
+        "research_infra/sft_lm.py": "ebed7db3617f30684cda1b85e33f5bccd6c075997e418e7b4d30257c06b753b2",
+        "research_infra/sft_mixture.py": "0505aba517cb63531f2324f4b8a577582f7fa5b34b1272b7ec21a4d401d2dcc9",
+        "research_infra/sft_token_evidence.py": "8d5d748fbe91da0cd98d7ad3144aeee86151671e95283e48f14a32647c2a9f8b",
+        "research_infra/studies.py": "306d38c708270356c776e034868226f2fb96eb8223a8119fda065c89c9573566",
+        "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+        "research_infra/tracker.py": "c9b717cba1c7afad2a954f5f9ef50b373ad5b83171ba42f64777dd5d8e2a0914",
+        "research_infra/training.py": "4f56e77e7c3c70351b65a7000ddbf5c4d401eed6568863073de898dbd0c725e3",
+        "research_infra/training_demo.py": "ae3e851b725265a4dadd70ebab28decff82fb362aabfcb72f1f4811878f2523d",
+        "research_infra/trajectory.py": "e3a5a5aa55fe15acafb6b44be1e78913fe774ba59b256ba65ba5b14e32aa6646",
+        "src/evaluation/db_diff.py": "850a56f166182d252bb0eb5af22a2625fad3d03fc413b71ac40afe893d2d4e46",
+        "src/rl/profiling.py": "df1e6e3bf2f1be79ceb5cca98a835ee02c8bc4e86d8dfb23d32c36d29cdaf0d4",
+        "src/rl/user_simulator_fail_fast.py": "5cea618c5d10b6e87bb4ef384836d565c8afb2474b0fc1426b94ec5de031300f",
+        "src/training/dirhash.py": "9180ed3a4f1e6a580509eca8a1591c6f7badf86a4c766864368229175191a683",
+        "src/training/run_retail_agentic_grpo.py": "8c581a4b221504ade020285073002c28b507d806905f094d9e7be9d425bda82e"
+      },
+      "python": "3.12.10",
+      "pydantic": "2.12.5",
+      "study_config_sha256": "e135d42a703a89db8ca7b23b92f4a61f322874b9a5f8fbd7ef76f317bfdc31d3",
+      "source_archive_sha256": "7957222eb893eb64563d42617e7b90fdcb8879c7facff32d4219707971bad3b6",
+      "packages": {
+        "torch": "2.12.1",
+        "transformers": "4.57.3",
+        "safetensors": "0.8.0"
+      },
+      "workload": {
+        "callable": "__main__.run_factors.<locals>.train",
+        "source_sha256": "9651b29c61b77104cdf676491add410a7c7682bf9fb9e9234924291cc642bb6f"
+      }
+    },
+    "upstream_commit": null
+  },
+  "levels": {
+    "larger_width": {
+      "model.width": 64
+    },
+    "baseline_width": {
+      "model.width": 32
+    }
+  },
+  "runs": [
+    {
+      "run_id": "52c9649bddfe401091cb6376646c1d14",
+      "variant": "larger_width",
+      "seed": 7,
+      "values": {
+        "before.task_success_rate": 0.0,
+        "before.step_success_rate": 0.0,
+        "before.tool_selection_accuracy": null,
+        "before.argument_validity": null,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.0,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 96,
+        "before.token_consumption": 372,
+        "before.latency_seconds": 0.002390491668241642,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 5.453175181434268,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 1.0,
+        "after.step_success_rate": 1.0,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 1.0,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.0023301416646669773,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 0.18661138273420788,
+        "after.up_success_rate": 1.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 32,
+        "supervised_tokens": 896,
+        "sequence_tokens": 3840,
+        "fit_cpu_seconds": 0.09375,
+        "trainable_parameters": 69824,
+        "checkpoint_weight_bytes": 280792,
+        "incorrect_training_labels": 0,
+        "run.runtime_seconds": 0.25726869999198243,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "1071d48462cdc958ac0174af0fbc6fd4b290487b28c52dbe1f5bc4126b0a9c83",
+      "result_sha256": "96a60e19fe5503eb4bbfd8b5bf891b3d97f80ddef8537a6e89ffb577fdac31e6",
+      "artifacts": {
+        "selected.json": "a0772c55df2c15700aef2d2c698606d627ff89fad9dfc7404499b021bc927dda",
+        "consumption.json": "112c4206aaceaa379cf912e4fde283cecc62e186ea9aacdd311947318003217c",
+        "training.json": "d9c1cac7ad3a4ac116b2fcf359c561e9f323417ab295aba2b4195cf3fd807273",
+        "before.json": "f4cc2ba7ddfdc3fae34df307aabbace8dfa266eebccea3c8feef7cdacbc64974",
+        "after.json": "81e6229bccea6b04716f15a67659321105631f22888099999a5b2797972b123d",
+        "before.jsonl": "4eeb4a227f5fe7ed5c5ef5158c3f65b20d3bc8ca599ca8d527ffec2040c5a238",
+        "after.jsonl": "0bad84965e45774607b971694324d66f79a96dd94b9ea654aa3ad895ae87ed48",
+        "checkpoint/config.json": "3e75b735e22613f2e4ccf5716e2c29d18cc8c2e52bed46cb990b1a7ed216848a",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "b5b0c43fc5ece32d81180a275152874fa789d94ef83d34064fccf7de475eeedf",
+        "label_audit.json": "64aafbfe49ba030b3667fb38b8a492648d6a630c7d5a68776cf9acadbaa4b1c1"
+      }
+    },
+    {
+      "run_id": "7fbd9a4d176c4b44a3ec09c286a0318e",
+      "variant": "baseline_width",
+      "seed": 7,
+      "values": {
+        "before.task_success_rate": 0.0,
+        "before.step_success_rate": 0.0,
+        "before.tool_selection_accuracy": null,
+        "before.argument_validity": null,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.0,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 96,
+        "before.token_consumption": 372,
+        "before.latency_seconds": 0.004759975002040544,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 5.52399035862514,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.002951775002050757,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.0788826204481579,
+        "after.up_success_rate": 1.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 0.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 32,
+        "supervised_tokens": 896,
+        "sequence_tokens": 3840,
+        "fit_cpu_seconds": 0.078125,
+        "trainable_parameters": 22624,
+        "checkpoint_weight_bytes": 91976,
+        "incorrect_training_labels": 0,
+        "run.runtime_seconds": 0.3688274000014644,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "f3f5c4f271cc317aed1a5f408a6874d7386e3efc82f95c11883efbc7cd268d1d",
+      "result_sha256": "0d76f3afa99d9f969dd3ffb1f06f88a4a493da8dcb8de46c4cf797bdb35b84a3",
+      "artifacts": {
+        "selected.json": "a0772c55df2c15700aef2d2c698606d627ff89fad9dfc7404499b021bc927dda",
+        "consumption.json": "6db6e25609f7fd79a6479f24124d429b3374e06b3a03e57a896173c80079c081",
+        "training.json": "ad85ed408f7cecd096a99f9b38d7d88386b2ab21e27098b1b2fdd8de4d55b9a4",
+        "before.json": "c123b245b28b47f672cda3e70205b89aee92bd57f6189506befbd438794b297d",
+        "after.json": "c02d5ac6df8310ba7314c19e609294492c7398bf37759440207cc5f7460c3a83",
+        "before.jsonl": "8ac76fee0abd9d1fb00d087f66d5a249b73c3e69f0e548a9e4b99a4408969afb",
+        "after.jsonl": "dbb2644b285b8cbbbd04e9e58d0db0ec2a3a26f19184a0dc156ecd4d9336dd1d",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "c218c57ecabc1353c3773e4c62fd28b9b6e11411b872775abd38f7166d00ec70",
+        "label_audit.json": "64aafbfe49ba030b3667fb38b8a492648d6a630c7d5a68776cf9acadbaa4b1c1"
+      }
+    },
+    {
+      "run_id": "a9673999557e4a75bc7d9de65ceb00c1",
+      "variant": "baseline_width",
+      "seed": 11,
+      "values": {
+        "before.task_success_rate": 0.0,
+        "before.step_success_rate": 0.0,
+        "before.tool_selection_accuracy": null,
+        "before.argument_validity": null,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.0,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 96,
+        "before.token_consumption": 372,
+        "before.latency_seconds": 0.0033537833332957234,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 5.536147980462937,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 0.5,
+        "after.step_success_rate": 0.5,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 0.5,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.002085616664165476,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 1.1749886444636755,
+        "after.up_success_rate": 1.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 0.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 32,
+        "supervised_tokens": 896,
+        "sequence_tokens": 3840,
+        "fit_cpu_seconds": 0.109375,
+        "trainable_parameters": 22624,
+        "checkpoint_weight_bytes": 91976,
+        "incorrect_training_labels": 0,
+        "run.runtime_seconds": 0.2894691999972565,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "bc89f36b7e78ffdc34391eebd76b7e93cde4427fc8bc176873c3d4cfa992702b",
+      "result_sha256": "eb14609065b67c71a129c4a07441600784f324924a766b79ad3addbdd0cd5a39",
+      "artifacts": {
+        "selected.json": "519dddf56b6638c89bc5924cd2936e9adbb4f7d250584e3636736c161b9ba6b6",
+        "consumption.json": "70e01d98118407e7385d8b28e149bcd4d8ebfff5a55f91e4403808456d6c59e7",
+        "training.json": "a31db4f74b13a5fda5490977ec6a71f53b3a2d7daa2a8fde1da0d1aec078b7d0",
+        "before.json": "d0bfcf4ee4f1ece92696771fa862df0ed57e796f0a89b5f1a337b004ad83c812",
+        "after.json": "29312dd22b112e20736b0984d3293e96f041aa53a3886bde15abb5602fba188b",
+        "before.jsonl": "92ff9181e8efa20625d052b289b9e3430b13f3c3730cd8da473f60d1f159cd5f",
+        "after.jsonl": "aa31c88a4a729f9513fdec571a9d573eddb6dce708d4c5a86d85a1835f002f4a",
+        "checkpoint/config.json": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "11121ed30ee83ac84ab19f81fa8bc92fcfd7539e4b560252f81a9dd4509fe613",
+        "label_audit.json": "95c5dfee4c97d48fa047229ad4a7b279bdf605a1af150c778d3e274616e2298f"
+      }
+    },
+    {
+      "run_id": "f6ff3d41b6fd4e0a9e891653c957860b",
+      "variant": "larger_width",
+      "seed": 11,
+      "values": {
+        "before.task_success_rate": 0.0,
+        "before.step_success_rate": 0.0,
+        "before.tool_selection_accuracy": null,
+        "before.argument_validity": null,
+        "before.policy_violation_rate": null,
+        "before.unauthorized_action_rate": null,
+        "before.state_consistency": 0.0,
+        "before.execution_cost_usd": 0.0,
+        "before.average_steps": 1.0,
+        "before.input_tokens": 276,
+        "before.output_tokens": 96,
+        "before.token_consumption": 372,
+        "before.latency_seconds": 0.0023765166673304825,
+        "before.task_count": 12,
+        "before.target_token_count": 84,
+        "before.target_nll": 5.474238123212542,
+        "before.up_success_rate": 0.0,
+        "before.up_task_count": 6,
+        "before.down_success_rate": 0.0,
+        "before.down_task_count": 6,
+        "after.task_success_rate": 1.0,
+        "after.step_success_rate": 1.0,
+        "after.tool_selection_accuracy": 1.0,
+        "after.argument_validity": 1.0,
+        "after.policy_violation_rate": null,
+        "after.unauthorized_action_rate": null,
+        "after.state_consistency": 1.0,
+        "after.execution_cost_usd": 0.0,
+        "after.average_steps": 1.0,
+        "after.input_tokens": 276,
+        "after.output_tokens": 84,
+        "after.token_consumption": 360,
+        "after.latency_seconds": 0.0032130333359721894,
+        "after.task_count": 12,
+        "after.target_token_count": 84,
+        "after.target_nll": 0.18982678935641334,
+        "after.up_success_rate": 1.0,
+        "after.up_task_count": 6,
+        "after.down_success_rate": 1.0,
+        "after.down_task_count": 6,
+        "optimizer_steps": 32,
+        "supervised_tokens": 896,
+        "sequence_tokens": 3840,
+        "fit_cpu_seconds": 0.140625,
+        "trainable_parameters": 69824,
+        "checkpoint_weight_bytes": 280792,
+        "incorrect_training_labels": 0,
+        "run.runtime_seconds": 0.36094869999215007,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "1dfe7e87d8984c1b8959ca25aafc50820f29c58ea8b3b8eb2cbb04987ee09be4",
+      "result_sha256": "6a693bdc5488b52b51ed073a4833f1e9a56e4518335c25cd80fd6665eac7b4bb",
+      "artifacts": {
+        "selected.json": "519dddf56b6638c89bc5924cd2936e9adbb4f7d250584e3636736c161b9ba6b6",
+        "consumption.json": "0ab80037b8fb14cfeaaf545c4688d7b4b5d1ebf7294c1ed9f1bee612e9f40678",
+        "training.json": "5b9a61d3ccdbb368253e49fa38d9c5ad9eecb0f64e6c3cbd2f79d55c91074fb7",
+        "before.json": "ca31bffac3c9411f0edefcdfe7890ca2e0950646398ac0f833e6ebd930fa6ca2",
+        "after.json": "667a0ee17a96247d5556f6a9cb1a70606a6510ce0df2d43dc4f04ad5ab236bdf",
+        "before.jsonl": "651902410cde4d6fc7e9251b79b9faf8870da4eb7ab1c9484dc8668b81602c96",
+        "after.jsonl": "2d122178b9e4efefa6708f73fd34946ca2b29174e35c2991e086bedfea7375d4",
+        "checkpoint/config.json": "3e75b735e22613f2e4ccf5716e2c29d18cc8c2e52bed46cb990b1a7ed216848a",
+        "checkpoint/generation_config.json": "44b41a0e817070af96d4cd0cc2aa45a690e163d106cadf6ad7e7196c2eaeccf9",
+        "checkpoint/model.safetensors": "65bd5c047bff175b398ba0d2923f536e399f7416d0cd8cd0613f431d12ebc036",
+        "label_audit.json": "95c5dfee4c97d48fa047229ad4a7b279bdf605a1af150c778d3e274616e2298f"
+      }
+    }
+  ],
+  "statistics": [
+    {
+      "variant": "baseline_width",
+      "metric": "after.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0025186958331081164,
+      "sample_sd": 0.0006124664342999511,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0025186958331081164
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.1269356324559165,
+      "sample_sd": 0.06795722129424968,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.1269356324559165
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "after.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.argument_validity",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.004056879167668134,
+      "sample_sd": 0.0009943276646174897,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.004056879167668134
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 96,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 96
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 5.5300691695440385,
+      "sample_sd": 0.008596736844608233,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 5.5300691695440385
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 372,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 372
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.tool_selection_accuracy",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "before.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "checkpoint_weight_bytes",
+      "n": 2,
+      "runs": 2,
+      "mean": 91976,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 91976
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "fit_cpu_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.09375,
+      "sample_sd": 0.02209708691207961,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.09375
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "incorrect_training_labels",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "optimizer_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 32,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 32
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.32914829999936046,
+      "sample_sd": 0.056114721365733713,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.32914829999936046
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "sequence_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 3840,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 3840
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "supervised_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 896,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 896
+    },
+    {
+      "variant": "baseline_width",
+      "metric": "trainable_parameters",
+      "n": 2,
+      "runs": 2,
+      "mean": 22624,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 22624
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0027715875003195833,
+      "sample_sd": 0.0006242986878330399,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0027715875003195833
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.18821908604531062,
+      "sample_sd": 0.0022736358268336107,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.18821908604531062
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 360,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 360
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "after.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.argument_validity",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.down_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.down_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.input_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 276,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 276
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0023835041677860622,
+      "sample_sd": 9.88181791136902e-06,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0023835041677860622
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.output_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 96,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 96
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.policy_violation_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.target_nll",
+      "n": 2,
+      "runs": 2,
+      "mean": 5.463706652323405,
+      "sample_sd": 0.014893748963154789,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 5.463706652323405
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.target_token_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 84,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 84
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 12,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 12
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.token_consumption",
+      "n": 2,
+      "runs": 2,
+      "mean": 372,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 372
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.tool_selection_accuracy",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.unauthorized_action_rate",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.up_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "before.up_task_count",
+      "n": 2,
+      "runs": 2,
+      "mean": 6,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 6
+    },
+    {
+      "variant": "larger_width",
+      "metric": "checkpoint_weight_bytes",
+      "n": 2,
+      "runs": 2,
+      "mean": 280792,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 280792
+    },
+    {
+      "variant": "larger_width",
+      "metric": "fit_cpu_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.1171875,
+      "sample_sd": 0.03314563036811941,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.1171875
+    },
+    {
+      "variant": "larger_width",
+      "metric": "incorrect_training_labels",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "optimizer_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 32,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 32
+    },
+    {
+      "variant": "larger_width",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "larger_width",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.30910869999206625,
+      "sample_sd": 0.07331283107353978,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.30910869999206625
+    },
+    {
+      "variant": "larger_width",
+      "metric": "sequence_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 3840,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 3840
+    },
+    {
+      "variant": "larger_width",
+      "metric": "supervised_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 896,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 896
+    },
+    {
+      "variant": "larger_width",
+      "metric": "trainable_parameters",
+      "n": 2,
+      "runs": 2,
+      "mean": 69824,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 69824
+    }
+  ]
+}

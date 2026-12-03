@@ -1,0 +1,290 @@
+[
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-03"
+    ],
+    "id": "down-03",
+    "input": "lower counter from 03",
+    "metadata": {
+      "goal": 2,
+      "initial": 3
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-03",
+    "source": "down@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-06"
+    ],
+    "id": "up-06",
+    "input": "raise counter from 06",
+    "metadata": {
+      "goal": 7,
+      "initial": 6
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-06",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-03"
+    ],
+    "id": "up-03",
+    "input": "raise counter from 03",
+    "metadata": {
+      "goal": 4,
+      "initial": 3
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-03",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-06"
+    ],
+    "id": "down-06",
+    "input": "lower counter from 06",
+    "metadata": {
+      "goal": 5,
+      "initial": 6
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-06",
+    "source": "down@v1"
+  },
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-05"
+    ],
+    "id": "down-05",
+    "input": "lower counter from 05",
+    "metadata": {
+      "goal": 4,
+      "initial": 5
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-05",
+    "source": "down@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-02"
+    ],
+    "id": "up-02",
+    "input": "raise counter from 02",
+    "metadata": {
+      "goal": 3,
+      "initial": 2
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-02",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-02"
+    ],
+    "id": "down-02",
+    "input": "lower counter from 02",
+    "metadata": {
+      "goal": 1,
+      "initial": 2
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-02",
+    "source": "down@v1"
+  },
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-01"
+    ],
+    "id": "down-01",
+    "input": "lower counter from 01",
+    "metadata": {
+      "goal": 0,
+      "initial": 1
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-01",
+    "source": "down@v1"
+  },
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-00"
+    ],
+    "id": "down-00",
+    "input": "lower counter from 00",
+    "metadata": {
+      "goal": -1,
+      "initial": 0
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-00",
+    "source": "down@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-05"
+    ],
+    "id": "up-05",
+    "input": "raise counter from 05",
+    "metadata": {
+      "goal": 6,
+      "initial": 5
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-05",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-07"
+    ],
+    "id": "down-07",
+    "input": "lower counter from 07",
+    "metadata": {
+      "goal": 6,
+      "initial": 7
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-07",
+    "source": "down@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-04"
+    ],
+    "id": "up-04",
+    "input": "raise counter from 04",
+    "metadata": {
+      "goal": 5,
+      "initial": 4
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-04",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-01"
+    ],
+    "id": "up-01",
+    "input": "raise counter from 01",
+    "metadata": {
+      "goal": 2,
+      "initial": 1
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-01",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-00"
+    ],
+    "id": "up-00",
+    "input": "raise counter from 00",
+    "metadata": {
+      "goal": 1,
+      "initial": 0
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-00",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "up",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-07"
+    ],
+    "id": "up-07",
+    "input": "raise counter from 07",
+    "metadata": {
+      "goal": 8,
+      "initial": 7
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add +1",
+    "task_id": "up-07",
+    "source": "up@v1"
+  },
+  {
+    "data_type": "down",
+    "difficulty": "easy",
+    "group_ids": [
+      "counter-04"
+    ],
+    "id": "down-04",
+    "input": "lower counter from 04",
+    "metadata": {
+      "goal": 3,
+      "initial": 4
+    },
+    "quality": 1.0,
+    "split": "TRAIN",
+    "target": "add -1",
+    "task_id": "down-04",
+    "source": "down@v1"
+  }
+]

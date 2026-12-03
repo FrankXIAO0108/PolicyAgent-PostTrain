@@ -1,0 +1,37 @@
+variant,metric,n,runs,mean,sample_sd,measured_seeds,paired_seeds,paired_mean
+baseline,argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+baseline,average_steps,2,2,2.0,0.0,"[7, 11]","[7, 11]",2.0
+baseline,candidate_failures,2,2,1,0.0,"[7, 11]","[7, 11]",1
+baseline,execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+baseline,input_tokens,0,2,,,[],[],
+baseline,latency_seconds,2,2,7.03249988873722e-05,2.7683227764751116e-05,"[7, 11]","[7, 11]",7.03249988873722e-05
+baseline,mean_reward,2,2,0.625,0.0,"[7, 11]","[7, 11]",0.625
+baseline,output_tokens,0,2,,,[],[],
+baseline,policy_violation_rate,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+baseline,prompt_codec_tokens,2,2,62,0.0,"[7, 11]","[7, 11]",62
+baseline,run.cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+baseline,run.runtime_seconds,2,2,0.05810629999905359,0.0031566660921114775,"[7, 11]","[7, 11]",0.05810629999905359
+baseline,state_consistency,2,2,0.75,0.0,"[7, 11]","[7, 11]",0.75
+baseline,step_success_rate,2,2,0.75,0.0,"[7, 11]","[7, 11]",0.75
+baseline,task_success_rate,2,2,0.5,0.0,"[7, 11]","[7, 11]",0.5
+baseline,token_consumption,0,2,,,[],[],
+baseline,tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+baseline,unauthorized_action_rate,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+verify,argument_validity,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+verify,average_steps,2,2,2.0,0.0,"[7, 11]","[7, 11]",2.0
+verify,candidate_failures,2,2,0,0.0,"[7, 11]","[7, 11]",0
+verify,execution_cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+verify,input_tokens,0,2,,,[],[],
+verify,latency_seconds,2,2,4.000000080850441e-05,9.899493143065698e-07,"[7, 11]","[7, 11]",4.000000080850441e-05
+verify,mean_reward,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+verify,output_tokens,0,2,,,[],[],
+verify,policy_violation_rate,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+verify,prompt_codec_tokens,2,2,125,0.0,"[7, 11]","[7, 11]",125
+verify,run.cost_usd,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0
+verify,run.runtime_seconds,2,2,0.052728500002558576,0.0003006618032766873,"[7, 11]","[7, 11]",0.052728500002558576
+verify,state_consistency,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+verify,step_success_rate,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+verify,task_success_rate,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+verify,token_consumption,0,2,,,[],[],
+verify,tool_selection_accuracy,2,2,1.0,0.0,"[7, 11]","[7, 11]",1.0
+verify,unauthorized_action_rate,2,2,0.0,0.0,"[7, 11]","[7, 11]",0.0

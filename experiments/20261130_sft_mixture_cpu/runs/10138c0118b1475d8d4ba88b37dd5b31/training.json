@@ -1,0 +1,157 @@
+{
+  "initial_sha256": "0244d3147d3bd4274eab5e1f2e34011bb2dc5b3d6d3534e230a1652d6de77c9e",
+  "final_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+  "optimizer_step_losses": [
+    5.536414623260498,
+    5.175019264221191,
+    4.965558052062988,
+    4.784023761749268,
+    4.610164165496826,
+    4.452640056610107,
+    4.292134761810303,
+    4.126679420471191,
+    3.963085651397705,
+    3.800964832305908,
+    3.6383187770843506,
+    3.475597620010376,
+    3.311992645263672,
+    3.1508753299713135,
+    2.9922068119049072,
+    2.837942361831665,
+    2.690114736557007,
+    2.5486292839050293,
+    2.4141905307769775,
+    2.2868077754974365,
+    2.1667377948760986,
+    2.053213119506836,
+    1.9472931623458862,
+    1.8474112749099731,
+    1.7536742687225342,
+    1.6654309034347534,
+    1.5812937021255493,
+    1.501453161239624,
+    1.4256722927093506,
+    1.3532049655914307
+  ],
+  "mixture": {
+    "schema_version": 1,
+    "seed": 11,
+    "mode": "manual",
+    "size": 12,
+    "weights": {
+      "up@v1": 1,
+      "down@v1": 1,
+      "eval@v1": 0
+    },
+    "effective_weights": {
+      "up@v1": 1,
+      "down@v1": 1,
+      "eval@v1": 0
+    },
+    "sources": {
+      "down@v1": {
+        "source": "down@v1",
+        "kind": "synthetic",
+        "version_sha256": "6e78e48147d7f38be094a2aeeeea5beab5076d065ff42205d1bd87afd235a9cf",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      },
+      "eval@v1": {
+        "source": "eval@v1",
+        "kind": "synthetic",
+        "version_sha256": "eee06d0726708537b496c037c239a669676fb1b1c73602071bdb11c417c2491b",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      },
+      "up@v1": {
+        "source": "up@v1",
+        "kind": "synthetic",
+        "version_sha256": "e8de4d1e913c072ad18eea2957c445d4380196f0ac7d759d00b977501ad43d51",
+        "manifest_sha256": null,
+        "dataset_sha256": null,
+        "origin": null
+      }
+    },
+    "by_source": {
+      "down@v1": {
+        "raw": 16,
+        "train": 16,
+        "deduplicated": 16,
+        "eligible": 16,
+        "sampled": 6,
+        "sequence_tokens": 180,
+        "supervised_tokens": 42,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1800,
+        "actual_supervised_tokens": 420
+      },
+      "eval@v1": {
+        "raw": 12,
+        "train": 0,
+        "deduplicated": 0,
+        "eligible": 0,
+        "sampled": 0,
+        "eligible_fraction_of_train": null,
+        "sample_fraction": 0.0
+      },
+      "up@v1": {
+        "raw": 16,
+        "train": 16,
+        "deduplicated": 16,
+        "eligible": 16,
+        "sampled": 6,
+        "sequence_tokens": 180,
+        "supervised_tokens": 42,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1800,
+        "actual_supervised_tokens": 420
+      }
+    },
+    "by_type": {
+      "down": {
+        "raw": 22,
+        "train": 16,
+        "deduplicated": 16,
+        "eligible": 16,
+        "sampled": 6,
+        "sequence_tokens": 180,
+        "supervised_tokens": 42,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1800,
+        "actual_supervised_tokens": 420
+      },
+      "up": {
+        "raw": 22,
+        "train": 16,
+        "deduplicated": 16,
+        "eligible": 16,
+        "sampled": 6,
+        "sequence_tokens": 180,
+        "supervised_tokens": 42,
+        "eligible_fraction_of_train": 1.0,
+        "sample_fraction": 0.5,
+        "actual_training_tokens": 1800,
+        "actual_supervised_tokens": 420
+      }
+    },
+    "min_quality": null,
+    "difficulties": null,
+    "data_types": null,
+    "selected_sha256": "06d2e01072eb8a0356cbddc5d11a3a416c87847225b4e317f332447aacc86f00",
+    "tokenizer_id": "utf8-byte-sft-v1",
+    "max_sequence_tokens": null,
+    "sampled_sequence_tokens": 360,
+    "sampled_supervised_tokens": 84,
+    "actual_training_tokens": 3600,
+    "actual_supervised_tokens": 840,
+    "training_run_id": "10138c0118b1475d8d4ba88b37dd5b31",
+    "training_log_sha256": "616b4993a3e595900ce2b3d64c8f0da29eb616a08edefe1543de903736e737b9",
+    "training_tokenizer_id": "utf8-byte-sft-v1",
+    "consumed_microbatches": 30
+  }
+}

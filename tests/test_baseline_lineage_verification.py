@@ -7,9 +7,9 @@ import pytest
 
 from src.badcases.review import export_review, submit_review
 from src.badcases.store import CaseStore
-from src.harness.contracts import CandidateFinding
-from src.harness.evidence_adapter import adapt_source
-from src.harness.lineage_verification import baseline_config_digest, verify_baseline_lineage
+from contracts.episode import CandidateFinding
+from evaluation.evidence_adapter import adapt_source
+from evaluation.lineage import baseline_config_digest, verify_baseline_lineage
 
 
 ROOT = Path(__file__).resolve().parents[1]

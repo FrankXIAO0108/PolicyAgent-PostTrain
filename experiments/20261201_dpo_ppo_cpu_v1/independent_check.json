@@ -1,0 +1,258 @@
+{
+  "schema_version": "counter-preference-independent-check-v1",
+  "scope": "Independent original checkpoint replay using raw PyTorch/Hugging Face forwards, dry execution of signed counter, and AdamW. Rebuild the archived DPO clean-pair training input and fresh PPO categorical behavior/value samples; regenerate before and after holdout predictions. Timing excluded.",
+  "input_config_sha256": "c1af003f478662a95661b136d86d5d9172ba74b7f4ce369081587a550bc3440f",
+  "comparison_sha256": "418dce1a523747df4765b32c32303d8b4c75153bce7e16bd1e73985866917a46",
+  "source_archive_sha256": "4bb7ebf6ff81535d3181fb779bc0d6b3df03f55cd6a6e6eeaebe5dc39bd23a5d",
+  "verified_source_files": 52,
+  "source_comparison_sha256": "0052631cae6440d22f62e6187bc5d33ff024de0127a490be81467016042f3361",
+  "source_pool_comparison_sha256": "d809ecee25f99474d2f51766cd7c96698dc9026d3a56c23165d792209d2b45e2",
+  "packages": {
+    "torch": "2.12.1",
+    "transformers": "4.57.3",
+    "safetensors": "0.8.0"
+  },
+  "tolerances": {
+    "weights": "exact SHA-256",
+    "eval_nll_sum_abs": 1e-05,
+    "eval_pooled_mean_nll_abs": 1e-06,
+    "sampled_ids_execution_and_seed": "exact",
+    "per_step_loss_abs": 1e-08
+  },
+  "runs": [
+    {
+      "run_id": "eba7672dd1b14c52ad1e8232f176d482",
+      "result_sha256": "cae69d6e4b7e11fd2662ceb23b662c39e41ad13b27db84b56b60fcd9f91af6e4",
+      "seed": 7,
+      "variant": "dpo",
+      "initial_actor_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "artifact_hashes_checked": 10,
+      "training": {
+        "updates": 6,
+        "pairs_per_epoch": 12,
+        "actual_pair_exposures": 24,
+        "chosen_rejected_action_tokens": 336,
+        "source_outcomes": {
+          "GOAL_MISSED": 64,
+          "INVALID_ARGUMENTS": 54,
+          "GOAL_REACHED": 49,
+          "MISSING_EOS": 21,
+          "INVALID_COMMAND": 2,
+          "WRONG_TOOL": 2
+        },
+        "max_abs_loss_error": 0.0,
+        "max_abs_chosen_logprob_error": 0.0,
+        "teacher_remained_initial": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+        "final_actor_sha256": "91294c1b5232ce1db21e956f1c76e6ce0c8edfec190ca4e2b816332cc90f5bdf"
+      },
+      "before": {
+        "tasks": 12,
+        "up_correct": 0,
+        "down_correct": 6,
+        "emitted_command_counts": {
+          "add -1": 12
+        },
+        "max_abs_nll_error": 7.738596430328926e-07
+      },
+      "after": {
+        "tasks": 12,
+        "up_correct": 0,
+        "down_correct": 6,
+        "emitted_command_counts": {
+          "add -1": 12
+        },
+        "max_abs_nll_error": 7.753779325270216e-07
+      }
+    },
+    {
+      "run_id": "464288a28d1c4ffbb664b18050671d5c",
+      "result_sha256": "72aa1b4f34c2b2f1ad045eed98805fc87a3393238855c150db462c84480fc130",
+      "seed": 7,
+      "variant": "frozen_student",
+      "initial_actor_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "artifact_hashes_checked": 5,
+      "training": {
+        "optimizer_steps": 0,
+        "final_actor_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3"
+      },
+      "before": {
+        "tasks": 12,
+        "up_correct": 0,
+        "down_correct": 6,
+        "emitted_command_counts": {
+          "add -1": 12
+        },
+        "max_abs_nll_error": 7.738596430328926e-07
+      },
+      "after": {
+        "tasks": 12,
+        "up_correct": 0,
+        "down_correct": 6,
+        "emitted_command_counts": {
+          "add -1": 12
+        },
+        "max_abs_nll_error": 7.738596430328926e-07
+      }
+    },
+    {
+      "run_id": "60fb4e51b75d4b3485467ec22c0f4ac0",
+      "result_sha256": "3c5ce74790dbd3430f52dc4d396ba551da83bd0860c82c40633ed8088f4edbf0",
+      "seed": 7,
+      "variant": "ppo",
+      "initial_actor_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+      "artifact_hashes_checked": 10,
+      "training": {
+        "rounds": 3,
+        "epoch_updates": 6,
+        "fresh_samples": 48,
+        "positive_reward_rollouts": 17,
+        "negative_reward_rollouts": 31,
+        "fresh_emitted_tokens": 337,
+        "reused_token_exposures": 674,
+        "ratio_outside_band_count": 21,
+        "surrogate_clipped_count": 20,
+        "max_abs_round_score_error": 0.0,
+        "max_abs_epoch_score_error": 0.0,
+        "max_abs_loss_error": 0.0,
+        "critic_initial_sha256": "ca3e681a2a9f7188db4700c3c8b054ff86b8ff2fcdc7f335d2d54e22ae091f65",
+        "critic_final_sha256": "ec220269ecfdca1a2a7962a4da01a5a48aeb1fee6dc627943f949f7d8f30bf6e",
+        "final_actor_sha256": "aa7fb8ccfcd9886167b8ed28fc8713c6e3377a309757da99d055ba6fa9694875"
+      },
+      "before": {
+        "tasks": 12,
+        "up_correct": 0,
+        "down_correct": 6,
+        "emitted_command_counts": {
+          "add -1": 12
+        },
+        "max_abs_nll_error": 7.738596430328926e-07
+      },
+      "after": {
+        "tasks": 12,
+        "up_correct": 0,
+        "down_correct": 6,
+        "emitted_command_counts": {
+          "add -1": 12
+        },
+        "max_abs_nll_error": 1.0262390102155905e-06
+      }
+    },
+    {
+      "run_id": "de8b557832e0497a9b735b661a905324",
+      "result_sha256": "f8c805b7b9e731cb1552e00fcc6c5d2e942e446a1490a6530b3e60f89bd7a0a2",
+      "seed": 11,
+      "variant": "dpo",
+      "initial_actor_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "artifact_hashes_checked": 10,
+      "training": {
+        "updates": 6,
+        "pairs_per_epoch": 12,
+        "actual_pair_exposures": 24,
+        "chosen_rejected_action_tokens": 336,
+        "source_outcomes": {
+          "GOAL_MISSED": 47,
+          "GOAL_REACHED": 44,
+          "WRONG_TOOL": 17,
+          "INVALID_ARGUMENTS": 15,
+          "MISSING_EOS": 67,
+          "INVALID_COMMAND": 2
+        },
+        "max_abs_loss_error": 0.0,
+        "max_abs_chosen_logprob_error": 0.0,
+        "teacher_remained_initial": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+        "final_actor_sha256": "135edf36e25a88c439f032f6f3d798ac22fd132d922cc7146a52a79dee40b978"
+      },
+      "before": {
+        "tasks": 12,
+        "up_correct": 6,
+        "down_correct": 0,
+        "emitted_command_counts": {
+          "add +1": 12
+        },
+        "max_abs_nll_error": 6.843767259567812e-07
+      },
+      "after": {
+        "tasks": 12,
+        "up_correct": 6,
+        "down_correct": 0,
+        "emitted_command_counts": {
+          "add +1": 12
+        },
+        "max_abs_nll_error": 9.699388048289848e-07
+      }
+    },
+    {
+      "run_id": "5ec6cf3ba2f74737b62a7942b4777d2b",
+      "result_sha256": "1a87868b7489169ac130b71806f45eaa79339d41eb4b9ce6a4c7d67530099506",
+      "seed": 11,
+      "variant": "frozen_student",
+      "initial_actor_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "artifact_hashes_checked": 5,
+      "training": {
+        "optimizer_steps": 0,
+        "final_actor_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178"
+      },
+      "before": {
+        "tasks": 12,
+        "up_correct": 6,
+        "down_correct": 0,
+        "emitted_command_counts": {
+          "add +1": 12
+        },
+        "max_abs_nll_error": 6.843767259567812e-07
+      },
+      "after": {
+        "tasks": 12,
+        "up_correct": 6,
+        "down_correct": 0,
+        "emitted_command_counts": {
+          "add +1": 12
+        },
+        "max_abs_nll_error": 6.843767259567812e-07
+      }
+    },
+    {
+      "run_id": "322e949f65d74be2b99cf79842d07af2",
+      "result_sha256": "106b121e742a5f45311017b48b86d54428b750d43134c0242db906f70d74130a",
+      "seed": 11,
+      "variant": "ppo",
+      "initial_actor_sha256": "1909dd30a5a7a42bd1a15efb63ba5ac08de12413ffdaded57a1c7681ded14178",
+      "artifact_hashes_checked": 10,
+      "training": {
+        "rounds": 3,
+        "epoch_updates": 6,
+        "fresh_samples": 48,
+        "positive_reward_rollouts": 20,
+        "negative_reward_rollouts": 28,
+        "fresh_emitted_tokens": 347,
+        "reused_token_exposures": 694,
+        "ratio_outside_band_count": 19,
+        "surrogate_clipped_count": 17,
+        "max_abs_round_score_error": 0.0,
+        "max_abs_epoch_score_error": 0.0,
+        "max_abs_loss_error": 0.0,
+        "critic_initial_sha256": "ca3e681a2a9f7188db4700c3c8b054ff86b8ff2fcdc7f335d2d54e22ae091f65",
+        "critic_final_sha256": "d6e05159a23514310725374996be6a325088f35b3c363d796506d55af8a0cd44",
+        "final_actor_sha256": "b90b8ed6d0446942adf89c92c77c13c7880f01c6c225b52666d4e4f24fa22acb"
+      },
+      "before": {
+        "tasks": 12,
+        "up_correct": 6,
+        "down_correct": 0,
+        "emitted_command_counts": {
+          "add +1": 12
+        },
+        "max_abs_nll_error": 6.843767259567812e-07
+      },
+      "after": {
+        "tasks": 12,
+        "up_correct": 0,
+        "down_correct": 6,
+        "emitted_command_counts": {
+          "add -1": 12
+        },
+        "max_abs_nll_error": 9.424581755013151e-07
+      }
+    }
+  ]
+}

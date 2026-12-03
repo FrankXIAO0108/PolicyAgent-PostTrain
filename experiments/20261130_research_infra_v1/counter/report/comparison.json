@@ -1,0 +1,888 @@
+{
+  "schema_version": "research-comparison-v1",
+  "design": {
+    "study": "Counter prompt ablation",
+    "kind": "prompt",
+    "hypothesis": "The scripted policy reaches a wider range of integer targets when it reads the verify-delta instruction.",
+    "factors": [
+      "prompt.enabled",
+      "prompt.sha256",
+      "prompt.tokens"
+    ],
+    "controls": {
+      "model": "scripted-counter-v1",
+      "tools": [
+        "read_counter",
+        "add"
+      ],
+      "environment": {
+        "version": "mock-counter-v1",
+        "tasks": [
+          {
+            "id": "plus-one",
+            "initial": 1,
+            "target": 2
+          },
+          {
+            "id": "plus-three",
+            "initial": 2,
+            "target": 5
+          }
+        ]
+      },
+      "dataset": {
+        "version": "v1",
+        "mixture_config": {
+          "weights": {
+            "short@v1": 0.5,
+            "signed@v1": 0.5
+          },
+          "size": 2,
+          "seed": 13,
+          "mode": "manual"
+        },
+        "sources": {
+          "short@v1": {
+            "source": "short@v1",
+            "kind": "synthetic",
+            "version_sha256": "eab1a8da3f9926cad34f2697936b63822cd7a7d059b70cd6ae5eea93367b1446",
+            "manifest_sha256": null,
+            "dataset_sha256": null,
+            "origin": null
+          },
+          "signed@v1": {
+            "source": "signed@v1",
+            "kind": "synthetic",
+            "version_sha256": "3f35154ab44fa6c161b7cf305a325d470bcbf6d165acfc2d88bc7e11d6a33464",
+            "manifest_sha256": null,
+            "dataset_sha256": null,
+            "origin": null
+          }
+        },
+        "selected_sha256": "1c95f64de2693d9a0dadb957b3aab4b867853bd8187886acdbb8f9de7f4802e5"
+      },
+      "sampling": {
+        "temperature": null,
+        "policy": "deterministic"
+      },
+      "evaluation": {
+        "version": "counter-oracle-v1",
+        "task_ids": [
+          "plus-one",
+          "plus-three"
+        ]
+      },
+      "task_ids": [
+        "plus-one",
+        "plus-three"
+      ],
+      "prompt": {
+        "version": "counter-prompt-v1",
+        "template_sha256": "5d42bfbbb43c9507d35f8251e3af4caa04c8691460e8082391c19e288ade90ac",
+        "codec": "synthetic-utf8-bytes-v1"
+      },
+      "reward": {
+        "version": "research-reward-v1",
+        "weights": {
+          "task_completion": 1.0,
+          "state_consistency": 1.0
+        }
+      },
+      "training": {
+        "method": null,
+        "optimizer_steps": 0
+      }
+    },
+    "source": {
+      "project_commit": "53a733f214a63eac3ff5218670bfab7eaeb4da02",
+      "source_sha256": {
+        "contracts/__init__.py": "3ed11c1d6476cb07a15e4851a8d84e5234f0c06a0537dc24701c34277773e001",
+        "contracts/api_budget.py": "03c23f92a6452dde53e85163060725be4efaf57fb51ca374eeb2d548ec832cc7",
+        "contracts/consent.py": "2a5d10fb2103401d1100cff64f03e5b1d5ed192905f830682c1662dabda27a7f",
+        "contracts/episode.py": "0b26e354e8704df817b3af090d0f6986dc0bb1f6f02d13fae21fa3782ca37d1f",
+        "contracts/json_io.py": "d5579a3d2f84c40931804dbc28f8b6fcfed890f17004adce7d928f1f061575bc",
+        "contracts/model.py": "d253651a1153f04f05ea194eb53435a2ba27bf0333ae5987bd299a3124dac0e3",
+        "contracts/model_loading.py": "b14585634e306501efb5baf7f2eabaad779a76c7a12f754f537a6b74d35111cf",
+        "contracts/provenance.py": "76fd30351586adb27d1f1aa0de717989a6372296edf590aab4148ed43308ef9b",
+        "contracts/request_ledger.py": "952e92af30186128566dc092efefe791fe47ab18c1ec5ce3b535c3bcface2bdc",
+        "contracts/supervision.py": "29ef7efd0f0eb94a87e791556ecb877b63e494cca01e4fe56c36886af76853ee",
+        "contracts/tokenizer.py": "27b8ec4b7c8bf1f830fb65c70c8e3e5f9a5bb7664adea2af9ad5edf2184a5a13",
+        "contracts/tool_output.py": "91e195fdbdee0db9d6ae4b86c6637e3437a8217aabd675294f6cd7711496bb04",
+        "contracts/trace.py": "5fd489adac7f7f2f1ec23318eef0248f123b377bbc4befff8fe93b18895f3a4a",
+        "research_infra/__init__.py": "9fe2e254db8e430c271d459b3472517f26d2df5275f9397f150436f268e8bd70",
+        "research_infra/__main__.py": "c524efa15fcc91140c69a2889bc4a00d3546e70c738dfe0e2495ab8940a1c5fb",
+        "research_infra/_artifact_io.py": "9b0c95a8ab1abd2fe383269b38118302fdb8629a454e7e7ea27e25b6bf152eb7",
+        "research_infra/_versions.py": "ee2718264d46c7721e6cb4693f6eec5d2f60f071b9c1f8268f8863533949d0e8",
+        "research_infra/analysis.py": "1ac279429f29cc8b1ea6ac7dbd169e0c6b87f6eb64712d05e96c4089f285c772",
+        "research_infra/credit.py": "55990b6e4daf1ccdc0eb346874e5612c6f7f953c62f026c5b4f60b141a98f0aa",
+        "research_infra/datasets.py": "385cb02d50217f49851c7c8757dd36a2285415ec4d56fbf51967aa32c49a1d52",
+        "research_infra/demo.py": "9c1f36afcb8aca1f04cc7b83b7890253c4da52c26ddaac130980f54ab1a290a2",
+        "research_infra/evaluation.py": "558814d36a597900252e01bc642b93b3f6918faf1d7b87d702c1d856a3fa0cd8",
+        "research_infra/failures.py": "0f5c0e441f967ccc80055b7066c346002c927d00e1f03ffcfbbe017c4f1a5602",
+        "research_infra/prompts.py": "15a0667bb20c6e89d02520fce72faeaf1396d15c9a43ee9d26267b7bf6a9c749",
+        "research_infra/replay.py": "fdc30184c0ea99f1c1991d639a61a20ddb7ede8fdc879a3267ed509cb149a284",
+        "research_infra/rewards.py": "c9ff80636ceb4a39538f6cec7e791fe576fbf5df224f787e576251324763a9a4",
+        "research_infra/studies.py": "306d38c708270356c776e034868226f2fb96eb8223a8119fda065c89c9573566",
+        "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+        "research_infra/tracker.py": "c9b717cba1c7afad2a954f5f9ef50b373ad5b83171ba42f64777dd5d8e2a0914",
+        "research_infra/training.py": "4f56e77e7c3c70351b65a7000ddbf5c4d401eed6568863073de898dbd0c725e3",
+        "research_infra/training_demo.py": "ae3e851b725265a4dadd70ebab28decff82fb362aabfcb72f1f4811878f2523d",
+        "research_infra/trajectory.py": "e3a5a5aa55fe15acafb6b44be1e78913fe774ba59b256ba65ba5b14e32aa6646",
+        "src/evaluation/db_diff.py": "850a56f166182d252bb0eb5af22a2625fad3d03fc413b71ac40afe893d2d4e46",
+        "src/rl/profiling.py": "df1e6e3bf2f1be79ceb5cca98a835ee02c8bc4e86d8dfb23d32c36d29cdaf0d4",
+        "src/rl/user_simulator_fail_fast.py": "5cea618c5d10b6e87bb4ef384836d565c8afb2474b0fc1426b94ec5de031300f",
+        "src/training/dirhash.py": "9180ed3a4f1e6a580509eca8a1591c6f7badf86a4c766864368229175191a683",
+        "src/training/run_retail_agentic_grpo.py": "8c581a4b221504ade020285073002c28b507d806905f094d9e7be9d425bda82e"
+      },
+      "python": "3.12.10",
+      "pydantic": "2.12.4"
+    },
+    "upstream_commit": null
+  },
+  "levels": {
+    "baseline": {
+      "prompt.enabled": [],
+      "prompt.sha256": "03f4531b116418c9731a399f1897f449c7397983ddc55a5195299e6de39c2c90",
+      "prompt.tokens": 62
+    },
+    "verify": {
+      "prompt.enabled": [
+        "verify"
+      ],
+      "prompt.sha256": "34014dc5a5b7900863b566e10745b271f6d339bd53735bbf89f1b317ece48cf3",
+      "prompt.tokens": 125
+    }
+  },
+  "runs": [
+    {
+      "run_id": "1e3492b2171247ff963d749bb79284bc",
+      "variant": "baseline",
+      "seed": 11,
+      "values": {
+        "task_success_rate": 0.5,
+        "step_success_rate": 0.75,
+        "tool_selection_accuracy": 1.0,
+        "argument_validity": 1.0,
+        "policy_violation_rate": 0.0,
+        "unauthorized_action_rate": 0.0,
+        "state_consistency": 0.75,
+        "execution_cost_usd": 0.0,
+        "average_steps": 2.0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "token_consumption": null,
+        "latency_seconds": 5.075000080978498e-05,
+        "mean_reward": 0.625,
+        "candidate_failures": 1,
+        "prompt_codec_tokens": 62,
+        "run.runtime_seconds": 0.060338399998727255,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "f5adac177acc1d8cf672d46639197f12bd1e7a0ff3136ed15ae03dfbc969979c",
+      "result_sha256": "82327259614b07cee1041613ab01cddb62436e3595adafeaf43e92aa3d48422d",
+      "artifacts": {
+        "input.json": "9d05bd6968ee6a4227f5982f0626fe4eac9e26db45d31cde9b9d70a26c763f16",
+        "mixture.json": "ed57e5646ed04b0d7e0110076e061b902f81981cd62dc1aa5f69895ffbe4437c",
+        "prompt.json": "df67aea992b734175e58dac84b5f6a8b6e8116436165577cab0d7580efa67928",
+        "episodes.jsonl": "4ab06036601ddd76df7968e0a5be06d8d209e2612a9d875fba6ea686994380ed",
+        "rewards.json": "a1f9a020023e11029b60e7014e28346f0083c08b2b79d15bc187070f168abc39",
+        "credit.json": "c152e59512980de78cd43db03d5e2c763a799ffb028f3e8b7779fbbaccb10293",
+        "replay.json": "30e9944b376e15678355af43457dddb2f2cc01cd61a65e8f6ef183027763d272",
+        "failures.json": "5627e41c5a09bd4ce7fb6f9e1c8184979068550ea93ff2af35eb6125dd45eae9",
+        "evaluation.json": "d522ccc54bee30638ff5919f51d28a5ed6a83ddbf8c628d15708b98cee72d2b9"
+      }
+    },
+    {
+      "run_id": "34a578b3ae964bc5a4ebf2ab9f5abc94",
+      "variant": "verify",
+      "seed": 11,
+      "values": {
+        "task_success_rate": 1.0,
+        "step_success_rate": 1.0,
+        "tool_selection_accuracy": 1.0,
+        "argument_validity": 1.0,
+        "policy_violation_rate": 0.0,
+        "unauthorized_action_rate": 0.0,
+        "state_consistency": 1.0,
+        "execution_cost_usd": 0.0,
+        "average_steps": 2.0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "token_consumption": null,
+        "latency_seconds": 4.070000068168156e-05,
+        "mean_reward": 1.0,
+        "candidate_failures": 0,
+        "prompt_codec_tokens": 125,
+        "run.runtime_seconds": 0.052515900002617855,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "791d27c2734ace5debaf9e5a5409fd631b3dd60d0a770cd55089e3c44636f3d4",
+      "result_sha256": "f3dba39f22e4f8c8dbc37e96060ff808ccfb14fc75365368cf4cec43facc6b4e",
+      "artifacts": {
+        "input.json": "9d05bd6968ee6a4227f5982f0626fe4eac9e26db45d31cde9b9d70a26c763f16",
+        "mixture.json": "ed57e5646ed04b0d7e0110076e061b902f81981cd62dc1aa5f69895ffbe4437c",
+        "prompt.json": "c5ea915d6efbeff201d02999c6294f284229cf0b6d5bef151dc63ca17fb39552",
+        "episodes.jsonl": "f19ef23bf8e30cfcb87f3fa4feae30f8f8cfffd7df5d3e7a6a41a4ad2a0bde9e",
+        "rewards.json": "42bfc4318cf33d9f86670838f852b6201d3d73fa21763d635bb3075cdaeb2e9a",
+        "credit.json": "b4ac8a7cbee920c397180faf2384b91055c9d6f6821b44ed92dbc9b0380d42b3",
+        "replay.json": "6a44b8aa2ed1e06b04320f288beaae0dac1f229677bd20af520a2ad03b899bcd",
+        "failures.json": "6e27122cd5b74f1048a3c287cadd121d5cb99994626e32e64d33052b5317b327",
+        "evaluation.json": "32531756b682310c29cda2c04fa28ca23f2bfd745e3c3c42fce54223238bcc59"
+      }
+    },
+    {
+      "run_id": "ec5268c0f99d43949cda88da135d2447",
+      "variant": "baseline",
+      "seed": 7,
+      "values": {
+        "task_success_rate": 0.5,
+        "step_success_rate": 0.75,
+        "tool_selection_accuracy": 1.0,
+        "argument_validity": 1.0,
+        "policy_violation_rate": 0.0,
+        "unauthorized_action_rate": 0.0,
+        "state_consistency": 0.75,
+        "execution_cost_usd": 0.0,
+        "average_steps": 2.0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "token_consumption": null,
+        "latency_seconds": 8.989999696495943e-05,
+        "mean_reward": 0.625,
+        "candidate_failures": 1,
+        "prompt_codec_tokens": 62,
+        "run.runtime_seconds": 0.055874199999379925,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "018ae227c003ca78665b1e5e69c2c0197d957a6296487c35f993212499e090e1",
+      "result_sha256": "98a867cce7e6b855c6e6dceabfae608bc8782596fc5bb8151c31ca0c8ed4aee3",
+      "artifacts": {
+        "input.json": "9d05bd6968ee6a4227f5982f0626fe4eac9e26db45d31cde9b9d70a26c763f16",
+        "mixture.json": "ed57e5646ed04b0d7e0110076e061b902f81981cd62dc1aa5f69895ffbe4437c",
+        "prompt.json": "df67aea992b734175e58dac84b5f6a8b6e8116436165577cab0d7580efa67928",
+        "episodes.jsonl": "96757cc85c87ad30dd7235f019c4ff8679cb6787655f685b45cca9dadbfd3be7",
+        "rewards.json": "2d120ebcb6f960158b5111c6f2c860003ef90e66710e9c2d844dd6c2d8b4694c",
+        "credit.json": "3773e4a1f6224b35ba656846392e3a11cdcf4c6945b1fd751c6bc23dd4f13bcb",
+        "replay.json": "30e9944b376e15678355af43457dddb2f2cc01cd61a65e8f6ef183027763d272",
+        "failures.json": "4bd777871941d1d05362c8039a4e92341730b917d120d4d0c3569181caa676f7",
+        "evaluation.json": "9814d956e7c990ff044c56a4f07a69d040352aeef8ca7bef5824d21f7ad24984"
+      }
+    },
+    {
+      "run_id": "f1ae725f1bce4710b08e66e6aeba007c",
+      "variant": "verify",
+      "seed": 7,
+      "values": {
+        "task_success_rate": 1.0,
+        "step_success_rate": 1.0,
+        "tool_selection_accuracy": 1.0,
+        "argument_validity": 1.0,
+        "policy_violation_rate": 0.0,
+        "unauthorized_action_rate": 0.0,
+        "state_consistency": 1.0,
+        "execution_cost_usd": 0.0,
+        "average_steps": 2.0,
+        "input_tokens": null,
+        "output_tokens": null,
+        "token_consumption": null,
+        "latency_seconds": 3.930000093532726e-05,
+        "mean_reward": 1.0,
+        "candidate_failures": 0,
+        "prompt_codec_tokens": 125,
+        "run.runtime_seconds": 0.0529411000024993,
+        "run.cost_usd": 0.0
+      },
+      "config_sha256": "43c29e64a5b9b7cd1261dd225679d9faca916b0bf6abd17c02270f95f91725a6",
+      "result_sha256": "3629ce1b4532096ca32cab44df9068a773f503bec622c0ae6b094ec342b36cbb",
+      "artifacts": {
+        "input.json": "9d05bd6968ee6a4227f5982f0626fe4eac9e26db45d31cde9b9d70a26c763f16",
+        "mixture.json": "ed57e5646ed04b0d7e0110076e061b902f81981cd62dc1aa5f69895ffbe4437c",
+        "prompt.json": "c5ea915d6efbeff201d02999c6294f284229cf0b6d5bef151dc63ca17fb39552",
+        "episodes.jsonl": "05e8a4911bbee500c6e27ee07b8024383991cfb841e1093d9d5778d2ccb623f8",
+        "rewards.json": "434bd755259acaa5843a2be02312f10fd1a660de8190f186dbd29185300b35e7",
+        "credit.json": "48614f2bd8e7cb491121bbe114362b73f3973cd844d19eaf825ecfe0f6d8c925",
+        "replay.json": "6a44b8aa2ed1e06b04320f288beaae0dac1f229677bd20af520a2ad03b899bcd",
+        "failures.json": "6e27122cd5b74f1048a3c287cadd121d5cb99994626e32e64d33052b5317b327",
+        "evaluation.json": "c3d7cdbe1a7e2d1054e99790d84248da2aa354f18c5944c133df5a270261c538"
+      }
+    }
+  ],
+  "statistics": [
+    {
+      "variant": "baseline",
+      "metric": "argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "baseline",
+      "metric": "average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 2.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 2.0
+    },
+    {
+      "variant": "baseline",
+      "metric": "candidate_failures",
+      "n": 2,
+      "runs": 2,
+      "mean": 1,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1
+    },
+    {
+      "variant": "baseline",
+      "metric": "execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline",
+      "metric": "input_tokens",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline",
+      "metric": "latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 7.03249988873722e-05,
+      "sample_sd": 2.7683227764751116e-05,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 7.03249988873722e-05
+    },
+    {
+      "variant": "baseline",
+      "metric": "mean_reward",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.625,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.625
+    },
+    {
+      "variant": "baseline",
+      "metric": "output_tokens",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline",
+      "metric": "policy_violation_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline",
+      "metric": "prompt_codec_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 62,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 62
+    },
+    {
+      "variant": "baseline",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "baseline",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.05810629999905359,
+      "sample_sd": 0.0031566660921114775,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.05810629999905359
+    },
+    {
+      "variant": "baseline",
+      "metric": "state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.75,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.75
+    },
+    {
+      "variant": "baseline",
+      "metric": "step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.75,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.75
+    },
+    {
+      "variant": "baseline",
+      "metric": "task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.5,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.5
+    },
+    {
+      "variant": "baseline",
+      "metric": "token_consumption",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "baseline",
+      "metric": "tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "baseline",
+      "metric": "unauthorized_action_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "verify",
+      "metric": "argument_validity",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "verify",
+      "metric": "average_steps",
+      "n": 2,
+      "runs": 2,
+      "mean": 2.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 2.0
+    },
+    {
+      "variant": "verify",
+      "metric": "candidate_failures",
+      "n": 2,
+      "runs": 2,
+      "mean": 0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0
+    },
+    {
+      "variant": "verify",
+      "metric": "execution_cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "verify",
+      "metric": "input_tokens",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "verify",
+      "metric": "latency_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 4.000000080850441e-05,
+      "sample_sd": 9.899493143065698e-07,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 4.000000080850441e-05
+    },
+    {
+      "variant": "verify",
+      "metric": "mean_reward",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "verify",
+      "metric": "output_tokens",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "verify",
+      "metric": "policy_violation_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "verify",
+      "metric": "prompt_codec_tokens",
+      "n": 2,
+      "runs": 2,
+      "mean": 125,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 125
+    },
+    {
+      "variant": "verify",
+      "metric": "run.cost_usd",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    },
+    {
+      "variant": "verify",
+      "metric": "run.runtime_seconds",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.052728500002558576,
+      "sample_sd": 0.0003006618032766873,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.052728500002558576
+    },
+    {
+      "variant": "verify",
+      "metric": "state_consistency",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "verify",
+      "metric": "step_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "verify",
+      "metric": "task_success_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "verify",
+      "metric": "token_consumption",
+      "n": 0,
+      "runs": 2,
+      "mean": null,
+      "sample_sd": null,
+      "measured_seeds": [],
+      "paired_seeds": [],
+      "paired_mean": null
+    },
+    {
+      "variant": "verify",
+      "metric": "tool_selection_accuracy",
+      "n": 2,
+      "runs": 2,
+      "mean": 1.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 1.0
+    },
+    {
+      "variant": "verify",
+      "metric": "unauthorized_action_rate",
+      "n": 2,
+      "runs": 2,
+      "mean": 0.0,
+      "sample_sd": 0.0,
+      "measured_seeds": [
+        7,
+        11
+      ],
+      "paired_seeds": [
+        7,
+        11
+      ],
+      "paired_mean": 0.0
+    }
+  ]
+}

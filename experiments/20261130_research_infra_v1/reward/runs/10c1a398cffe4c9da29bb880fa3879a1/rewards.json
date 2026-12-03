@@ -1,0 +1,96 @@
+{
+  "scores": [
+    {
+      "schema_version": "research-reward-v1",
+      "episode_id": "plus-one",
+      "experiment_id": "ec5268c0f99d43949cda88da135d2447",
+      "reward_config_sha256": "60F3BB9BBC884E4790F8DFBE463025494A250126E6244A24D290D57E231892F1",
+      "trajectory_sha256": "0be35ee012065b98623408ef18d92b51f205d551a98b83b121dfa04effbb5793",
+      "task_success": true,
+      "components": {
+        "task_completion": {
+          "version": "1",
+          "rule": "float(task_success)",
+          "trigger": "episode terminal evaluation",
+          "inputs": {
+            "task_success": true
+          },
+          "output_range": [
+            0,
+            1
+          ],
+          "weight": 1.0,
+          "value": 1.0,
+          "missing": "withhold component and composite"
+        }
+      },
+      "step_rewards": [
+        {
+          "step_id": 0,
+          "components": {},
+          "reward": null
+        },
+        {
+          "step_id": 1,
+          "components": {},
+          "reward": null
+        }
+      ],
+      "episode_reward": 1.0,
+      "flags": []
+    },
+    {
+      "schema_version": "research-reward-v1",
+      "episode_id": "plus-three",
+      "experiment_id": "ec5268c0f99d43949cda88da135d2447",
+      "reward_config_sha256": "60F3BB9BBC884E4790F8DFBE463025494A250126E6244A24D290D57E231892F1",
+      "trajectory_sha256": "14e67c211fa912c71b0609637d852631a3147b63bc0c522030137918a9bf1fee",
+      "task_success": false,
+      "components": {
+        "task_completion": {
+          "version": "1",
+          "rule": "float(task_success)",
+          "trigger": "episode terminal evaluation",
+          "inputs": {
+            "task_success": false
+          },
+          "output_range": [
+            0,
+            1
+          ],
+          "weight": 1.0,
+          "value": 0.0,
+          "missing": "withhold component and composite"
+        }
+      },
+      "step_rewards": [
+        {
+          "step_id": 0,
+          "components": {},
+          "reward": null
+        },
+        {
+          "step_id": 1,
+          "components": {},
+          "reward": null
+        }
+      ],
+      "episode_reward": 0.0,
+      "flags": []
+    }
+  ],
+  "summary": {
+    "episodes": 2,
+    "scored": 2,
+    "missing": 0,
+    "distribution": {
+      "0.0": 1,
+      "1.0": 1
+    },
+    "mean": 0.5,
+    "population_variance": 0.25,
+    "success_pairs": 2,
+    "pearson_with_task_success": 1.0,
+    "diagnostic_flags": {}
+  }
+}

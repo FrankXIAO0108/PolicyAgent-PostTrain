@@ -1,0 +1,880 @@
+{
+  "schema_version": "sft-consumption-v1",
+  "completed": true,
+  "run_id": "2b7c178fd89e42e48094bd95fea43e77",
+  "selected_sha256": "d1db283e9d573db4519ee1661c105fc44964873eb55c5f4a4bfc24b32062b441",
+  "tokenizer_id": "utf8-byte-sft-v1",
+  "microbatch_count": 30,
+  "microbatches": [
+    {
+      "index": 0,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 16,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 17,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 18,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 19,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 20,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 21,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 22,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 23,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 24,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 25,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 26,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 27,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-09",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-06",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-01",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 28,
+      "rows": [
+        {
+          "source": "down@v1",
+          "id": "down-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-15",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-05",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-08",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    },
+    {
+      "index": 29,
+      "rows": [
+        {
+          "source": "up@v1",
+          "id": "up-00",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "up@v1",
+          "id": "up-03",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-02",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        },
+        {
+          "source": "down@v1",
+          "id": "down-10",
+          "sequence_tokens": 30,
+          "supervised_tokens": 7
+        }
+      ]
+    }
+  ]
+}

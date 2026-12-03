@@ -1,0 +1,84 @@
+{
+  "schema_version": "loopback-teacher-opd-check-v1",
+  "scope": "127.0.0.1 HTTP only; CPU; no external service",
+  "command": "python experiments/20261201_http_teacher_v1/verify_loopback.py",
+  "packages": {
+    "torch": "2.12.1",
+    "transformers": "4.57.3",
+    "safetensors": "0.8.0"
+  },
+  "sources_sha256": {
+    "research_infra/http_teacher.py": "8748b5a4b9f98d35c1c9174e669419ad26d66d663cea197e8ac4ecf18bd5556a",
+    "research_infra/opd_cpu.py": "1f664a057171872ef1f33d10fb0ea534867711815b36cb7adae6e45ce21c6899",
+    "research_infra/local_teacher.py": "7ba14acd990eff4483c8336c585e6a89a6bd8d09519c869c3d5b96390e97dbaf",
+    "research_infra/teacher.py": "388e252fc38b62fda74afef2f755a9d79f2be9508980addfefce147c29b48d2d",
+    "tests/test_http_teacher.py": "2cc0d0b8ea76ca46de8e811c48a0f507bec3b4fe4f633c270b6b92decf2130c2"
+  },
+  "teacher_source_run": "2b7c178fd89e42e48094bd95fea43e77",
+  "student_source_run": "e531a17b6d85478796a90b5b0e8a7ff6",
+  "teacher_sha256": "4b0d9f9ef7fec2beb6b54a255e65bdb0a697a3a275d3eccb138556678af7f5e3",
+  "teacher_config_sha256": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+  "student_config_sha256": "3a115da1e8ea571e9daad72407b55d29b033d9bb026ce8f001888419439b3346",
+  "codec": "utf8-byte-sft-v1",
+  "tokenizer_sha256": "B529EC38DC40BF6CF44900ACE7E33A366B8462E1695251CA664C5C1272F54E69",
+  "partial_capabilities": {
+    "text": {
+      "bound_positions": 7,
+      "full_kl_rejected": true,
+      "chosen_scores_observed": 0
+    },
+    "selected_logprob": {
+      "bound_positions": 7,
+      "full_kl_rejected": true,
+      "chosen_scores_observed": 7
+    },
+    "top_k": {
+      "bound_positions": 7,
+      "full_kl_rejected": true,
+      "chosen_scores_observed": 7
+    }
+  },
+  "logits_compared_exactly": 1820,
+  "vocab_size": 260,
+  "student_initial_sha256": "f4262eb9a369fe1b28bbee46f36c8aa976431542c88bbdbdc8456e5b33d1b71b",
+  "direct_final_sha256": "d35e13664d3a793a45d4462a72739e30bebddb33e3c44c2584b10923cf7e17fb",
+  "http_final_sha256": "d35e13664d3a793a45d4462a72739e30bebddb33e3c44c2584b10923cf7e17fb",
+  "direct_loss": 0.02174219656995061,
+  "http_loss": 0.02174219656995061,
+  "opd_generated_ids": [
+    97,
+    100,
+    100,
+    32,
+    43,
+    49,
+    259
+  ],
+  "http_receipts": [
+    {
+      "kind": "full_logits",
+      "request_sha256": "4B9DD99D1A3F12A56D8203DF2CD1878185AC3CEDA3EF3A4FA716E0AE03409963",
+      "response_sha256": "7D75EEF1C4E93E6E7AEE48E754B1B712215E3BB07EED874DF008BFE8D187E541"
+    },
+    {
+      "kind": "text",
+      "request_sha256": "FACF193C8D738311A47DAFA4453CD0DE4D4E7F6AD7329AB584988E3D29224428",
+      "response_sha256": "745681716F38F9BD22BCDD7A13A2BC53DA9CDD57AF03D9290543381C34C8B108"
+    },
+    {
+      "kind": "selected_logprob",
+      "request_sha256": "04B9530AE32DFD9220B01E45399C3E4AC823B9045D5D2F33217D6629C07E77A0",
+      "response_sha256": "50FB7FE97F99D31FDCE29DDDE3FA67E0FE68FC6CCE3B70ECBDD965170F0FBBB9"
+    },
+    {
+      "kind": "top_k",
+      "request_sha256": "4540058BF7ADB1EB0C7CFEC572899B69759103B73A719BEFCFA97F08D473734D",
+      "response_sha256": "897F1C81DDCAF94B5447B599597D6A20433324A83D8D334E921831D4BD962CAC"
+    },
+    {
+      "kind": "full_logits",
+      "request_sha256": "3BFD265B7960D26EB20218C4025A27F0F0386073711ED37F6F66B40BFC457D57",
+      "response_sha256": "6261A039AB49D084ACD8AC0413B22D54CD0254AB06CBCBE7D9B3745BA83A4B16"
+    }
+  ]
+}
