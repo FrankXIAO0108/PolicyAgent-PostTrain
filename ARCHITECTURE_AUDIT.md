@@ -20,7 +20,7 @@
 ## 数字及判定边界
 
 - [冻结 Trial-1 汇总](experiments/20260722_110504_retail_baseline20_trial1_deepseek/baseline_summary.json)记录开发集 20 个有效结果、16 个终局成功、0 个系统失败，agent/user/judge 合计 0.0447107304 美元。任务 16 终局为 1，参考动作只匹配 8/9。参考动作匹配数不能提供每一步的唯一正确标签。
-- [合成训练核验](experiments/20260802_posttrain_cloud_run_v1/verification_report.json)的 verified_complete 为 true，适用范围是隔离工程 smoke。[11 月 SFT 决策记录](docs/04_数据治理与后训练/2026-11-07_新SFT训练与评测结果_简历任务交接.md)另外报告真实开发评测，并记录授权评分缺陷。新基础设施的验收不采用这些数字作为新结果。
+- [合成训练核验](experiments/20260802_posttrain_cloud_run_v1/verification_report.json)的 verified_complete 为 true，适用范围是隔离工程 smoke。[11 月 SFT 决策记录](https://github.com/FrankXIAO0108/PolicyAgent-PostTrain/blob/53a733f214a63eac3ff5218670bfab7eaeb4da02/docs/04_数据治理与后训练/2026-11-07_新SFT训练与评测结果_简历任务交接.md)另外报告真实开发评测，并记录授权评分缺陷。新基础设施的验收不采用这些数字作为新结果。
 - 根 pytest 默认只收集 tests/。审计基线含 186 个受 Git 管理的根 test_*.py 文件，子项目各有测试。测试文件数不能推算语句覆盖率。修改前在固定环境运行轨迹、回放、v7 评测和 badcase 的 6 个测试文件，102 passed。数据发布、合并与 guard 消融 3 个测试文件，16 passed、9 个 subtests passed。
 
 ## 需要重构的连接点
